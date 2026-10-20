@@ -25,7 +25,29 @@ const server = http.createServer((req, res) => {
   if (reqPath === '/admin' || reqPath === '/admin/') reqPath = '/admin/index.html';
   if (reqPath === '/admin/login' || reqPath === '/admin/login/') reqPath = '/admin/login.html';
 
-  let filePath = path.join(__dirname, reqPath);
+  // Security check: Block direct access to sensitive configuration, secrets, or dotfiles
+  const normalizedUrl = path.normalize(reqPath).replace(/\\/g, '/');
+  const baseName = path.basename(normalizedUrl).toLowerCase();
+  if (
+    baseName.startsWith('.') || 
+    baseName.includes('credential') || 
+    baseName.includes('secret') || 
+    baseName.endsWith('.env')
+  ) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('403 Forbidden: Access to configuration or private files is prohibited.');
+    return;
+  }
+
+  const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
+  let filePath = path.resolve(__dirname, '.' + safePath);
+
+  // Security check: Ensure requested path is strictly within the project directory
+  if (!filePath.startsWith(__dirname)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('403 Forbidden');
+    return;
+  }
 
   // If path is a directory without trailing slash, check for index.html
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
@@ -38,7 +60,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (!fs.existsSync(filePath)) {
-    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('404 Not Found');
     return;
   }

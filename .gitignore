@@ -1,3 +1,19 @@
+# Environment variables and local secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+.env.development
+*.env
+
+# Private credentials and Service Accounts
+*serviceAccountKey*.json
+*credentials*.json
+*.pem
+*.key
+*.cert
+
 # Dependencies
 node_modules/
 .npm/
