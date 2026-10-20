@@ -53,6 +53,29 @@
       }
     };
   </script>
+  <!-- Theme Init Script (Early Execution to Prevent Flash) -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme') || localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.add('light');
+          document.documentElement.classList.remove('dark');
+        } else if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.classList.add('light');
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   <style>
     ::selection {
       background-color: #3B82F6;
@@ -115,6 +138,178 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Theme Transitioning Smoothness */
+    html.theme-transitioning,
+    html.theme-transitioning *,
+    html.theme-transitioning *::before,
+    html.theme-transitioning *::after {
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    /* LIGHT MODE ADAPTIVE STYLING */
+    html.light {
+      color-scheme: light;
+    }
+    html.light body {
+      background-color: #F8FAFC !important;
+      color: #0F172A !important;
+    }
+
+    /* Background Overrides */
+    html.light .bg-\[\#060709\] {
+      background-color: #F8FAFC !important;
+    }
+    html.light .bg-\[\#08090C\] {
+      background-color: #F1F5F9 !important;
+    }
+    html.light .bg-\[\#0F1117\] {
+      background-color: #FFFFFF !important;
+    }
+    html.light .bg-\[\#121520\] {
+      background-color: #F8FAFC !important;
+    }
+
+    /* Opacity Background Variations */
+    html.light .bg-\[\#060709\]\/75,
+    html.light .bg-\[\#060709\]\/80 {
+      background-color: rgba(248, 250, 252, 0.85) !important;
+    }
+    html.light .bg-\[\#0F1117\]\/40 {
+      background-color: rgba(241, 245, 249, 0.65) !important;
+    }
+    html.light .bg-\[\#0F1117\]\/70,
+    html.light .bg-\[\#0F1117\]\/80,
+    html.light .bg-\[\#0F1117\]\/90,
+    html.light .bg-\[\#0F1117\]\/95 {
+      background-color: rgba(255, 255, 255, 0.95) !important;
+    }
+    html.light .bg-\[\#1D2233\]\/20 {
+      background-color: rgba(226, 232, 240, 0.45) !important;
+    }
+
+    /* Borders & Dividers */
+    html.light .border-\[\#1D2233\] {
+      border-color: #E2E8F0 !important;
+    }
+    html.light .border-\[\#2D354F\] {
+      border-color: #CBD5E1 !important;
+    }
+    html.light .divide-\[\#1D2233\] > :not([hidden]) ~ :not([hidden]) {
+      border-color: #E2E8F0 !important;
+    }
+
+    /* Text Colors */
+    html.light .text-\[\#F5F5F7\] {
+      color: #0F172A !important;
+    }
+    html.light .text-\[\#E2E4E9\] {
+      color: #1E293B !important;
+    }
+    html.light .text-\[\#9499A8\] {
+      color: #64748B !important;
+    }
+    html.light .text-\[\#60A5FA\] {
+      color: #2563EB !important;
+    }
+    html.light .text-\[\#C084FC\] {
+      color: #9333EA !important;
+    }
+
+    /* Header & Navigation in Light Mode */
+    html.light #navbar {
+      background-color: rgba(248, 250, 252, 0.85) !important;
+      border-bottom-color: #E2E8F0 !important;
+    }
+    html.light .nav-blur-scrolled {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.85) !important;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06) !important;
+    }
+    html.light #mobileDrawer {
+      background-color: rgba(255, 255, 255, 0.97) !important;
+      border-color: #CBD5E1 !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    /* Gradients and Special Visual Elements */
+    html.light .dual-gradient-text {
+      background: linear-gradient(135deg, #0F172A 15%, #2563EB 50%, #9333EA 90%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    html.light .bg-grid-cyber {
+      background-image: 
+        linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(147, 51, 234, 0.08) 1px, transparent 1px) !important;
+    }
+    html.light .perspective-grid {
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(37, 99, 235, 0.08) 0%, transparent 65%),
+        linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(147, 51, 234, 0.06) 1px, transparent 1px) !important;
+    }
+
+    /* Tilt Cards and Shadows */
+    html.light .tilt-card {
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04) !important;
+    }
+    html.light .tilt-card:hover {
+      box-shadow: 0 20px 35px -8px rgba(37, 99, 235, 0.14), 0 8px 16px -4px rgba(147, 51, 234, 0.08) !important;
+    }
+    html.light .shadow-glow-blue {
+      box-shadow: 0 0 25px -4px rgba(37, 99, 235, 0.25) !important;
+    }
+    html.light .shadow-glow-purple {
+      box-shadow: 0 0 25px -4px rgba(147, 51, 234, 0.25) !important;
+    }
+    html.light .shadow-glow-dual {
+      box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.14), 0 8px 20px -6px rgba(147, 51, 234, 0.1) !important;
+    }
+    html.light .shadow-\[0_15px_35px_rgba\(0\,0\,0\,0\.6\)\] {
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    /* Form Inputs */
+    html.light input,
+    html.light textarea {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    html.light input:focus,
+    html.light textarea:focus {
+      border-color: #2563EB !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    }
+    html.light input::placeholder,
+    html.light textarea::placeholder {
+      color: #94A3B8 !important;
+    }
+
+    /* Modal */
+    html.light #certPreviewModal {
+      background-color: rgba(15, 23, 42, 0.6) !important;
+    }
+    html.light #certPreviewModal > div {
+      background-color: #FFFFFF !important;
+      border-color: #CBD5E1 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    /* Portrait Silhouette */
+    html.light #portraitSilhouette svg circle[fill="#0F1117"],
+    html.light #portraitSilhouette svg path[fill="#0F1117"] {
+      fill: #FFFFFF !important;
+    }
+
+    /* Hover State Overrides */
+    html.light .hover\:bg-\[\#121520\]:hover {
+      background-color: #F1F5F9 !important;
+    }
+    html.light .hover\:text-\[\#F5F5F7\]:hover {
+      color: #0F172A !important;
+    }
   </style>
 </head>
 <body class="bg-[#060709] text-[#F5F5F7] font-sans antialiased selection:bg-[#3B82F6] selection:text-white overflow-x-hidden">
@@ -141,8 +336,20 @@
         <a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#contact">CONTACT</a>
       </nav>
 
-      <!-- Availability Indicator & Resume Link -->
-      <div class="flex items-center space-x-4">
+      <!-- Availability Indicator & Resume Link & Theme Toggle -->
+      <div class="flex items-center space-x-3 sm:space-x-4">
+        <!-- Theme Toggle Button -->
+        <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark theme" title="Toggle Light / Dark Mode" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0F1117] border border-[#2D354F] text-[#9499A8] hover:text-[#60A5FA] hover:border-[#3B82F6] hover:shadow-glow-blue transition-all duration-300 focus:outline-none">
+          <!-- Sun Icon (Active in dark mode: switch to light) -->
+          <svg id="themeIconSun" class="w-4 h-4 transition-transform duration-300 hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <!-- Moon Icon (Active in light mode: switch to dark) -->
+          <svg id="themeIconMoon" class="w-4 h-4 hidden transition-transform duration-300 hover:-rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+
         <a id="navResumeBtn" href="#home" target="_blank" class="hidden sm:inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#0F1117] border border-[#2D354F] text-[11px] font-mono tracking-wider text-[#60A5FA] hover:border-[#3B82F6] hover:shadow-glow-blue transition-all">
           <span>RESUME</span>
           <span>↓</span>
@@ -172,9 +379,15 @@
       <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#certificates" onclick="toggleMobileMenu()">05 // CERTIFICATES</a>
       <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#contact" onclick="toggleMobileMenu()">06 // CONTACT</a>
       <a id="mobileResumeBtn" class="hover:text-[#60A5FA] transition-colors py-1 block" href="#home" target="_blank" onclick="toggleMobileMenu()">07 // DOWNLOAD RESUME ↓</a>
-      <div class="pt-3 border-t border-[#1D2233] flex items-center space-x-2 text-xs">
-        <span class="w-2 h-2 rounded-full bg-[#60A5FA]"></span>
-        <span class="text-[#E2E4E9] tracking-widest uppercase text-[10px]">AVAILABLE FOR OPPORTUNITIES</span>
+      <div class="pt-3 border-t border-[#1D2233] flex items-center justify-between">
+        <div class="flex items-center space-x-2 text-xs">
+          <span class="w-2 h-2 rounded-full bg-[#60A5FA]"></span>
+          <span class="text-[#E2E4E9] tracking-widest uppercase text-[10px]">AVAILABLE</span>
+        </div>
+        <button id="mobileThemeToggleBtn" type="button" class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#060709] border border-[#2D354F] text-xs font-mono text-[#60A5FA] hover:border-[#3B82F6] transition-all">
+          <span id="mobileThemeIcon">☀️</span>
+          <span id="mobileThemeText">LIGHT MODE</span>
+        </button>
       </div>
     </div>
   </header>
@@ -749,9 +962,20 @@
       renderer.toneMappingExposure = 1.35;
       container.appendChild(renderer.domElement);
 
-      // Studio Lighting
-      const ambient = new THREE.AmbientLight(0x0c0d18, 1.2);
+      // Studio Lighting (Adaptive to light/dark themes)
+      const isLightInitial = document.documentElement.classList.contains('light');
+      const ambient = new THREE.AmbientLight(isLightInitial ? 0x94a3b8 : 0x0c0d18, isLightInitial ? 1.8 : 1.2);
       scene.add(ambient);
+
+      window.addEventListener('themeChanged', (e) => {
+        if (e.detail && e.detail.theme === 'light') {
+          ambient.color.setHex(0x94a3b8);
+          ambient.intensity = 1.8;
+        } else {
+          ambient.color.setHex(0x0c0d18);
+          ambient.intensity = 1.2;
+        }
+      });
 
       const keyBlue = new THREE.DirectionalLight(0x3b82f6, 4.5);
       keyBlue.position.set(6, 5, 5);
@@ -879,6 +1103,99 @@
 
   <!-- UI INTERACTIONS & GSAP -->
   <script>
+    // Theme Management Logic
+    function updateThemeUI(theme) {
+      const isLight = theme === 'light';
+      const sunIcon = document.getElementById('themeIconSun');
+      const moonIcon = document.getElementById('themeIconMoon');
+      const desktopBtn = document.getElementById('themeToggleBtn');
+      const mobileIcon = document.getElementById('mobileThemeIcon');
+      const mobileText = document.getElementById('mobileThemeText');
+
+      if (sunIcon && moonIcon) {
+        if (isLight) {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+          if (desktopBtn) {
+            desktopBtn.setAttribute('title', 'Switch to Dark Mode');
+            desktopBtn.setAttribute('aria-label', 'Switch to Dark Mode');
+          }
+        } else {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+          if (desktopBtn) {
+            desktopBtn.setAttribute('title', 'Switch to Light Mode');
+            desktopBtn.setAttribute('aria-label', 'Switch to Light Mode');
+          }
+        }
+      }
+
+      if (mobileIcon && mobileText) {
+        mobileIcon.textContent = isLight ? '🌙' : '☀️';
+        mobileText.textContent = isLight ? 'DARK MODE' : 'LIGHT MODE';
+      }
+    }
+
+    function setTheme(theme, triggerTransition = true) {
+      if (triggerTransition) {
+        document.documentElement.classList.add('theme-transitioning');
+      }
+
+      if (theme === 'light') {
+        document.documentElement.classList.add('light');
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      }
+
+      try {
+        localStorage.setItem('portfolio-theme', theme);
+        localStorage.setItem('theme', theme);
+      } catch (err) {
+        console.warn('Storage permission notice:', err);
+      }
+
+      updateThemeUI(theme);
+      window.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme } }));
+
+      if (triggerTransition) {
+        window.setTimeout(() => {
+          document.documentElement.classList.remove('theme-transitioning');
+        }, 320);
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      setTheme(next, true);
+    }
+
+    // Initialize UI icons to current active class
+    const initialActiveTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+    updateThemeUI(initialActiveTheme);
+
+    const desktopThemeBtn = document.getElementById('themeToggleBtn');
+    if (desktopThemeBtn) {
+      desktopThemeBtn.addEventListener('click', toggleTheme);
+    }
+
+    const mobileThemeBtn = document.getElementById('mobileThemeToggleBtn');
+    if (mobileThemeBtn) {
+      mobileThemeBtn.addEventListener('click', toggleTheme);
+    }
+
+    // Listen to system theme change if no explicit user preference saved
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        const saved = localStorage.getItem('portfolio-theme') || localStorage.getItem('theme');
+        if (!saved) {
+          setTheme(e.matches ? 'dark' : 'light', true);
+        }
+      });
+    }
+
     // Dynamic Year
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
