@@ -1112,7 +1112,7 @@
     async function loadProjects() {
       try {
         let projects = [];
-        const q = query(collection(db, "projects"), where("isPublished", "==", true), orderBy("order", "asc"));
+        const q = query(collection(db, "projects"), where("isPublished", "==", true));
         const snapshot = await getDocs(q);
 
         snapshot.forEach(docSnap => {
@@ -1126,6 +1126,8 @@
             projects = settingsSnap.data().list;
           }
         }
+
+        projects.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
 
         if (projects.length > 0) {
           const container = document.getElementById('publicProjectsGrid');
@@ -1235,47 +1237,80 @@
     // 4. Skills
     async function loadSkills() {
       try {
-        const q = query(collection(db, "skills"), where("isPublished", "==", true), orderBy("order", "asc"));
+        const q = query(collection(db, "skills"), where("isPublished", "==", true));
         const snapshot = await getDocs(q);
-        const skills = [];
+        let skills = [];
         snapshot.forEach(docSnap => skills.push(docSnap.data()));
 
-        if (skills.length > 0) {
-          const categories = ['Programming', 'Web Development', 'Tools'];
-          const container = document.getElementById('publicSkillsGrid');
-
-          container.innerHTML = categories.map((cat, idx) => {
-            const inCat = skills.filter(s => s.category.toLowerCase().includes(cat.toLowerCase()));
-            const colors = [
-              { border: 'hover:border-[#3B82F6]', shadow: 'hover:shadow-glow-blue', tag: 'text-[#60A5FA]', dot: 'bg-[#3B82F6]' },
-              { border: 'hover:border-[#A855F7]', shadow: 'hover:shadow-glow-purple', tag: 'text-[#C084FC]', dot: 'bg-[#A855F7]' },
-              { border: 'hover:border-[#3B82F6]', shadow: 'hover:shadow-glow-blue', tag: 'text-[#60A5FA]', dot: 'bg-[#60A5FA]' }
-            ][idx % 3];
-
-            return `
-              <div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] ${colors.border} transition-all ${colors.shadow}">
-                <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#1D2233]">
-                  <span class="font-mono text-xs ${colors.tag} font-bold tracking-wider">GROUP 0${idx + 1}</span>
-                  <span class="text-[11px] font-mono text-[#9499A8] uppercase">${escapeHtml(cat)}</span>
-                </div>
-                <h3 class="font-display text-xl font-bold text-[#F5F5F7] mb-6 uppercase">
-                  ${escapeHtml(cat)}
-                </h3>
-                <div class="space-y-3">
-                  ${inCat.map(s => `
-                    <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#3B82F6]/50 transition-colors">
-                      <div class="flex items-center space-x-3">
-                        <span class="w-2 h-2 rounded-full ${colors.dot} shadow-[0_0_8px_#3B82F6]"></span>
-                        <span class="font-mono text-sm font-semibold text-[#F5F5F7]">${escapeHtml(s.name)}</span>
-                      </div>
-                      ${s.level ? `<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">${escapeHtml(s.level)}</span>` : ''}
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-            `;
-          }).join('');
+        // Default fallback if database has no entries yet
+        if (skills.length === 0) {
+          skills = [
+            { name: 'C', category: 'Programming', level: 'Core Fundamentals', order: 1 },
+            { name: 'C++', category: 'Programming', level: 'OOP / DSA', order: 2 },
+            { name: 'HTML5', category: 'Web Development', level: 'Semantics', order: 3 },
+            { name: 'CSS3', category: 'Web Development', level: 'Layouts / Flex / Grid', order: 4 },
+            { name: 'JavaScript', category: 'Web Development', level: 'ES6+ / DOM', order: 5 },
+            { name: 'Git', category: 'Tools', level: 'Version Control', order: 6 },
+            { name: 'GitHub', category: 'Tools', level: 'Repositories', order: 7 },
+            { name: 'VS Code', category: 'Tools', level: 'Environment', order: 8 }
+          ];
         }
+
+        skills.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
+        // Dynamically detect all distinct categories preserving logical order
+        const preferredOrder = ['Programming', 'Web Development', 'Frameworks', 'Tools', 'Cloud'];
+        const categorySet = [];
+
+        preferredOrder.forEach(cat => {
+          if (skills.some(s => (s.category || '').toLowerCase() === cat.toLowerCase())) {
+            categorySet.push(cat);
+          }
+        });
+
+        skills.forEach(s => {
+          const rawCat = (s.category || 'General').trim();
+          if (!categorySet.some(c => c.toLowerCase() === rawCat.toLowerCase())) {
+            categorySet.push(rawCat);
+          }
+        });
+
+        const container = document.getElementById('publicSkillsGrid');
+        if (!container) return;
+
+        container.innerHTML = categorySet.map((cat, idx) => {
+          const inCat = skills.filter(s => (s.category || '').toLowerCase() === cat.toLowerCase());
+          if (inCat.length === 0) return '';
+
+          const colors = [
+            { border: 'hover:border-[#3B82F6]', shadow: 'hover:shadow-glow-blue', tag: 'text-[#60A5FA]', dot: 'bg-[#3B82F6]' },
+            { border: 'hover:border-[#A855F7]', shadow: 'hover:shadow-glow-purple', tag: 'text-[#C084FC]', dot: 'bg-[#A855F7]' },
+            { border: 'hover:border-[#3B82F6]', shadow: 'hover:shadow-glow-blue', tag: 'text-[#60A5FA]', dot: 'bg-[#60A5FA]' }
+          ][idx % 3];
+
+          return `
+            <div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] ${colors.border} transition-all ${colors.shadow}">
+              <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#1D2233]">
+                <span class="font-mono text-xs ${colors.tag} font-bold tracking-wider">GROUP 0${idx + 1}</span>
+                <span class="text-[11px] font-mono text-[#9499A8] uppercase">${escapeHtml(cat)}</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#F5F5F7] mb-6 uppercase">
+                ${escapeHtml(cat)}
+              </h3>
+              <div class="space-y-3">
+                ${inCat.map(s => `
+                  <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#3B82F6]/50 transition-colors">
+                    <div class="flex items-center space-x-3">
+                      <span class="w-2 h-2 rounded-full ${colors.dot} shadow-[0_0_8px_#3B82F6]"></span>
+                      <span class="font-mono text-sm font-semibold text-[#F5F5F7]">${escapeHtml(s.name)}</span>
+                    </div>
+                    ${s.level ? `<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">${escapeHtml(s.level)}</span>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
       } catch (err) {
         console.warn("Skills fallback notice:", err);
       }
@@ -1284,47 +1319,77 @@
     // 5. Education
     async function loadEducation() {
       try {
-        const q = query(collection(db, "education"), where("isPublished", "==", true), orderBy("order", "asc"));
+        const q = query(collection(db, "education"), where("isPublished", "==", true));
         const snapshot = await getDocs(q);
-        const education = [];
+        let education = [];
         snapshot.forEach(docSnap => education.push(docSnap.data()));
 
-        if (education.length > 0) {
-          const container = document.getElementById('publicEducationTimeline');
-          container.innerHTML = education.map((edu, idx) => {
-            const isBlue = idx % 2 === 0;
-            const nodeColor = isBlue ? 'border-[#3B82F6] shadow-[0_0_12px_#3B82F6] bg-[#60A5FA]' : 'border-[#A855F7] shadow-[0_0_12px_#A855F7] bg-[#C084FC]';
-            const hoverBorder = isBlue ? 'hover:border-[#3B82F6]/60 hover:shadow-glow-blue' : 'hover:border-[#A855F7]/60 hover:shadow-glow-purple';
-            const tagColor = isBlue ? 'text-[#60A5FA]' : 'text-[#C084FC]';
-
-            return `
-              <div class="relative group">
-                <div class="absolute -left-[37px] md:-left-[53px] top-2 w-4 h-4 rounded-full bg-[#060709] border-2 ${nodeColor} flex items-center justify-center">
-                  <span class="w-1.5 h-1.5 rounded-full ${isBlue ? 'bg-[#60A5FA]' : 'bg-[#C084FC]'}"></span>
-                </div>
-                <div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] ${hoverBorder} transition-all">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span class="px-3 py-1 rounded-full bg-[#060709] border border-[#2D354F] text-xs font-mono ${tagColor} font-semibold">
-                      [ACADEMIC YEAR: ${escapeHtml(edu.startYear || '')} — ${escapeHtml(edu.endYear || '')}]
-                    </span>
-                    <span class="text-xs font-mono text-[#9499A8] tracking-wide uppercase">
-                      ${escapeHtml(edu.institution || '')}
-                    </span>
-                  </div>
-                  <h3 class="font-display text-2xl font-bold text-[#F5F5F7] mt-2 group-hover:text-[#60A5FA] transition-colors">
-                    ${escapeHtml(edu.degree)}
-                  </h3>
-                  <p class="text-base text-[#C084FC] font-mono mt-1">
-                    ${escapeHtml(edu.specialization || '')}
-                  </p>
-                  <div class="mt-4 pt-4 border-t border-[#1D2233] text-xs font-mono text-[#9499A8]">
-                    ${escapeHtml(edu.description || '')}
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('');
+        // Default fallback if database has no entries yet
+        if (education.length === 0) {
+          education = [
+            {
+              degree: 'Bachelor of Technology (B.Tech)',
+              institution: 'Lokmanya Tilak College Of Engineering',
+              specialization: 'Computer Science & Engineering',
+              startYear: '2025',
+              endYear: '2029',
+              description: 'Undergraduate Program focused on Core Computing, Data Structures, Algorithms and Modern Engineering.',
+              order: 1
+            },
+            {
+              degree: 'Senior Secondary Education (12th)',
+              institution: 'Swami Vivekanand Jr. College',
+              specialization: 'Science & Mathematics',
+              startYear: '2023',
+              endYear: '2025',
+              description: 'Higher Secondary coursework with foundation in Physics, Chemistry, and Advanced Mathematics.',
+              order: 2
+            }
+          ];
         }
+
+        education.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
+        const container = document.getElementById('publicEducationTimeline');
+        if (!container) return;
+
+        container.innerHTML = education.map((edu, idx) => {
+          const isBlue = idx % 2 === 0;
+          const nodeColor = isBlue ? 'border-[#3B82F6] shadow-[0_0_12px_#3B82F6] bg-[#60A5FA]' : 'border-[#A855F7] shadow-[0_0_12px_#A855F7] bg-[#C084FC]';
+          const hoverBorder = isBlue ? 'hover:border-[#3B82F6]/60 hover:shadow-glow-blue' : 'hover:border-[#A855F7]/60 hover:shadow-glow-purple';
+          const tagColor = isBlue ? 'text-[#60A5FA]' : 'text-[#C084FC]';
+
+          return `
+            <div class="relative group">
+              <div class="absolute -left-[37px] md:-left-[53px] top-2 w-4 h-4 rounded-full bg-[#060709] border-2 ${nodeColor} flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full ${isBlue ? 'bg-[#60A5FA]' : 'bg-[#C084FC]'}"></span>
+              </div>
+              <div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] ${hoverBorder} transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-[#060709] border border-[#2D354F] text-xs font-mono ${tagColor} font-semibold">
+                    [ACADEMIC YEAR: ${escapeHtml(edu.startYear || '')}${edu.endYear ? ` — ${escapeHtml(edu.endYear)}` : ''}]
+                  </span>
+                  <span class="text-xs font-mono text-[#9499A8] tracking-wide uppercase">
+                    ${escapeHtml(edu.institution || '')}
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-[#F5F5F7] mt-2 group-hover:text-[#60A5FA] transition-colors">
+                  ${escapeHtml(edu.degree || '')}
+                </h3>
+                ${edu.specialization ? `
+                  <p class="text-base text-[#C084FC] font-mono mt-1">
+                    ${escapeHtml(edu.specialization)}
+                  </p>
+                ` : ''}
+                ${edu.description ? `
+                  <div class="mt-4 pt-4 border-t border-[#1D2233] text-xs font-mono text-[#9499A8]">
+                    ${escapeHtml(edu.description)}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
       } catch (err) {
         console.warn("Education fallback notice:", err);
       }
