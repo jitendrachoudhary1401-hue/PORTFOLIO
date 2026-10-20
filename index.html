@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title id="pageTitle">Jitendra Choudhary — Creative Developer &amp; Engineering Student</title>
+  <meta name="description" content="Portfolio of Jitendra Choudhary, engineering student exploring technology, creative problem-solving, and building high-performance digital experiences."/>
+  
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  
+  <!-- Three.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060709',
+            'obsidian-alt': '#08090C',
+            surface: '#0F1117',
+            'surface-card': '#121520',
+            'surface-card-hover': '#171B29',
+            'border-subtle': '#1D2233',
+            'border-accent': '#2D354F',
+            'electric-blue': '#3B82F6',
+            'electric-blue-light': '#60A5FA',
+            'royal-purple': '#A855F7',
+            'royal-purple-light': '#C084FC',
+            'text-primary': '#F5F5F7',
+            'text-platinum': '#E2E4E9',
+            'text-muted': '#9499A8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-blue': '0 0 35px -5px rgba(59, 130, 246, 0.35)',
+            'glow-purple': '0 0 35px -5px rgba(168, 85, 247, 0.35)',
+            'glow-dual': '0 0 40px -8px rgba(59, 130, 246, 0.25), 0 0 60px -12px rgba(168, 85, 247, 0.2)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::selection {
+      background-color: #3B82F6;
+      color: #FFFFFF;
+    }
+    
+    .bg-grid-cyber {
+      background-image: 
+        linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .perspective-grid {
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.12) 0%, transparent 65%),
+        linear-gradient(to right, rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(192, 132, 252, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .dual-gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 15%, #60A5FA 50%, #C084FC 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .blue-purple-border {
+      position: relative;
+    }
+    .blue-purple-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.6), rgba(168, 85, 247, 0.5), rgba(59, 130, 246, 0.15));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-blur-scrolled {
+      background: rgba(6, 7, 9, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(45, 53, 79, 0.7);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#060709] text-[#F5F5F7] font-sans antialiased selection:bg-[#3B82F6] selection:text-white overflow-x-hidden">
+  
+  <!-- NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6 px-6 md:px-12 lg:px-20 backdrop-blur-md bg-[#060709]/75 border-b border-[#1D2233]" id="navbar">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Left: Logo / Name -->
+      <a class="group flex items-center space-x-3" href="#home">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-[#3B82F6] to-[#C084FC] inline-block shadow-[0_0_12px_rgba(59,130,246,0.8)] group-hover:scale-125 transition-transform duration-300"></span>
+        <span id="navBrandName" class="font-display font-bold tracking-wider text-sm md:text-base text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors">
+          JITENDRA CHOUDHARY
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-xs font-mono tracking-widest text-[#9499A8]">
+        <a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#home">HOME</a>
+        <a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#about">ABOUT</a>
+        <a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#projects">PROJECTS</a>
+        <a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#skills">SKILLS</a>
+        <a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#education">EDUCATION</a>
+        <a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#certificates">CERTIFICATES</a>
+        <a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#contact">CONTACT</a>
+      </nav>
+
+      <!-- Availability Indicator & Resume Link -->
+      <div class="flex items-center space-x-4">
+        <a id="navResumeBtn" href="#home" target="_blank" class="hidden sm:inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#0F1117] border border-[#2D354F] text-[11px] font-mono tracking-wider text-[#60A5FA] hover:border-[#3B82F6] hover:shadow-glow-blue transition-all">
+          <span>RESUME</span>
+          <span>↓</span>
+        </a>
+        <div class="hidden lg:inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-[#0F1117] border border-[#2D354F] text-[11px] font-mono tracking-wider shadow-[0_0_15px_rgba(59,130,246,0.15)]">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#60A5FA] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#A855F7]"></span>
+          </span>
+          <span class="text-[#E2E4E9] text-[10px] tracking-widest uppercase font-semibold">AVAILABLE FOR OPPORTUNITIES</span>
+        </div>
+        <button aria-label="Toggle menu" class="md:hidden p-2 text-[#9499A8] hover:text-[#F5F5F7] focus:outline-none" id="mobileMenuBtn">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="hidden md:hidden mt-4 pt-4 pb-6 px-6 bg-[#0F1117]/95 backdrop-blur-2xl border border-[#2D354F] rounded-xl flex-col space-y-4 font-mono text-sm tracking-wider text-[#9499A8]" id="mobileDrawer">
+      <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#home" onclick="toggleMobileMenu()">00 // HOME</a>
+      <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#about" onclick="toggleMobileMenu()">01 // ABOUT</a>
+      <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#projects" onclick="toggleMobileMenu()">02 // PROJECTS</a>
+      <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#skills" onclick="toggleMobileMenu()">03 // TOOLKIT</a>
+      <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#education" onclick="toggleMobileMenu()">04 // EDUCATION</a>
+      <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#certificates" onclick="toggleMobileMenu()">05 // CERTIFICATES</a>
+      <a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#contact" onclick="toggleMobileMenu()">06 // CONTACT</a>
+      <a id="mobileResumeBtn" class="hover:text-[#60A5FA] transition-colors py-1 block" href="#home" target="_blank" onclick="toggleMobileMenu()">07 // DOWNLOAD RESUME ↓</a>
+      <div class="pt-3 border-t border-[#1D2233] flex items-center space-x-2 text-xs">
+        <span class="w-2 h-2 rounded-full bg-[#60A5FA]"></span>
+        <span class="text-[#E2E4E9] tracking-widest uppercase text-[10px]">AVAILABLE FOR OPPORTUNITIES</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (#home) -->
+  <section class="relative min-h-screen w-full flex items-center justify-center pt-28 pb-16 px-6 md:px-12 lg:px-20 overflow-hidden bg-[#060709] perspective-grid" id="home">
+    <!-- Ambient Lighting Glows -->
+    <div class="absolute top-1/4 -right-20 w-[30rem] h-[30rem] bg-[#3B82F6]/[0.08] rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute -bottom-10 -left-20 w-[28rem] h-[28rem] bg-[#A855F7]/[0.08] rounded-full blur-[130px] pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45rem] h-[45rem] bg-[#1D2233]/20 rounded-full blur-[160px] pointer-events-none"></div>
+
+    <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10 my-auto">
+      
+      <!-- Left Column: Editorial Headline, Bio, CTAs, Stats -->
+      <div class="lg:col-span-7 flex flex-col justify-center space-y-6 md:space-y-8 hero-content">
+        <!-- Overhead pill badge -->
+        <div class="inline-flex items-center space-x-3">
+          <span id="heroRoleBadge" class="px-4 py-1.5 rounded-full border border-[#2D354F] bg-[#0F1117]/80 text-[11px] font-mono tracking-widest text-[#60A5FA] uppercase font-semibold backdrop-blur-md shadow-[0_0_20px_rgba(59,130,246,0.12)]">
+            ENGINEERING STUDENT · ASPIRING DEVELOPER
+          </span>
+        </div>
+
+        <!-- Typography -->
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold tracking-tighter leading-[0.98] text-[#F5F5F7]">
+          <span class="block text-xs md:text-sm font-mono tracking-[0.3em] text-[#9499A8] uppercase font-normal mb-2">PORTFOLIO OF</span>
+          <span id="heroNameText" class="block text-[#F5F5F7] tracking-tight">JITENDRA CHOUDHARY</span>
+          <span id="heroTaglineText" class="block dual-gradient-text tracking-tight mt-1">BUILDING DIGITAL EXPERIENCES.</span>
+        </h1>
+
+        <!-- Supporting Bio Text -->
+        <p id="heroBioText" class="text-base sm:text-lg md:text-xl text-[#9499A8] font-normal max-w-xl leading-relaxed">
+          I'm Jitendra Choudhary, an engineering student passionate about technology, creative problem-solving, and building meaningful digital experiences.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#60A5FA] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-blue hover:shadow-[0_0_40px_rgba(59,130,246,0.55)] transition-all duration-300 transform active:scale-95 group" href="#projects">
+            <span>EXPLORE MY WORK</span>
+            <span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+          </a>
+
+          <a class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-[#0F1117]/70 border border-[#2D354F] hover:border-[#C084FC]/70 hover:bg-[#121520] text-[#E2E4E9] font-mono text-xs tracking-wider uppercase transition-all duration-300 shadow-[0_0_15px_rgba(168,85,247,0.08)] active:scale-95" href="#contact">
+            LET'S CONNECT
+          </a>
+
+          <a id="heroResumeBtn" href="#home" target="_blank" class="hidden inline-flex items-center justify-center px-6 py-4 rounded-xl bg-[#0F1117] border border-[#2D354F] hover:border-[#3B82F6] text-[#60A5FA] font-mono text-xs tracking-wider uppercase transition-all">
+            <span>RESUME 📄</span>
+          </a>
+        </div>
+
+        <!-- Developer Stats -->
+        <div class="pt-8 border-t border-[#1D2233] grid grid-cols-3 gap-6 max-w-lg">
+          <div>
+            <div class="font-display text-2xl font-bold text-[#F5F5F7]">EST. 2024</div>
+            <div class="font-mono text-[11px] text-[#9499A8] tracking-wider mt-1">DEV JOURNEY</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl font-bold text-[#60A5FA]">ACTIVE</div>
+            <div class="font-mono text-[11px] text-[#9499A8] tracking-wider mt-1">LEARNING PATH</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl font-bold text-[#C084FC]">FOCUS</div>
+            <div class="font-mono text-[11px] text-[#9499A8] tracking-wider mt-1">CLEAN CODE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Three.js 3D Sculpture + Dedicated Portrait Frame -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center space-y-6 py-4 lg:py-0">
+        
+        <!-- Live Interactive Three.js 3D Sculpture Container -->
+        <div class="w-full rounded-2xl bg-[#0F1117]/80 border border-[#2D354F] shadow-glow-dual overflow-hidden relative group">
+          <div class="absolute top-3 left-4 right-4 flex items-center justify-between z-20 pointer-events-none">
+            <span class="px-2.5 py-1 rounded bg-[#060709]/80 border border-[#2D354F] text-[10px] font-mono text-[#60A5FA] tracking-wider uppercase backdrop-blur-sm">
+              3D CORE INTERACTIVE
+            </span>
+            <span class="text-[9px] font-mono text-[#C084FC] tracking-widest uppercase">THREE.JS SCENE</span>
+          </div>
+
+          <div class="w-full h-[360px] lg:h-[400px] bg-transparent relative z-10 block cursor-grab active:cursor-grabbing" id="threejsHeroContainer"></div>
+        </div>
+
+        <!-- Dedicated Portrait Frame Container -->
+        <div class="w-full rounded-2xl bg-[#0F1117]/90 border border-[#2D354F] p-4 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md group hover:border-[#60A5FA]/60 transition-all duration-300 relative">
+          <!-- Architectural Corner Accents -->
+          <div class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#3B82F6]"></div>
+          <div class="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#C084FC]"></div>
+          <div class="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#3B82F6]"></div>
+          <div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#C084FC]"></div>
+
+          <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#060709] border border-[#1D2233] flex flex-col justify-between p-4 group/img">
+            <!-- Top Metadata -->
+            <div class="flex items-center justify-between z-10">
+              <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded bg-[#0F1117]/90 border border-[#2D354F] text-[10px] font-mono text-[#60A5FA] tracking-wider uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]"></span>
+                <span id="portraitBadgeName">PORTRAIT // J. CHOUDHARY</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[#121520] border border-[#2D354F] text-[9px] font-mono text-[#9499A8] tracking-widest uppercase">DEV.RAW</span>
+            </div>
+
+            <!-- Real Photograph or Developer Silhouette -->
+            <div class="relative my-auto flex items-center justify-center py-4 w-full h-full overflow-hidden">
+              <img id="portraitPhotoImg" src="" alt="Jitendra Choudhary" class="hidden w-full h-full object-cover rounded-lg"/>
+              <div id="portraitSilhouette" class="flex items-center justify-center py-6 opacity-75">
+                <svg class="w-48 h-48 text-[#1D2233]" fill="none" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="100" cy="100" opacity="0.6" r="86" stroke="#2D354F" stroke-dasharray="4 4" stroke-width="1.5"></circle>
+                  <circle cx="100" cy="75" fill="#0F1117" r="30" stroke="#3B82F6" stroke-width="1.8"></circle>
+                  <path d="M48 165 C52 122 75 116 100 116 C125 116 148 122 152 165" fill="#0F1117" stroke="#A855F7" stroke-width="1.8"></path>
+                  <circle cx="100" cy="72" fill="#60A5FA" r="2"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Replacement / Identity Bottom Strip -->
+            <div class="relative z-10 w-full p-3 rounded-lg bg-[#0F1117]/90 border border-[#2D354F] text-center space-y-1">
+              <div id="portraitCardName" class="text-xs font-mono font-semibold text-[#F5F5F7] tracking-wider uppercase">
+                JITENDRA CHOUDHARY
+              </div>
+              <p id="portraitCardSubtitle" class="text-[11px] font-mono text-[#9499A8]">
+                CSE (AI/ML) · Creative Developer
+              </p>
+            </div>
+          </div>
+
+          <!-- Technical Metadata Footer -->
+          <div class="mt-3 pt-2 border-t border-[#1D2233] flex items-center justify-between text-[10px] font-mono text-[#9499A8] px-1">
+            <span class="tracking-wider uppercase">ASPECT 4:5 · HI-RES PROFILE</span>
+            <span class="text-[#60A5FA] uppercase tracking-widest font-semibold">ONLINE // VERIFIED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down Anchor -->
+    <a class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 text-[#9499A8] hover:text-[#60A5FA] transition-colors z-20 group" href="#about">
+      <span class="font-mono text-[10px] tracking-widest uppercase">SCROLL</span>
+      <div class="w-4 h-8 rounded-full border border-[#2D354F] flex items-start justify-center p-1 group-hover:border-[#3B82F6] transition-colors">
+        <div class="w-1 h-2 rounded-full bg-[#60A5FA] animate-bounce mt-0.5 shadow-[0_0_6px_#3B82F6]"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- 2. ABOUT SECTION (#about) -->
+  <section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#08090C]" id="about">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center space-x-3 mb-12">
+        <span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">01 // ABOUT</span>
+        <div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Column -->
+        <div class="lg:col-span-5 space-y-8">
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7] leading-[1.08]">
+            CURIOUS BY NATURE.<br/>
+            <span class="dual-gradient-text">BUILDER BY CHOICE.</span>
+          </h2>
+          <div class="pl-6 border-l-2 border-[#A855F7] relative bg-[#0F1117]/30 py-4 pr-4 rounded-r-xl border-y border-r border-[#1D2233]">
+            <p class="font-mono text-xs tracking-widest text-[#C084FC] uppercase mb-2 font-semibold">CORE PHILOSOPHY</p>
+            <p class="text-[#E2E4E9] text-sm md:text-base leading-relaxed italic font-light">
+              "Great engineering isn't just about syntax—it's about understanding how pieces connect, simplifying complexity, and creating software people enjoy using."
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Narrative & Info Cards -->
+        <div class="lg:col-span-7 space-y-10">
+          <div class="space-y-5">
+            <p id="aboutTextMain" class="text-lg md:text-xl text-[#E2E4E9] font-normal leading-relaxed">
+              I'm an engineering student exploring the intersection of technology, design, and problem-solving. I enjoy learning new tools, experimenting with ideas, and turning concepts into practical projects.
+            </p>
+            <p id="aboutTextSecondary" class="text-base md:text-lg text-[#9499A8] font-normal leading-relaxed">
+              My goal is to keep improving, build useful digital experiences, and grow into a developer who combines technical ability with creative thinking.
+            </p>
+          </div>
+
+          <!-- 3 Info Cards -->
+          <div class="border-t border-[#1D2233] divide-y divide-[#1D2233]">
+            <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 group hover:bg-[#0F1117]/40 px-3 rounded-lg transition-colors">
+              <div class="flex items-baseline space-x-4">
+                <span class="font-mono text-xs text-[#3B82F6] font-bold tracking-wider">01</span>
+                <h3 class="font-display text-base font-bold text-[#F5F5F7] tracking-wide uppercase group-hover:text-[#60A5FA] transition-colors">
+                  CURRENT FOCUS
+                </h3>
+              </div>
+              <p class="text-xs md:text-sm text-[#9499A8] max-w-md leading-relaxed sm:text-right">
+                Learning, experimenting, and developing technical skills across core computer science, AI/ML, and modern web frameworks.
+              </p>
+            </div>
+
+            <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 group hover:bg-[#0F1117]/40 px-3 rounded-lg transition-colors">
+              <div class="flex items-baseline space-x-4">
+                <span class="font-mono text-xs text-[#A855F7] font-bold tracking-wider">02</span>
+                <h3 class="font-display text-base font-bold text-[#F5F5F7] tracking-wide uppercase group-hover:text-[#C084FC] transition-colors">
+                  MY APPROACH
+                </h3>
+              </div>
+              <p class="text-xs md:text-sm text-[#9499A8] max-w-md leading-relaxed sm:text-right">
+                Curiosity, consistency, experimentation, and problem-solving grounded in clean architectural fundamentals.
+              </p>
+            </div>
+
+            <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 group hover:bg-[#0F1117]/40 px-3 rounded-lg transition-colors">
+              <div class="flex items-baseline space-x-4">
+                <span class="font-mono text-xs text-[#60A5FA] font-bold tracking-wider">03</span>
+                <h3 class="font-display text-base font-bold text-[#F5F5F7] tracking-wide uppercase group-hover:text-[#3B82F6] transition-colors">
+                  MY GOAL
+                </h3>
+              </div>
+              <p class="text-xs md:text-sm text-[#9499A8] max-w-md leading-relaxed sm:text-right">
+                Build meaningful projects and grow into an impactful software developer crafting high-performance tools.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SELECTED WORK SECTION (#projects) -->
+  <section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#060709]" id="projects">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">02 // SELECTED WORK</span>
+            <div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7]">
+            SELECTED WORK.
+          </h2>
+        </div>
+        <p class="text-xs font-mono text-[#9499A8] uppercase tracking-wider max-w-md">
+          IDEAS INTO REALITY. SHOWCASING HANDS-ON LEARNING &amp; EXPLORATIONS.
+        </p>
+      </div>
+
+      <!-- Asymmetrical Gallery Grid (Populated dynamically from Firestore) -->
+      <div id="publicProjectsGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Default fallback featured project card -->
+        <article class="lg:col-span-12 tilt-card rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#60A5FA]/60 hover:shadow-glow-dual overflow-hidden group">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div class="lg:col-span-7 bg-[#08090C] p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#1D2233] flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute inset-0 bg-grid-cyber opacity-40 pointer-events-none"></div>
+              <div class="relative z-10 flex items-center justify-between pb-6 border-b border-[#1D2233]">
+                <div class="flex items-center space-x-2">
+                  <span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#3B82F6]/60"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#A855F7]/60"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#2D354F]"></span>
+                  <span class="ml-2 font-mono text-[11px] text-[#9499A8]">sys://campuscare.platform</span>
+                </div>
+                <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">
+                  FEATURED 01
+                </span>
+              </div>
+              <div class="relative z-10 py-10 my-auto flex flex-col justify-center font-mono text-xs text-[#9499A8] space-y-2">
+                <div class="text-[#60A5FA]">&gt; class CampusCareReportingFlow {</div>
+                <div class="pl-4 text-[#F5F5F7]">public: auto dispatchIssueTicket(const IncidentReport&amp; report);</div>
+                <div class="pl-4 text-[#C084FC]">// Real-time facility reporting &amp; transparent administrative feedback loops</div>
+                <div class="text-[#60A5FA]">&gt; };</div>
+              </div>
+              <div class="relative z-10 pt-6 border-t border-[#1D2233] flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#060709] text-[11px] font-mono text-[#60A5FA] border border-[#2D354F]">[HTML5]</span>
+                <span class="px-3 py-1 rounded-full bg-[#060709] text-[11px] font-mono text-[#C084FC] border border-[#2D354F]">[JavaScript]</span>
+                <span class="px-3 py-1 rounded-full bg-[#060709] text-[11px] font-mono text-[#9499A8] border border-[#1D2233]">[Firebase]</span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between space-y-8 bg-[#0F1117]">
+              <div>
+                <span class="font-mono text-xs text-[#60A5FA] tracking-widest uppercase">CAMPUS UTILITIES &amp; MANAGEMENT</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors mt-2">
+                  CampusCare System
+                </h3>
+                <p class="text-sm md:text-base text-[#9499A8] leading-relaxed mt-4">
+                  A transparent digital platform enabling students to report campus and hostel issues directly, tracking resolution stages with live status updates.
+                </p>
+              </div>
+              <div class="pt-6 border-t border-[#1D2233] flex items-center justify-between">
+                <a class="inline-flex items-center text-xs font-mono tracking-wider font-semibold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors" href="https://campus-care-system.vercel.app/" target="_blank">
+                  <span>LIVE DEMO</span>
+                  <span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+                </a>
+                <span class="text-[11px] font-mono text-[#9499A8]">VERCEL HOSTED</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 Fallback -->
+        <article class="lg:col-span-6 tilt-card rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#3B82F6]/60 hover:shadow-glow-blue overflow-hidden flex flex-col justify-between group">
+          <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+                <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">PROJECT // 02</span>
+                <span class="text-[11px] font-mono text-[#9499A8]">COMMUNITY</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors mt-4">
+                Rescue Paw
+              </h3>
+              <p class="text-sm text-[#9499A8] leading-relaxed mt-3">
+                Emergency stray animal welfare application conceived to mobilize local rescue volunteers, clinics, and witnessing citizens through geo-tagged incident reporting.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#1D2233] flex items-center justify-between text-xs font-mono">
+              <span class="text-[#60A5FA]">[JavaScript · Firebase]</span>
+              <span class="text-[#9499A8]">PROTOTYPE</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 Fallback -->
+        <article class="lg:col-span-6 tilt-card rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7]/60 hover:shadow-glow-purple overflow-hidden flex flex-col justify-between group">
+          <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+                <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#C084FC]">PROJECT // 03</span>
+                <span class="text-[11px] font-mono text-[#9499A8]">AI / VISION</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#F5F5F7] group-hover:text-[#C084FC] transition-colors mt-4">
+                Aero Vision
+              </h3>
+              <p class="text-sm text-[#9499A8] leading-relaxed mt-3">
+                Computer vision research exploring detection architectures for aerial and drone imagery across variable altitudes, noise thresholds, and illumination conditions.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#1D2233] flex items-center justify-between text-xs font-mono">
+              <span class="text-[#C084FC]">[Python · OpenCV · AI/ML]</span>
+              <span class="text-[#9499A8]">RESEARCH</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SKILLS / TOOLKIT SECTION (#skills) -->
+  <section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#08090C]" id="skills">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">03 // TOOLKIT</span>
+        <div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7]">
+          TOOLS I'M LEARNING.<br/>
+          <span class="dual-gradient-text">SKILLS I'M BUILDING.</span>
+        </h2>
+        <p class="text-xs font-mono text-[#9499A8] uppercase tracking-wider max-w-xs">
+          HONEST, GROWTH-ORIENTED TOOLKIT WITHOUT ARBITRARY PERCENTAGE BARS.
+        </p>
+      </div>
+
+      <!-- Minimalist Dynamic Grid -->
+      <div id="publicSkillsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Rendered dynamically from Firestore skills -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EDUCATION SECTION (#education) -->
+  <section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#060709]" id="education">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">04 // EDUCATION</span>
+        <div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7]">
+          THE JOURNEY IN PROGRESS.
+        </h2>
+        <p class="text-xs font-mono text-[#9499A8] uppercase tracking-wider">
+          ACADEMIC FOUNDATION &amp; COMPUTER SCIENCE ESSENTIALS
+        </p>
+      </div>
+
+      <!-- Vertical Timeline with Luminous Nodes -->
+      <div id="publicEducationTimeline" class="relative border-l border-[#2D354F] ml-3 md:ml-6 pl-8 md:pl-12 space-y-12">
+        <!-- Rendered dynamically from Firestore -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CERTIFICATES & ACHIEVEMENTS SECTION (#certificates) -->
+  <section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#08090C]" id="certificates">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <span class="text-xs font-mono tracking-widest text-[#C084FC] uppercase font-semibold">05 // CREDENTIALS</span>
+            <div class="h-px w-16 bg-gradient-to-r from-[#A855F7] to-transparent"></div>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7]">
+            CERTIFICATES &amp; ACHIEVEMENTS.
+          </h2>
+        </div>
+        <p class="text-xs font-mono text-[#9499A8] uppercase tracking-wider max-w-sm">
+          VERIFIED COMPETENCIES, TECHNICAL COURSEWORK &amp; RECOGNITIONS.
+        </p>
+      </div>
+
+      <!-- Certificates Gallery Grid -->
+      <div id="publicCertificatesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Populated dynamically from Firestore certificates collection -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT SECTION (#contact) -->
+  <section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#060709]" id="contact">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">06 // CONTACT</span>
+        <div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left: Major Callout Headline & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-[#F5F5F7] leading-[1.02]">
+            HAVE AN IDEA?<br/>
+            <span class="dual-gradient-text">LET'S BUILD IT.</span>
+          </h2>
+          <p class="text-base sm:text-lg text-[#9499A8] max-w-lg leading-relaxed">
+            Interested in collaborating, discussing projects, or connecting over technology? Send an instant message or reach out across channels.
+          </p>
+
+          <!-- Interactive Contact Message Form -->
+          <form id="contactInquiryForm" class="pt-4 space-y-4 max-w-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactName" class="block text-xs font-mono text-[#9499A8] uppercase mb-1">Your Name</label>
+                <input id="contactName" type="text" required placeholder="Alex Mercer" class="w-full px-4 py-3 rounded-xl bg-[#0F1117] border border-[#2D354F] text-xs font-mono text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+              </div>
+              <div>
+                <label for="contactEmail" class="block text-xs font-mono text-[#9499A8] uppercase mb-1">Your Email</label>
+                <input id="contactEmail" type="email" required placeholder="alex@company.com" class="w-full px-4 py-3 rounded-xl bg-[#0F1117] border border-[#2D354F] text-xs font-mono text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+              </div>
+            </div>
+            <div>
+              <label for="contactMsg" class="block text-xs font-mono text-[#9499A8] uppercase mb-1">Message</label>
+              <textarea id="contactMsg" rows="3" required placeholder="Let's build something impactful..." class="w-full px-4 py-3 rounded-xl bg-[#0F1117] border border-[#2D354F] text-xs font-mono text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"></textarea>
+            </div>
+            <button type="submit" id="contactSubmitBtn" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#A855F7] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-dual hover:shadow-[0_0_45px_rgba(59,130,246,0.6)] transition-all duration-300 transform active:scale-95 group">
+              <span id="contactBtnText">SEND INQUIRY</span>
+              <span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+            </button>
+            <div id="contactFormStatus" class="text-xs font-mono mt-2 hidden"></div>
+          </form>
+        </div>
+
+        <!-- Right: Direct Channels Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Email Card -->
+          <a id="contactEmailLink" class="block p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#3B82F6] hover:shadow-glow-blue transition-all group" href="mailto:jitendrachoudhary1401@gmail.com">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-mono text-[#60A5FA] tracking-widest uppercase font-semibold">DIRECT CONTACT</span>
+                <h4 class="font-display text-lg font-bold text-[#F5F5F7] mt-1 group-hover:text-[#60A5FA] transition-colors">
+                  EMAIL
+                </h4>
+                <p id="contactEmailText" class="text-xs font-mono text-[#9499A8] mt-1">jitendrachoudhary1401@gmail.com</p>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-[#060709] border border-[#2D354F] flex items-center justify-center text-[#F5F5F7] group-hover:text-white group-hover:bg-[#3B82F6] group-hover:border-[#3B82F6] transition-all">
+                ↗
+              </span>
+            </div>
+          </a>
+
+          <!-- LinkedIn Card -->
+          <a id="contactLinkedinLink" class="block p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7] hover:shadow-glow-purple transition-all group" href="https://www.linkedin.com/in/jitendra-choudhary-413a34386" rel="noopener noreferrer" target="_blank">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-mono text-[#C084FC] tracking-widest uppercase font-semibold">PROFESSIONAL NETWORK</span>
+                <h4 class="font-display text-lg font-bold text-[#F5F5F7] mt-1 group-hover:text-[#C084FC] transition-colors">
+                  LINKEDIN
+                </h4>
+                <p id="contactLinkedinText" class="text-xs font-mono text-[#9499A8] mt-1">linkedin.com/in/jitendra-choudhary-413a34386</p>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-[#060709] border border-[#2D354F] flex items-center justify-center text-[#F5F5F7] group-hover:text-white group-hover:bg-[#A855F7] group-hover:border-[#A855F7] transition-all">
+                ↗
+              </span>
+            </div>
+          </a>
+
+          <!-- GitHub Card -->
+          <a id="contactGithubLink" class="block p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#60A5FA] hover:shadow-glow-blue transition-all group" href="https://github.com/jitendrachoudhary1401-hue" rel="noopener noreferrer" target="_blank">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-mono text-[#60A5FA] tracking-widest uppercase font-semibold">CODE REPOSITORY</span>
+                <h4 class="font-display text-lg font-bold text-[#F5F5F7] mt-1 group-hover:text-[#60A5FA] transition-colors">
+                  GITHUB
+                </h4>
+                <p id="contactGithubText" class="text-xs font-mono text-[#9499A8] mt-1">github.com/jitendrachoudhary1401-hue</p>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-[#060709] border border-[#2D354F] flex items-center justify-center text-[#F5F5F7] group-hover:text-white group-hover:bg-[#3B82F6] group-hover:border-[#3B82F6] transition-all">
+                ↗
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER -->
+  <footer class="relative py-12 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#060709] text-[#9499A8]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col items-center md:items-start space-y-1">
+        <span id="footerBrandName" class="font-display font-bold text-sm tracking-tight text-[#F5F5F7]">
+          JITENDRA CHOUDHARY
+        </span>
+        <span class="font-mono text-xs text-[#9499A8] tracking-wide">
+          DESIGNED WITH CURIOSITY. BUILT WITH INTENTION.
+        </span>
+      </div>
+
+      <div class="flex items-center space-x-6 text-xs font-mono">
+        <a id="footerGithubLink" class="hover:text-[#60A5FA] transition-colors" href="https://github.com/jitendrachoudhary1401-hue" rel="noopener noreferrer" target="_blank">GITHUB</a>
+        <span class="text-[#2D354F]">/</span>
+        <a id="footerLinkedinLink" class="hover:text-[#C084FC] transition-colors" href="https://www.linkedin.com/in/jitendra-choudhary-413a34386" rel="noopener noreferrer" target="_blank">LINKEDIN</a>
+        <span class="text-[#2D354F]">/</span>
+        <a class="hover:text-[#F5F5F7] transition-colors flex items-center space-x-1 group" href="#home">
+          <span>BACK TO TOP</span>
+          <span class="transform group-hover:-translate-y-0.5 transition-transform text-[#60A5FA]">↑</span>
+        </a>
+        <span class="text-[#2D354F]">/</span>
+        <a class="text-[#60A5FA]/80 hover:text-[#60A5FA] transition-colors" href="admin/login.html">ADMIN 🔒</a>
+      </div>
+
+      <div class="text-[11px] font-mono text-[#9499A8]/80">
+        © <span id="currentYear">2026</span> ALL RIGHTS RESERVED.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Certificate Preview Modal -->
+  <div id="certPreviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="bg-[#0F1117] border border-[#2D354F] rounded-2xl max-w-3xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+        <h3 id="certPreviewTitle" class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">CERTIFICATE PREVIEW</h3>
+        <button onclick="closeCertPreview()" class="text-[#9499A8] hover:text-[#F5F5F7] text-lg font-mono">✕</button>
+      </div>
+      <div id="certPreviewBody" class="w-full h-96 sm:h-[450px] bg-[#060709] rounded-xl overflow-hidden flex items-center justify-center border border-[#1D2233]">
+        <!-- PDF embed or Image -->
+      </div>
+      <div class="flex items-center justify-between pt-2 text-xs font-mono">
+        <span id="certPreviewMeta" class="text-[#9499A8]"></span>
+        <a id="certPreviewDownloadBtn" href="#" target="_blank" class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-glow-blue transition-colors">
+          OPEN DIRECT FILE ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- THREE.JS 3D SCULPTURE SCRIPT -->
+  <script>
+    (function initThreeScene() {
+      const container = document.getElementById('threejsHeroContainer');
+      if (!container) return;
+
+      const width = container.clientWidth || 400;
+      const height = container.clientHeight || 380;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+      camera.position.set(0, 0, 8.0);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.35;
+      container.appendChild(renderer.domElement);
+
+      // Studio Lighting
+      const ambient = new THREE.AmbientLight(0x0c0d18, 1.2);
+      scene.add(ambient);
+
+      const keyBlue = new THREE.DirectionalLight(0x3b82f6, 4.5);
+      keyBlue.position.set(6, 5, 5);
+      scene.add(keyBlue);
+
+      const rimPurple = new THREE.DirectionalLight(0xa855f7, 4.0);
+      rimPurple.position.set(-6, -4, -4);
+      scene.add(rimPurple);
+
+      const cyanPoint = new THREE.PointLight(0x00f0ff, 3.5, 14);
+      cyanPoint.position.set(0, 3, 3);
+      scene.add(cyanPoint);
+
+      const magentaPoint = new THREE.PointLight(0xec4899, 2.5, 12);
+      magentaPoint.position.set(-2, -3, 2);
+      scene.add(magentaPoint);
+
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+
+      // Perspective Grid Floor Helper
+      const gridHelper = new THREE.GridHelper(18, 28, 0x3b82f6, 0x1e1e38);
+      gridHelper.position.y = -3.2;
+      gridHelper.position.z = -1.5;
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = 0.22;
+      scene.add(gridHelper);
+
+      // Reflective Metallic Möbius Torus Knot
+      const coreGeo = new THREE.TorusKnotGeometry(1.65, 0.44, 160, 36, 2, 3);
+      const coreMat = new THREE.MeshPhysicalMaterial({
+        color: 0x161822,
+        emissive: 0x08081a,
+        roughness: 0.12,
+        metalness: 0.95,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08,
+        reflectivity: 0.95
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      rootGroup.add(coreMesh);
+
+      // Outer Cyber Wireframe Lattice
+      const wireGeo = new THREE.IcosahedronGeometry(2.65, 2);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0x60a5fa,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.25
+      });
+      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+      rootGroup.add(wireMesh);
+
+      // Celestial Rings
+      const ringGeo1 = new THREE.TorusGeometry(3.2, 0.016, 16, 120);
+      const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 });
+      const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+      ring1.rotation.x = Math.PI * 0.38;
+      ring1.rotation.y = Math.PI * 0.18;
+      rootGroup.add(ring1);
+
+      const ringGeo2 = new THREE.TorusGeometry(3.6, 0.012, 16, 120);
+      const ringMat2 = new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.55 });
+      const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+      ring2.rotation.x = -Math.PI * 0.3;
+      ring2.rotation.y = -Math.PI * 0.25;
+      rootGroup.add(ring2);
+
+      // Particles
+      const particleCount = 65;
+      const pPos = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        const r = 3.0 + Math.random() * 2.4;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos((Math.random() * 2) - 1);
+        pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        pPos[i * 3 + 2] = r * Math.cos(phi);
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.045, transparent: true, opacity: 0.85 });
+      const particles = new THREE.Points(pGeo, pMat);
+      rootGroup.add(particles);
+
+      // Mouse parallax tracking
+      let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+      window.addEventListener('mousemove', (e) => {
+        const halfX = window.innerWidth / 2;
+        const halfY = window.innerHeight / 2;
+        targetX = (e.clientX - halfX) * 0.0007;
+        targetY = (e.clientY - halfY) * 0.0007;
+      }, { passive: true });
+
+      const onResize = () => {
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || 380;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      };
+      window.addEventListener('resize', onResize);
+
+      const clock = new THREE.Clock();
+      const animate = () => {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        mouseX += (targetX - mouseX) * 0.045;
+        mouseY += (targetY - mouseY) * 0.045;
+
+        rootGroup.rotation.y = t * 0.16 + mouseX * 2.4;
+        rootGroup.rotation.x = Math.sin(t * 0.12) * 0.18 + mouseY * 1.8;
+        ring1.rotation.z = t * 0.14;
+        ring2.rotation.z = -t * 0.12;
+        wireMesh.rotation.y = -t * 0.05;
+        particles.rotation.y = t * 0.04;
+        rootGroup.position.y = Math.sin(t * 0.8) * 0.12;
+
+        renderer.render(scene, camera);
+      };
+      animate();
+    })();
+  </script>
+
+  <!-- UI INTERACTIONS & GSAP -->
+  <script>
+    // Dynamic Year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Scroll Navbar Effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('nav-blur-scrolled');
+        navbar.classList.remove('py-6');
+        navbar.classList.add('py-4');
+      } else {
+        navbar.classList.remove('nav-blur-scrolled');
+        navbar.classList.add('py-6');
+        navbar.classList.remove('py-4');
+      }
+    }, { passive: true });
+
+    // Mobile Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    function toggleMobileMenu() {
+      if (mobileDrawer.classList.contains('hidden')) {
+        mobileDrawer.classList.remove('hidden');
+        mobileDrawer.classList.add('flex');
+      } else {
+        mobileDrawer.classList.add('hidden');
+        mobileDrawer.classList.remove('flex');
+      }
+    }
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    }
+
+    // 3D Tilt Effect on cards
+    function attachTiltEffect() {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.tilt-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -5;
+            const rotateY = ((x - centerX) / centerX) * 5;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+      }
+    }
+    attachTiltEffect();
+
+    // GSAP Reveal
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero-content > *', {
+        y: 35,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.15,
+        ease: 'power3.out'
+      });
+    }
+
+    // Certificate Preview Modal controls
+    window.openCertPreview = function(url, title, type = 'image') {
+      const modal = document.getElementById('certPreviewModal');
+      const body = document.getElementById('certPreviewBody');
+      const titleEl = document.getElementById('certPreviewTitle');
+      const downloadBtn = document.getElementById('certPreviewDownloadBtn');
+
+      titleEl.textContent = title;
+      downloadBtn.href = url;
+
+      if (url.includes('.pdf') || type.includes('pdf')) {
+        body.innerHTML = `<iframe src="${url}" class="w-full h-full border-0"></iframe>`;
+      } else {
+        body.innerHTML = `<img src="${url}" alt="${title}" class="max-w-full max-h-full object-contain"/>`;
+      }
+      modal.classList.remove('hidden');
+    };
+
+    window.closeCertPreview = function() {
+      document.getElementById('certPreviewModal').classList.add('hidden');
+      document.getElementById('certPreviewBody').innerHTML = '';
+    };
+  </script>
+
+  <!-- FIREBASE DATA SYNCHRONIZATION MODULE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+    import { 
+      getFirestore, 
+      doc, 
+      getDoc, 
+      collection, 
+      getDocs, 
+      query, 
+      where, 
+      orderBy,
+      addDoc,
+      serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+    import { firebaseConfig } from "./firebase-config.js";
+
+    // Initialize Firebase Client
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Load Public Content
+    async function loadPublicContent() {
+      await Promise.allSettled([
+        loadProfileAndSocials(),
+        loadResume(),
+        loadProjects(),
+        loadSkills(),
+        loadEducation(),
+        loadCertificates()
+      ]);
+      attachTiltEffect();
+    }
+
+    // 1. Profile & Socials
+    async function loadProfileAndSocials() {
+      try {
+        const [personalSnap, profileSnap, socialsSnap] = await Promise.all([
+          getDoc(doc(db, "settings", "personalInfo")),
+          getDoc(doc(db, "settings", "profile")),
+          getDoc(doc(db, "settings", "socials"))
+        ]);
+
+        const personal = personalSnap.exists() ? personalSnap.data() : {};
+        const profile = profileSnap.exists() ? profileSnap.data() : {};
+        const socials = socialsSnap.exists() ? socialsSnap.data() : {};
+
+        if (personal.name) {
+          document.getElementById('pageTitle').textContent = `${personal.name} — Creative Developer & Engineering Student`;
+          document.getElementById('navBrandName').textContent = personal.name.toUpperCase();
+          document.getElementById('heroNameText').textContent = personal.name.toUpperCase();
+          document.getElementById('portraitBadgeName').textContent = `PORTRAIT // ${personal.name.toUpperCase()}`;
+          document.getElementById('portraitCardName').textContent = personal.name.toUpperCase();
+          document.getElementById('footerBrandName').textContent = personal.name.toUpperCase();
+        }
+
+        if (personal.role) {
+          document.getElementById('heroRoleBadge').textContent = personal.role.toUpperCase();
+          document.getElementById('portraitCardSubtitle').textContent = personal.role;
+        }
+
+        if (personal.tagline) {
+          document.getElementById('heroTaglineText').textContent = personal.tagline.toUpperCase();
+        }
+
+        if (personal.heroIntro) {
+          document.getElementById('heroBioText').textContent = personal.heroIntro;
+        }
+
+        if (personal.about) {
+          document.getElementById('aboutTextMain').textContent = personal.about;
+        }
+
+        // Portrait photo
+        if (profile.photoUrl) {
+          const img = document.getElementById('portraitPhotoImg');
+          const silhouette = document.getElementById('portraitSilhouette');
+          img.src = profile.photoUrl;
+          img.classList.remove('hidden');
+          silhouette.classList.add('hidden');
+        }
+
+        // Channels & Contact
+        const email = (personal.contact && personal.contact.email) || socials.email || 'jitendrachoudhary1401@gmail.com';
+        const github = (personal.contact && personal.contact.github) || socials.github || 'https://github.com/jitendrachoudhary1401-hue';
+        const linkedin = (personal.contact && personal.contact.linkedin) || socials.linkedin || 'https://www.linkedin.com/in/jitendra-choudhary-413a34386';
+
+        if (email) {
+          document.getElementById('contactEmailLink').href = `mailto:${email}`;
+          document.getElementById('contactEmailText').textContent = email;
+        }
+        if (github) {
+          document.getElementById('contactGithubLink').href = github;
+          document.getElementById('contactGithubText').textContent = github.replace('https://', '');
+          document.getElementById('footerGithubLink').href = github;
+        }
+        if (linkedin) {
+          document.getElementById('contactLinkedinLink').href = linkedin;
+          document.getElementById('contactLinkedinText').textContent = linkedin.replace('https://', '');
+          document.getElementById('footerLinkedinLink').href = linkedin;
+        }
+      } catch (err) {
+        console.warn("Notice: Loaded default profile fallback:", err);
+      }
+    }
+
+    // 2. Resume Link
+    async function loadResume() {
+      try {
+        const resumeSnap = await getDoc(doc(db, "settings", "resume"));
+        if (resumeSnap.exists() && resumeSnap.data().fileUrl) {
+          const url = resumeSnap.data().fileUrl;
+          const heroResumeBtn = document.getElementById('heroResumeBtn');
+          const navResumeBtn = document.getElementById('navResumeBtn');
+          const mobileResumeBtn = document.getElementById('mobileResumeBtn');
+
+          heroResumeBtn.href = url;
+          heroResumeBtn.classList.remove('hidden');
+
+          navResumeBtn.href = url;
+          mobileResumeBtn.href = url;
+        }
+      } catch (err) {
+        console.warn("Resume fallback notice:", err);
+      }
+    }
+
+    // 3. Projects
+    async function loadProjects() {
+      try {
+        let projects = [];
+        const q = query(collection(db, "projects"), where("isPublished", "==", true), orderBy("order", "asc"));
+        const snapshot = await getDocs(q);
+
+        snapshot.forEach(docSnap => {
+          projects.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        // Fallback to settings/projectsData if collection hasn't been synced yet
+        if (projects.length === 0) {
+          const settingsSnap = await getDoc(doc(db, "settings", "projectsData"));
+          if (settingsSnap.exists() && settingsSnap.data().list) {
+            projects = settingsSnap.data().list;
+          }
+        }
+
+        if (projects.length > 0) {
+          const container = document.getElementById('publicProjectsGrid');
+          container.innerHTML = projects.map((proj, idx) => {
+            const isFeatured = idx === 0 || proj.featured;
+            const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
+            const colSpan = isFeatured ? 'lg:col-span-12' : 'lg:col-span-6';
+
+            return `
+              <article class="${colSpan} tilt-card rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#60A5FA]/60 hover:shadow-glow-dual overflow-hidden flex flex-col justify-between group">
+                <div class="${isFeatured ? 'grid grid-cols-1 lg:grid-cols-12 items-stretch' : 'p-8 flex-1 flex flex-col justify-between space-y-6'}">
+                  ${isFeatured ? `
+                    <div class="lg:col-span-7 bg-[#08090C] p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#1D2233] flex flex-col justify-between relative overflow-hidden">
+                      <div class="absolute inset-0 bg-grid-cyber opacity-40 pointer-events-none"></div>
+                      <div class="relative z-10 flex items-center justify-between pb-6 border-b border-[#1D2233]">
+                        <div class="flex items-center space-x-2">
+                          <span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#3B82F6]/60"></span>
+                          <span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#A855F7]/60"></span>
+                          <span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#2D354F]"></span>
+                          <span class="ml-2 font-mono text-[11px] text-[#9499A8]">sys://${escapeHtml(proj.title || proj.name).toLowerCase().replace(/\\s+/g, '-')}.sys</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">FEATURED 01</span>
+                      </div>
+                      ${proj.thumbnailUrl ? `
+                        <div class="relative z-10 my-4 rounded-xl overflow-hidden border border-[#2D354F] max-h-56">
+                          <img src="${proj.thumbnailUrl}" alt="${escapeHtml(proj.title || proj.name)}" class="w-full h-full object-cover"/>
+                        </div>
+                      ` : `
+                        <div class="relative z-10 py-10 my-auto flex flex-col justify-center font-mono text-xs text-[#9499A8] space-y-2">
+                          <div class="text-[#60A5FA]">&gt; class ${escapeHtml((proj.title || proj.name || 'System').replace(/[^a-zA-Z]/g, ''))}Architecture {</div>
+                          <div class="pl-4 text-[#F5F5F7]">// High throughput modular code &amp; transparent workflows</div>
+                          <div class="pl-4 text-[#C084FC]">public: auto executePipeline();</div>
+                          <div class="text-[#60A5FA]">&gt; };</div>
+                        </div>
+                      `}
+                      <div class="relative z-10 pt-6 border-t border-[#1D2233] flex flex-wrap gap-2">
+                        ${techs.map(t => `<span class="px-3 py-1 rounded-full bg-[#060709] text-[11px] font-mono text-[#60A5FA] border border-[#2D354F]">[${escapeHtml(t)}]</span>`).join('')}
+                      </div>
+                    </div>
+                    <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between space-y-8 bg-[#0F1117]">
+                      <div>
+                        <span class="font-mono text-xs text-[#60A5FA] tracking-widest uppercase">${escapeHtml(proj.category || 'SYSTEM IMPLEMENTATION')}</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors mt-2">
+                          ${escapeHtml(proj.title || proj.name)}
+                        </h3>
+                        <p class="text-sm md:text-base text-[#9499A8] leading-relaxed mt-4">
+                          ${escapeHtml(proj.problem ? `${proj.problem} ${proj.contribution || ''}` : (proj.description || ''))}
+                        </p>
+                      </div>
+                      <div class="pt-6 border-t border-[#1D2233] flex items-center justify-between">
+                        ${proj.liveUrl ? `
+                          <a class="inline-flex items-center text-xs font-mono tracking-wider font-semibold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors" href="${proj.liveUrl}" target="_blank">
+                            <span>LIVE DEMO</span>
+                            <span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+                          </a>
+                        ` : '<span class="text-xs font-mono text-[#9499A8]">PROTOTYPE STAGE</span>'}
+                        ${proj.githubUrl ? `
+                          <a class="text-[11px] font-mono text-[#9499A8] hover:text-[#C084FC] transition-colors" href="${proj.githubUrl}" target="_blank">GITHUB REPO</a>
+                        ` : ''}
+                      </div>
+                    </div>
+                  ` : `
+                    <div>
+                      <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+                        <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">PROJECT // 0${idx + 1}</span>
+                        <span class="text-[11px] font-mono text-[#9499A8]">${escapeHtml(proj.category || 'FEATURED')}</span>
+                      </div>
+                      ${proj.thumbnailUrl ? `
+                        <div class="my-4 rounded-xl overflow-hidden border border-[#2D354F] max-h-48">
+                          <img src="${proj.thumbnailUrl}" alt="${escapeHtml(proj.title || proj.name)}" class="w-full h-full object-cover"/>
+                        </div>
+                      ` : ''}
+                      <h3 class="font-display text-xl font-bold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors mt-4">
+                        ${escapeHtml(proj.title || proj.name)}
+                      </h3>
+                      <p class="text-sm text-[#9499A8] leading-relaxed mt-3">
+                        ${escapeHtml(proj.problem ? `${proj.problem} ${proj.contribution || ''}` : (proj.description || ''))}
+                      </p>
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap gap-1.5 mb-4">
+                        ${techs.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-[#060709] text-[10px] font-mono text-[#C084FC] border border-[#2D354F]">[${escapeHtml(t)}]</span>`).join('')}
+                      </div>
+                      <div class="pt-4 border-t border-[#1D2233] flex items-center justify-between text-xs font-mono">
+                        ${proj.liveUrl ? `
+                          <a class="inline-flex items-center font-semibold text-[#F5F5F7] hover:text-[#60A5FA] transition-colors" href="${proj.liveUrl}" target="_blank">
+                            <span>VIEW DEMO</span>
+                            <span class="ml-1">↗</span>
+                          </a>
+                        ` : '<span class="text-[#9499A8]">EXPLORATION</span>'}
+                        ${proj.githubUrl ? `
+                          <a class="text-[#9499A8] hover:text-[#C084FC] transition-colors" href="${proj.githubUrl}" target="_blank">GITHUB REPO</a>
+                        ` : ''}
+                      </div>
+                    </div>
+                  `}
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        console.warn("Projects fallback notice:", err);
+      }
+    }
+
+    // 4. Skills
+    async function loadSkills() {
+      try {
+        const q = query(collection(db, "skills"), where("isPublished", "==", true), orderBy("order", "asc"));
+        const snapshot = await getDocs(q);
+        const skills = [];
+        snapshot.forEach(docSnap => skills.push(docSnap.data()));
+
+        if (skills.length > 0) {
+          const categories = ['Programming', 'Web Development', 'Tools'];
+          const container = document.getElementById('publicSkillsGrid');
+
+          container.innerHTML = categories.map((cat, idx) => {
+            const inCat = skills.filter(s => s.category.toLowerCase().includes(cat.toLowerCase()));
+            const colors = [
+              { border: 'hover:border-[#3B82F6]', shadow: 'hover:shadow-glow-blue', tag: 'text-[#60A5FA]', dot: 'bg-[#3B82F6]' },
+              { border: 'hover:border-[#A855F7]', shadow: 'hover:shadow-glow-purple', tag: 'text-[#C084FC]', dot: 'bg-[#A855F7]' },
+              { border: 'hover:border-[#3B82F6]', shadow: 'hover:shadow-glow-blue', tag: 'text-[#60A5FA]', dot: 'bg-[#60A5FA]' }
+            ][idx % 3];
+
+            return `
+              <div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] ${colors.border} transition-all ${colors.shadow}">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#1D2233]">
+                  <span class="font-mono text-xs ${colors.tag} font-bold tracking-wider">GROUP 0${idx + 1}</span>
+                  <span class="text-[11px] font-mono text-[#9499A8] uppercase">${escapeHtml(cat)}</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-[#F5F5F7] mb-6 uppercase">
+                  ${escapeHtml(cat)}
+                </h3>
+                <div class="space-y-3">
+                  ${inCat.map(s => `
+                    <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#3B82F6]/50 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <span class="w-2 h-2 rounded-full ${colors.dot} shadow-[0_0_8px_#3B82F6]"></span>
+                        <span class="font-mono text-sm font-semibold text-[#F5F5F7]">${escapeHtml(s.name)}</span>
+                      </div>
+                      ${s.level ? `<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">${escapeHtml(s.level)}</span>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        console.warn("Skills fallback notice:", err);
+      }
+    }
+
+    // 5. Education
+    async function loadEducation() {
+      try {
+        const q = query(collection(db, "education"), where("isPublished", "==", true), orderBy("order", "asc"));
+        const snapshot = await getDocs(q);
+        const education = [];
+        snapshot.forEach(docSnap => education.push(docSnap.data()));
+
+        if (education.length > 0) {
+          const container = document.getElementById('publicEducationTimeline');
+          container.innerHTML = education.map((edu, idx) => {
+            const isBlue = idx % 2 === 0;
+            const nodeColor = isBlue ? 'border-[#3B82F6] shadow-[0_0_12px_#3B82F6] bg-[#60A5FA]' : 'border-[#A855F7] shadow-[0_0_12px_#A855F7] bg-[#C084FC]';
+            const hoverBorder = isBlue ? 'hover:border-[#3B82F6]/60 hover:shadow-glow-blue' : 'hover:border-[#A855F7]/60 hover:shadow-glow-purple';
+            const tagColor = isBlue ? 'text-[#60A5FA]' : 'text-[#C084FC]';
+
+            return `
+              <div class="relative group">
+                <div class="absolute -left-[37px] md:-left-[53px] top-2 w-4 h-4 rounded-full bg-[#060709] border-2 ${nodeColor} flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full ${isBlue ? 'bg-[#60A5FA]' : 'bg-[#C084FC]'}"></span>
+                </div>
+                <div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] ${hoverBorder} transition-all">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-[#060709] border border-[#2D354F] text-xs font-mono ${tagColor} font-semibold">
+                      [ACADEMIC YEAR: ${escapeHtml(edu.startYear || '')} — ${escapeHtml(edu.endYear || '')}]
+                    </span>
+                    <span class="text-xs font-mono text-[#9499A8] tracking-wide uppercase">
+                      ${escapeHtml(edu.institution || '')}
+                    </span>
+                  </div>
+                  <h3 class="font-display text-2xl font-bold text-[#F5F5F7] mt-2 group-hover:text-[#60A5FA] transition-colors">
+                    ${escapeHtml(edu.degree)}
+                  </h3>
+                  <p class="text-base text-[#C084FC] font-mono mt-1">
+                    ${escapeHtml(edu.specialization || '')}
+                  </p>
+                  <div class="mt-4 pt-4 border-t border-[#1D2233] text-xs font-mono text-[#9499A8]">
+                    ${escapeHtml(edu.description || '')}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        console.warn("Education fallback notice:", err);
+      }
+    }
+
+    // 6. Certificates Gallery
+    async function loadCertificates() {
+      try {
+        const q = query(collection(db, "certificates"), where("isPublished", "==", true));
+        const snapshot = await getDocs(q);
+        const certificates = [];
+        snapshot.forEach(docSnap => certificates.push({ id: docSnap.id, ...docSnap.data() }));
+
+        const container = document.getElementById('publicCertificatesGrid');
+        if (certificates.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] text-center font-mono text-xs text-[#9499A8]">
+              Verified certificates being cataloged. Check back soon.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = certificates.map(cert => `
+          <div class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7] hover:shadow-glow-purple transition-all flex flex-col justify-between space-y-4 group">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-[#1D2233] text-[10px] font-mono">
+                <span class="px-2 py-0.5 rounded bg-[#060709] border border-[#2D354F] text-[#C084FC]">VERIFIED CREDENTIAL</span>
+                <span class="text-[#9499A8]">${escapeHtml(cert.issueDate || '')}</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#F5F5F7] group-hover:text-[#C084FC] transition-colors mt-3">
+                ${escapeHtml(cert.title)}
+              </h3>
+              <div class="text-xs font-mono text-[#60A5FA] mt-1">${escapeHtml(cert.issuer || cert.issuingOrganization || '')}</div>
+              <p class="text-xs font-mono text-[#9499A8] leading-relaxed mt-2 line-clamp-3">
+                ${escapeHtml(cert.description || '')}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-[#1D2233] flex items-center justify-between">
+              ${cert.fileUrl ? `
+                <button onclick="openCertPreview('${cert.fileUrl}', '${escapeHtml(cert.title)}', '${cert.fileType || ''}')" class="inline-flex items-center text-xs font-mono text-[#F5F5F7] group-hover:text-[#C084FC] font-semibold transition-colors">
+                  <span>PREVIEW</span>
+                  <span class="ml-1.5">↗</span>
+                </button>
+              ` : '<span class="text-xs font-mono text-[#9499A8]">DIGITAL RECORD</span>'}
+
+              ${cert.verificationUrl ? `
+                <a href="${cert.verificationUrl}" target="_blank" class="text-[11px] font-mono text-[#9499A8] hover:text-[#60A5FA] transition-colors">
+                  VERIFY ID
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.warn("Certificates fallback notice:", err);
+      }
+    }
+
+    // Contact Form Submission Handler
+    const inquiryForm = document.getElementById('contactInquiryForm');
+    inquiryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMsg').value.trim();
+      const status = document.getElementById('contactFormStatus');
+      const btn = document.getElementById('contactSubmitBtn');
+      const btnText = document.getElementById('contactBtnText');
+
+      if (!name || !email || !message) return;
+
+      btn.disabled = true;
+      btnText.textContent = 'DISPATCHING...';
+      status.classList.add('hidden');
+
+      try {
+        await addDoc(collection(db, "contacts"), {
+          name,
+          email,
+          message,
+          timestamp: serverTimestamp(),
+          createdAt: new Date().toISOString()
+        });
+
+        status.textContent = "Thank you! Your message has been securely delivered to Jitendra.";
+        status.className = "text-xs font-mono mt-2 text-emerald-400 block";
+        inquiryForm.reset();
+      } catch (err) {
+        console.error("Message send error:", err);
+        status.textContent = "Inquiry sent via mailto fallback.";
+        status.className = "text-xs font-mono mt-2 text-[#9499A8] block";
+        window.location.href = `mailto:jitendrachoudhary1401@gmail.com?subject=Message from ${encodeURIComponent(name)}&body=${encodeURIComponent(message)}`;
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'SEND INQUIRY';
+      }
+    });
+
+    // Execute load
+    loadPublicContent();
+  </script>
+</body>
+</html>

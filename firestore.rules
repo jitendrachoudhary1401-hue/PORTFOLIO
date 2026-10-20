@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Designated Administrator check using immutable Firebase UID
+    function isSoleAdmin() {
+      return request.auth != null && request.auth.uid == 'fHna0rKgAtOPYsFiD6xufpHoLii1';
+    }
+
+    // Helper to check if a document is published for public viewing
+    function isPublished() {
+      return resource.data.visibility == 'published' || resource.data.isPublished == true;
+    }
+
+    // Settings (Profile, Socials, Resume, Services, Stats)
+    // Public can read to render portfolio
+    // Only sole admin can update
+    match /settings/{document=**} {
+      allow read: if true;
+      allow write: if isSoleAdmin();
+    }
+
+    // Projects collection:
+    // Public can read only published projects; Admin can read all
+    // Only sole admin can create, update, delete
+    match /projects/{projectId} {
+      allow read: if isPublished() || isSoleAdmin();
+      allow write: if isSoleAdmin();
+    }
+
+    // Certificates collection:
+    // Public can read only published certificates; Admin can read all
+    // Only sole admin can create, update, delete
+    match /certificates/{certificateId} {
+      allow read: if isPublished() || isSoleAdmin();
+      allow write: if isSoleAdmin();
+    }
+
+    // Skills collection:
+    // Public can read only published skills; Admin can read all
+    // Only sole admin can create, update, delete
+    match /skills/{skillId} {
+      allow read: if isPublished() || isSoleAdmin();
+      allow write: if isSoleAdmin();
+    }
+
+    // Education collection:
+    // Public can read only published education entries; Admin can read all
+    // Only sole admin can create, update, delete
+    match /education/{educationId} {
+      allow read: if isPublished() || isSoleAdmin();
+      allow write: if isSoleAdmin();
+    }
+
+    // Rate Limiting Attempt Ledger:
+    // Allows public to record failed or successful login attempts stamped with server time
+    // Read is allowed to verify attempt count within rolling window
+    // Modify/Delete restricted to admin only (or automated cleanup)
+    match /loginAttempts/{attemptId} {
+      allow create: if request.resource.data.keys().hasAll(['identifier', 'status', 'timestamp'])
+                    && request.resource.data.identifier is string
+                    && request.resource.data.identifier.size() <= 128
+                    && request.resource.data.status in ['failed', 'success', 'locked']
+                    && request.resource.data.timestamp == request.time;
+      allow read: if true;
+      allow update, delete: if isSoleAdmin();
+    }
+
+    // Contact messages:
+    // Public can submit an inquiry with required string validation
+    // Only sole admin can read, update, or delete
+    match /contacts/{messageId} {
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() <= 100
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 3
+                    && request.resource.data.email.size() <= 120
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() > 0
+                    && request.resource.data.message.size() <= 3000;
+      allow read, update, delete: if isSoleAdmin();
+    }
+  }
+}

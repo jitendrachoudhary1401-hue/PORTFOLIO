@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Portal — Jitendra Choudhary</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060709',
+            'obsidian-alt': '#08090C',
+            surface: '#0F1117',
+            'surface-card': '#121520',
+            'border-subtle': '#1D2233',
+            'border-accent': '#2D354F',
+            'electric-blue': '#3B82F6',
+            'electric-blue-light': '#60A5FA',
+            'royal-purple': '#A855F7',
+            'royal-purple-light': '#C084FC',
+            'text-primary': '#F5F5F7',
+            'text-platinum': '#E2E4E9',
+            'text-muted': '#9499A8'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .bg-grid-cyber {
+      background-image: 
+        linear-gradient(to right, rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow-border {
+      position: relative;
+    }
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(168, 85, 247, 0.4), rgba(59, 130, 246, 0.1));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#060709] text-[#F5F5F7] font-sans antialiased min-h-screen flex items-center justify-center p-4 relative overflow-x-hidden selection:bg-[#3B82F6] selection:text-white">
+  
+  <!-- Cyber Background Ambient Lights -->
+  <div class="fixed inset-0 bg-grid-cyber pointer-events-none"></div>
+  <div class="fixed top-1/4 -right-20 w-96 h-96 bg-[#3B82F6]/10 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="fixed bottom-1/4 -left-20 w-96 h-96 bg-[#A855F7]/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+  <main class="w-full max-w-md relative z-10 py-8">
+    
+    <!-- Top Branding / Return Link -->
+    <div class="flex items-center justify-between mb-8">
+      <a href="../index.html" class="inline-flex items-center space-x-2 text-xs font-mono text-[#9499A8] hover:text-[#60A5FA] transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span>PORTFOLIO SITE</span>
+      </a>
+
+      <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-full bg-[#0F1117] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#3B82F6] animate-pulse"></span>
+        <span>SECURE NODE</span>
+      </div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="bg-[#0F1117]/90 backdrop-blur-xl border border-[#2D354F] rounded-2xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] glow-border">
+      
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#060709] border border-[#2D354F] shadow-[0_0_20px_rgba(59,130,246,0.25)] mb-4">
+          <svg class="w-7 h-7 text-[#60A5FA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+        </div>
+        <h1 class="font-mono text-2xl font-bold tracking-tight text-[#F5F5F7]">ADMINISTRATOR ACCESS</h1>
+        <p class="text-xs font-mono text-[#9499A8] mt-1">Authorized site owner authentication gateway</p>
+      </div>
+
+      <!-- Lockout Warning Banner -->
+      <div id="lockoutBanner" class="hidden mb-6 p-4 rounded-xl bg-red-950/40 border border-red-500/50 text-red-200 text-xs font-mono">
+        <div class="flex items-start space-x-3">
+          <svg class="w-5 h-5 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          <div class="space-y-1.5 flex-1">
+            <div class="font-bold text-red-300">ACCESS RESTRICTED</div>
+            <p id="lockoutMessage">Too many failed login attempts. Please try again after 60 seconds.</p>
+            <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded bg-black/40 border border-red-500/30 text-[11px] font-semibold text-red-300">
+              <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
+              <span>LOCKOUT TIMER: <span id="lockoutCountdown">60</span>s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- General Notification Banner -->
+      <div id="notificationBanner" class="hidden mb-6 p-3.5 rounded-xl border text-xs font-mono">
+        <p id="notificationText"></p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-5">
+        <div>
+          <label for="adminEmail" class="block text-xs font-mono text-[#E2E4E9] font-medium uppercase tracking-wider mb-2">
+            Administrator Email
+          </label>
+          <div class="relative">
+            <input 
+              id="adminEmail" 
+              name="email" 
+              type="email" 
+              required 
+              autocomplete="username"
+              placeholder="admin@example.com"
+              class="w-full px-4 py-3 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-sm font-mono placeholder-[#9499A8]/40 focus:outline-none focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6] transition-colors"
+            />
+            <span class="absolute right-3.5 top-3.5 text-[#9499A8]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206"></path>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="adminPassword" class="text-xs font-mono text-[#E2E4E9] font-medium uppercase tracking-wider">
+              Password
+            </label>
+            <button type="button" id="forgotPasswordBtn" class="text-[11px] font-mono text-[#60A5FA] hover:text-[#C084FC] transition-colors">
+              FORGOT PASSWORD?
+            </button>
+          </div>
+          <div class="relative">
+            <input 
+              id="adminPassword" 
+              name="password" 
+              type="password" 
+              required 
+              autocomplete="current-password"
+              placeholder="••••••••••••"
+              class="w-full px-4 py-3 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-sm font-mono placeholder-[#9499A8]/40 focus:outline-none focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6] transition-colors pr-10"
+            />
+            <button 
+              type="button" 
+              id="togglePasswordBtn" 
+              aria-label="Toggle password visibility"
+              class="absolute right-3 top-3 text-[#9499A8] hover:text-[#F5F5F7] p-1 transition-colors"
+            >
+              <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center space-x-2 text-xs font-mono text-[#9499A8] cursor-pointer">
+            <input type="checkbox" id="rememberMe" checked class="rounded bg-[#08090C] border-[#2D354F] text-[#3B82F6] focus:ring-[#3B82F6] focus:ring-offset-0"/>
+            <span>STAY SIGNED IN</span>
+          </label>
+          <span class="text-[10px] font-mono text-[#9499A8] uppercase">SESSION: ENCRYPTED</span>
+        </div>
+
+        <button 
+          type="submit" 
+          id="submitBtn" 
+          class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#60A5FA] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-[0_0_25px_rgba(59,130,246,0.4)] hover:shadow-[0_0_35px_rgba(59,130,246,0.6)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 group"
+        >
+          <span id="btnText">AUTHENTICATE & ENTER</span>
+          <svg id="btnSpinner" class="hidden animate-spin w-4 h-4 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span id="btnArrow" class="group-hover:translate-x-1 transition-transform">→</span>
+        </button>
+      </form>
+
+      <!-- Security Notice -->
+      <div class="mt-8 pt-6 border-t border-[#1D2233] text-center space-y-1 text-[11px] font-mono text-[#9499A8]">
+        <div>MAX 3 ATTEMPTS PER MINUTE · AUTOMATIC LOCKOUT</div>
+        <div class="text-[10px] text-[#9499A8]/60">All access attempts are cryptographically verified and recorded.</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Password Reset Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0F1117] border border-[#2D354F] rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+        <h3 class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">RESET PASSWORD</h3>
+        <button type="button" id="closeResetModalBtn" class="text-[#9499A8] hover:text-[#F5F5F7]">✕</button>
+      </div>
+      <p class="text-xs font-mono text-[#9499A8] leading-relaxed">
+        Enter your designated administrator email. We will send a secure password reset link directly via Firebase Authentication.
+      </p>
+      <div>
+        <label for="resetEmail" class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">Email Address</label>
+        <input 
+          id="resetEmail" 
+          type="email" 
+          placeholder="admin@example.com"
+          class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"
+        />
+      </div>
+      <div class="flex items-center justify-end space-x-3 pt-2">
+        <button type="button" id="cancelResetBtn" class="px-4 py-2 rounded-lg bg-[#121520] border border-[#2D354F] text-xs font-mono text-[#9499A8] hover:text-[#F5F5F7]">
+          CANCEL
+        </button>
+        <button type="button" id="sendResetBtn" class="px-5 py-2 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-mono text-white font-semibold shadow-glow-blue transition-colors">
+          SEND LINK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Modular Scripts -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+    import { 
+      getAuth, 
+      signInWithEmailAndPassword, 
+      sendPasswordResetEmail,
+      setPersistence,
+      browserLocalPersistence,
+      browserSessionPersistence,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+    import { firebaseConfig, ADMIN_CONFIG } from "../firebase-config.js";
+    import { checkRateLimit, recordFailedAttempt, resetFailedAttempts } from "../auth-rate-limiter.js";
+
+    // Initialize Firebase Services
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // DOM Elements
+    const loginForm = document.getElementById('loginForm');
+    const adminEmail = document.getElementById('adminEmail');
+    const adminPassword = document.getElementById('adminPassword');
+    const rememberMe = document.getElementById('rememberMe');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const btnArrow = document.getElementById('btnArrow');
+    
+    const lockoutBanner = document.getElementById('lockoutBanner');
+    const lockoutCountdown = document.getElementById('lockoutCountdown');
+    const lockoutMessage = document.getElementById('lockoutMessage');
+
+    const notificationBanner = document.getElementById('notificationBanner');
+    const notificationText = document.getElementById('notificationText');
+
+    const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+    const resetModal = document.getElementById('resetModal');
+    const closeResetModalBtn = document.getElementById('closeResetModalBtn');
+    const cancelResetBtn = document.getElementById('cancelResetBtn');
+    const sendResetBtn = document.getElementById('sendResetBtn');
+    const resetEmail = document.getElementById('resetEmail');
+
+    let lockoutTimerInterval = null;
+
+    // Toggle Password Visibility
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPassword = adminPassword.type === 'password';
+      adminPassword.type = isPassword ? 'text' : 'password';
+    });
+
+    // Display Notification
+    function showNotification(msg, type = 'error') {
+      notificationBanner.classList.remove('hidden', 'bg-red-950/40', 'border-red-500/50', 'text-red-300', 'bg-emerald-950/40', 'border-emerald-500/50', 'text-emerald-300');
+      if (type === 'error') {
+        notificationBanner.classList.add('bg-red-950/40', 'border-red-500/50', 'text-red-300');
+      } else {
+        notificationBanner.classList.add('bg-emerald-950/40', 'border-emerald-500/50', 'text-emerald-300');
+      }
+      notificationText.textContent = msg;
+    }
+
+    function clearNotification() {
+      notificationBanner.classList.add('hidden');
+      notificationText.textContent = '';
+    }
+
+    // Lockout Management
+    function startLockoutUI(secondsRemaining) {
+      if (lockoutTimerInterval) clearInterval(lockoutTimerInterval);
+      
+      lockoutBanner.classList.remove('hidden');
+      adminEmail.disabled = true;
+      adminPassword.disabled = true;
+      submitBtn.disabled = true;
+      btnText.textContent = 'ACCESS LOCKED';
+      btnArrow.classList.add('hidden');
+
+      let currentSeconds = Math.max(1, secondsRemaining);
+      lockoutCountdown.textContent = currentSeconds;
+
+      lockoutTimerInterval = setInterval(() => {
+        currentSeconds--;
+        if (currentSeconds <= 0) {
+          clearInterval(lockoutTimerInterval);
+          lockoutTimerInterval = null;
+          endLockoutUI();
+        } else {
+          lockoutCountdown.textContent = currentSeconds;
+        }
+      }, 1000);
+    }
+
+    function endLockoutUI() {
+      lockoutBanner.classList.add('hidden');
+      adminEmail.disabled = false;
+      adminPassword.disabled = false;
+      submitBtn.disabled = false;
+      btnText.textContent = 'AUTHENTICATE & ENTER';
+      btnArrow.classList.remove('hidden');
+      try {
+        localStorage.removeItem('admin_lockout_until');
+      } catch (e) {}
+    }
+
+    // Verify rate limit on page load
+    async function initRateLimit() {
+      const state = await checkRateLimit(db);
+      if (state.locked && state.remainingSeconds > 0) {
+        startLockoutUI(state.remainingSeconds);
+      }
+    }
+    initRateLimit();
+
+    // Check if already authenticated as sole admin
+    onAuthStateChanged(auth, (user) => {
+      if (user && (user.uid === ADMIN_CONFIG.uid || user.email === ADMIN_CONFIG.email)) {
+        window.location.replace('./index.html');
+      }
+    });
+
+    // Handle Form Submit
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearNotification();
+
+      // Check Rate Limit before attempting authentication
+      const rateState = await checkRateLimit(db);
+      if (rateState.locked && rateState.remainingSeconds > 0) {
+        startLockoutUI(rateState.remainingSeconds);
+        return;
+      }
+
+      const email = adminEmail.value.trim();
+      const password = adminPassword.value;
+
+      if (!email || !password) {
+        showNotification("Please provide both email and password.");
+        return;
+      }
+
+      // UI Loading state
+      submitBtn.disabled = true;
+      btnText.textContent = 'VERIFYING CREDENTIALS...';
+      btnSpinner.classList.remove('hidden');
+      btnArrow.classList.add('hidden');
+
+      try {
+        // Set persistence based on checkbox
+        const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
+        await setPersistence(auth, persistence);
+
+        // Firebase Authentication Sign-In
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        // Verify that user is the designated administrator UID
+        if (user.uid !== ADMIN_CONFIG.uid && user.email !== ADMIN_CONFIG.email) {
+          await signOut(auth);
+          await recordFailedAttempt(db);
+          showNotification("Access denied. This account does not possess administrator privileges.");
+          submitBtn.disabled = false;
+          btnText.textContent = 'AUTHENTICATE & ENTER';
+          btnSpinner.classList.add('hidden');
+          btnArrow.classList.remove('hidden');
+          return;
+        }
+
+        // Authentication succeeded: Reset failed attempts ledger
+        await resetFailedAttempts(db);
+
+        showNotification("Authentication successful. Redirecting to dashboard...", "success");
+        setTimeout(() => {
+          window.location.replace('./index.html');
+        }, 600);
+
+      } catch (error) {
+        console.error("Authentication error:", error);
+        
+        // Record failed attempt in rate limiter
+        const updatedRateState = await recordFailedAttempt(db);
+
+        // Check if now locked out
+        if (updatedRateState.locked && updatedRateState.remainingSeconds > 0) {
+          startLockoutUI(updatedRateState.remainingSeconds);
+        } else {
+          // Display secure generic error without revealing user existence
+          if (error.code === 'auth/too-many-requests') {
+            startLockoutUI(60);
+          } else {
+            showNotification("Invalid credentials. Please verify your email and password.");
+          }
+          submitBtn.disabled = false;
+          btnText.textContent = 'AUTHENTICATE & ENTER';
+          btnSpinner.classList.add('hidden');
+          btnArrow.classList.remove('hidden');
+        }
+      }
+    });
+
+    // Password Reset Workflow
+    forgotPasswordBtn.addEventListener('click', () => {
+      resetEmail.value = adminEmail.value || ADMIN_CONFIG.email;
+      resetModal.classList.remove('hidden');
+    });
+
+    closeResetModalBtn.addEventListener('click', () => resetModal.classList.add('hidden'));
+    cancelResetBtn.addEventListener('click', () => resetModal.classList.add('hidden'));
+
+    sendResetBtn.addEventListener('click', async () => {
+      const email = resetEmail.value.trim();
+      if (!email) {
+        alert("Please enter the administrator email.");
+        return;
+      }
+      sendResetBtn.disabled = true;
+      sendResetBtn.textContent = 'SENDING...';
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        alert(`A password reset link has been dispatched to ${email}. Please check your inbox.`);
+        resetModal.classList.add('hidden');
+      } catch (err) {
+        console.error("Password reset error:", err);
+        alert("Failed to send reset link: " + err.message);
+      } finally {
+        sendResetBtn.disabled = false;
+        sendResetBtn.textContent = 'SEND LINK';
+      }
+    });
+  </script>
+</body>
+</html>

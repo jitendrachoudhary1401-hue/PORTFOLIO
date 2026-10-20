@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jitendra Choudhary — Creative Developer &amp; Engineering Student</title>
+<!-- Google Fonts: Space Grotesk & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Three.js Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- GSAP & ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060709',
+            'obsidian-alt': '#08090C',
+            surface: '#0F1117',
+            'surface-card': '#121520',
+            'surface-card-hover': '#171B29',
+            'border-subtle': '#1D2233',
+            'border-accent': '#2D354F',
+            'electric-blue': '#3B82F6',
+            'electric-blue-light': '#60A5FA',
+            'royal-purple': '#A855F7',
+            'royal-purple-light': '#C084FC',
+            'text-primary': '#F5F5F7',
+            'text-platinum': '#E2E4E9',
+            'text-muted': '#9499A8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-blue': '0 0 35px -5px rgba(59, 130, 246, 0.35)',
+            'glow-purple': '0 0 35px -5px rgba(168, 85, 247, 0.35)',
+            'glow-dual': '0 0 40px -8px rgba(59, 130, 246, 0.25), 0 0 60px -12px rgba(168, 85, 247, 0.2)',
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    ::selection {
+      background-color: #3B82F6;
+      color: #FFFFFF;
+    }
+    
+    .bg-grid-cyber {
+      background-image: 
+        linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .perspective-grid {
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.12) 0%, transparent 65%),
+        linear-gradient(to right, rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(192, 132, 252, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .dual-gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 15%, #60A5FA 50%, #C084FC 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .blue-purple-border {
+      position: relative;
+    }
+    .blue-purple-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.6), rgba(168, 85, 247, 0.5), rgba(59, 130, 246, 0.15));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-blur-scrolled {
+      background: rgba(6, 7, 9, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(45, 53, 79, 0.7);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#060709] text-[#F5F5F7] font-sans antialiased selection:bg-[#3B82F6] selection:text-white overflow-x-hidden">
+<!-- NAVIGATION BAR -->
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6 px-6 md:px-12 lg:px-20 backdrop-blur-md bg-[#060709]/75 border-b border-[#1D2233]" id="navbar">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<!-- Left: Logo / Name -->
+<a class="group flex items-center space-x-3" href="#home">
+<span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-[#3B82F6] to-[#C084FC] inline-block shadow-[0_0_12px_rgba(59,130,246,0.8)] group-hover:scale-125 transition-transform duration-300"></span>
+<span class="font-display font-bold tracking-wider text-sm md:text-base text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors">
+          JITENDRA CHOUDHARY
+        </span>
+</a>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center space-x-8 text-xs font-mono tracking-widest text-[#9499A8]">
+<a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#home">HOME</a>
+<a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#about">ABOUT</a>
+<a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#projects">PROJECTS</a>
+<a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#skills">SKILLS</a>
+<a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#education">EDUCATION</a>
+<a class="hover:text-[#F5F5F7] hover:border-b hover:border-[#3B82F6] pb-1 transition-all uppercase" href="#contact">CONTACT</a>
+</nav>
+<!-- Availability Indicator & Mobile Button -->
+<div class="flex items-center space-x-4">
+<div class="hidden sm:inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-[#0F1117] border border-[#2D354F] text-[11px] font-mono tracking-wider shadow-[0_0_15px_rgba(59,130,246,0.15)]">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#60A5FA] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[#A855F7]"></span>
+</span>
+<span class="text-[#E2E4E9] text-[10px] tracking-widest uppercase font-semibold">AVAILABLE FOR OPPORTUNITIES</span>
+</div>
+<button aria-label="Toggle menu" class="md:hidden p-2 text-[#9499A8] hover:text-[#F5F5F7] focus:outline-none" id="mobileMenuBtn">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer -->
+<div class="hidden md:hidden mt-4 pt-4 pb-6 px-6 bg-[#0F1117]/95 backdrop-blur-2xl border border-[#2D354F] rounded-xl flex-col space-y-4 font-mono text-sm tracking-wider text-[#9499A8]" id="mobileDrawer">
+<a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#home" onclick="toggleMobileMenu()">00 // HOME</a>
+<a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#about" onclick="toggleMobileMenu()">01 // ABOUT</a>
+<a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#projects" onclick="toggleMobileMenu()">02 // PROJECTS</a>
+<a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#skills" onclick="toggleMobileMenu()">03 // TOOLKIT</a>
+<a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#education" onclick="toggleMobileMenu()">04 // EDUCATION</a>
+<a class="hover:text-[#F5F5F7] transition-colors py-1 block" href="#contact" onclick="toggleMobileMenu()">05 // CONTACT</a>
+<div class="pt-3 border-t border-[#1D2233] flex items-center space-x-2 text-xs">
+<span class="w-2 h-2 rounded-full bg-[#60A5FA]"></span>
+<span class="text-[#E2E4E9] tracking-widest uppercase text-[10px]">AVAILABLE FOR OPPORTUNITIES</span>
+</div>
+</div>
+</header>
+<!-- 1. HERO SECTION (#home) -->
+<section class="relative min-h-screen w-full flex items-center justify-center pt-28 pb-16 px-6 md:px-12 lg:px-20 overflow-hidden bg-[#060709] perspective-grid" id="home">
+<!-- Futuristic Ambient Lighting Glows -->
+<div class="absolute top-1/4 -right-20 w-[30rem] h-[30rem] bg-[#3B82F6]/[0.08] rounded-full blur-[140px] pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-20 w-[28rem] h-[28rem] bg-[#A855F7]/[0.08] rounded-full blur-[130px] pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45rem] h-[45rem] bg-[#1D2233]/20 rounded-full blur-[160px] pointer-events-none"></div>
+<div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10 my-auto">
+<!-- Left Column: Editorial Headline, Bio, CTAs, Stats -->
+<div class="lg:col-span-7 flex flex-col justify-center space-y-6 md:space-y-8 hero-content">
+<!-- Overhead pill badge -->
+<div class="inline-flex items-center space-x-3">
+<span class="px-4 py-1.5 rounded-full border border-[#2D354F] bg-[#0F1117]/80 text-[11px] font-mono tracking-widest text-[#60A5FA] uppercase font-semibold backdrop-blur-md shadow-[0_0_20px_rgba(59,130,246,0.12)]">
+            ENGINEERING STUDENT · ASPIRING DEVELOPER
+          </span>
+</div>
+<!-- Oversized commanding typography with line-by-line staggered reveal styling -->
+<h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold tracking-tighter leading-[0.98] text-[#F5F5F7]">
+<span class="block text-xs md:text-sm font-mono tracking-[0.3em] text-[#9499A8] uppercase font-normal mb-2">PORTFOLIO OF</span>
+<span class="block text-[#F5F5F7] tracking-tight">JITENDRA CHOUDHARY</span>
+<span class="block dual-gradient-text tracking-tight mt-1">BUILDING DIGITAL EXPERIENCES.</span>
+</h1>
+<!-- Supporting Bio Text -->
+<p class="text-base sm:text-lg md:text-xl text-[#9499A8] font-normal max-w-xl leading-relaxed">
+          I'm Jitendra Choudhary, an engineering student passionate about technology, creative problem-solving, and building meaningful digital experiences.
+        </p>
+<!-- Action Buttons -->
+<div class="pt-2 flex flex-wrap items-center gap-4">
+<!-- Primary with Electric Blue Gradient Accent -->
+<a class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#60A5FA] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-blue hover:shadow-[0_0_40px_rgba(59,130,246,0.55)] transition-all duration-300 transform active:scale-95 group" href="#projects">
+<span>EXPLORE MY WORK</span>
+<span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+</a>
+<!-- Secondary with Subtle Frosted Border -->
+<a class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-[#0F1117]/70 border border-[#2D354F] hover:border-[#C084FC]/70 hover:bg-[#121520] text-[#E2E4E9] font-mono text-xs tracking-wider uppercase transition-all duration-300 shadow-[0_0_15px_rgba(168,85,247,0.08)] active:scale-95" href="#contact">
+            LET'S CONNECT
+          </a>
+</div>
+<!-- Developer Stats: EST. 2024 · DEV JOURNEY | ACTIVE · LEARNING PATH | FOCUS · CLEAN CODE -->
+<div class="pt-8 border-t border-[#1D2233] grid grid-cols-3 gap-6 max-w-lg">
+<div>
+<div class="font-display text-2xl font-bold text-[#F5F5F7]">EST. 2024</div>
+<div class="font-mono text-[11px] text-[#9499A8] tracking-wider mt-1">DEV JOURNEY</div>
+</div>
+<div>
+<div class="font-display text-2xl font-bold text-[#60A5FA]">ACTIVE</div>
+<div class="font-mono text-[11px] text-[#9499A8] tracking-wider mt-1">LEARNING PATH</div>
+</div>
+<div>
+<div class="font-display text-2xl font-bold text-[#C084FC]">FOCUS</div>
+<div class="font-mono text-[11px] text-[#9499A8] tracking-wider mt-1">CLEAN CODE</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive Three.js 3D Sculpture + Dedicated Portrait Frame -->
+<div class="lg:col-span-5 flex flex-col items-center justify-center space-y-6 py-4 lg:py-0">
+<!-- Live Interactive Three.js 3D Sculpture Tag -->
+<div class="w-full rounded-2xl bg-[#0F1117]/80 border border-[#2D354F] shadow-glow-dual overflow-hidden relative group">
+<div class="absolute top-3 left-4 right-4 flex items-center justify-between z-20 pointer-events-none">
+<span class="px-2.5 py-1 rounded bg-[#060709]/80 border border-[#2D354F] text-[10px] font-mono text-[#60A5FA] tracking-wider uppercase backdrop-blur-sm">
+              3D CORE INTERACTIVE
+            </span>
+<span class="text-[9px] font-mono text-[#C084FC] tracking-widest uppercase">THREE.JS SCENE</span>
+</div>
+<!-- STITCH_THREEJS_START:ANIMATION_8 class="w-full h-[360px] lg:h-[400px] bg-transparent relative z-10 block cursor-grab active:cursor-grabbing" -->
+<div class="w-full h-[360px] lg:h-[400px] bg-transparent relative z-10 block cursor-grab active:cursor-grabbing" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_8" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_8');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Self-contained Three.js interactive 3D metallic sculpture with electric blue & purple cinematic lighting
+const container = document.getElementById('threejs-container-ANIMATION_5') || document.querySelector('threejs-scene') || document.body;
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.set(0, 0, 8.0);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.35;
+container.appendChild(renderer.domElement);
+
+// Cinematic Studio Lights: Electric Blue + Deep Royal Violet/Purple
+const ambient = new THREE.AmbientLight(0x0c0d18, 1.2);
+scene.add(ambient);
+
+// Key Electric Blue directional light
+const keyBlue = new THREE.DirectionalLight(0x3b82f6, 4.5);
+keyBlue.position.set(6, 5, 5);
+scene.add(keyBlue);
+
+// Vivid Royal Purple / Violet rim & back light
+const rimPurple = new THREE.DirectionalLight(0xa855f7, 4.0);
+rimPurple.position.set(-6, -4, -4);
+scene.add(rimPurple);
+
+// Intense Neon Blue Point Light near core
+const cyanPoint = new THREE.PointLight(0x00f0ff, 3.5, 14);
+cyanPoint.position.set(0, 3, 3);
+scene.add(cyanPoint);
+
+// Subtle magenta underside fill
+const magentaPoint = new THREE.PointLight(0xec4899, 2.5, 12);
+magentaPoint.position.set(-2, -3, 2);
+scene.add(magentaPoint);
+
+const rootGroup = new THREE.Group();
+scene.add(rootGroup);
+
+// Futuristic Background Coordinate Grid (Cinematic perspective plane)
+const gridHelper = new THREE.GridHelper(18, 28, 0x3b82f6, 0x1e1e38);
+gridHelper.position.y = -3.2;
+gridHelper.position.z = -1.5;
+gridHelper.material.transparent = true;
+gridHelper.material.opacity = 0.22;
+scene.add(gridHelper);
+
+// Main Centerpiece: Intersecting Reflective Metallic Möbius Form
+const coreGeo = new THREE.TorusKnotGeometry(1.65, 0.44, 160, 36, 2, 3);
+const coreMat = new THREE.MeshPhysicalMaterial({
+  color: 0x161822,
+  emissive: 0x08081a,
+  roughness: 0.12,
+  metalness: 0.95,
+  clearcoat: 1.0,
+  clearcoatRoughness: 0.08,
+  reflectivity: 0.95
+});
+const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+rootGroup.add(coreMesh);
+
+// Outer Cyber Wireframe Lattice with electric glow
+const wireGeo = new THREE.IcosahedronGeometry(2.65, 2);
+const wireMat = new THREE.MeshBasicMaterial({
+  color: 0x60a5fa,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.25
+});
+const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+rootGroup.add(wireMesh);
+
+// Dual Orbiting Metallic Celestial Rings
+const ringGeo1 = new THREE.TorusGeometry(3.2, 0.016, 16, 120);
+const ringMat1 = new THREE.MeshBasicMaterial({
+  color: 0x38bdf8,
+  transparent: true,
+  opacity: 0.65
+});
+const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+ring1.rotation.x = Math.PI * 0.38;
+ring1.rotation.y = Math.PI * 0.18;
+rootGroup.add(ring1);
+
+const ringGeo2 = new THREE.TorusGeometry(3.6, 0.012, 16, 120);
+const ringMat2 = new THREE.MeshBasicMaterial({
+  color: 0xc084fc,
+  transparent: true,
+  opacity: 0.55
+});
+const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+ring2.rotation.x = -Math.PI * 0.3;
+ring2.rotation.y = -Math.PI * 0.25;
+rootGroup.add(ring2);
+
+// Satellite Floating Particles (Electric Cyan & Neon Violet)
+const particleCount = 65;
+const pPos = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount; i++) {
+  const r = 3.0 + Math.random() * 2.4;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos((Math.random() * 2) - 1);
+  pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+  pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+  pPos[i * 3 + 2] = r * Math.cos(phi);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+  color: 0x93c5fd,
+  size: 0.045,
+  transparent: true,
+  opacity: 0.85
+});
+const particles = new THREE.Points(pGeo, pMat);
+rootGroup.add(particles);
+
+// Mouse parallax tracking
+let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+const onMouseMove = (e) => {
+  const halfX = window.innerWidth / 2;
+  const halfY = window.innerHeight / 2;
+  targetX = (e.clientX - halfX) * 0.0007;
+  targetY = (e.clientY - halfY) * 0.0007;
+};
+window.addEventListener('mousemove', onMouseMove, { passive: true });
+
+const onResize = () => {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+};
+window.addEventListener('resize', onResize);
+
+const clock = new THREE.Clock();
+const animate = () => {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  mouseX += (targetX - mouseX) * 0.045;
+  mouseY += (targetY - mouseY) * 0.045;
+
+  rootGroup.rotation.y = t * 0.16 + mouseX * 2.4;
+  rootGroup.rotation.x = Math.sin(t * 0.12) * 0.18 + mouseY * 1.8;
+
+  ring1.rotation.z = t * 0.14;
+  ring2.rotation.z = -t * 0.12;
+  wireMesh.rotation.y = -t * 0.05;
+  particles.rotation.y = t * 0.04;
+
+  // Subtle floating bob
+  rootGroup.position.y = Math.sin(t * 0.8) * 0.12;
+
+  renderer.render(scene, camera);
+};
+animate();
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_8 -->
+</div>
+<!-- Dedicated Portrait Frame Container (Clearly marked for photo replacement, No fake stock face) -->
+<div class="w-full rounded-2xl bg-[#0F1117]/90 border border-[#2D354F] p-4 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md group hover:border-[#60A5FA]/60 transition-all duration-300 relative">
+<!-- Architectural Corner Accents in electric blue & purple -->
+<div class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#3B82F6]"></div>
+<div class="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#C084FC]"></div>
+<div class="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#3B82F6]"></div>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#C084FC]"></div>
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#060709] border border-[#1D2233] flex flex-col justify-between p-4 group/img">
+<!-- Top Metadata -->
+<div class="flex items-center justify-between z-10">
+<div class="flex items-center space-x-1.5 px-2.5 py-1 rounded bg-[#0F1117]/90 border border-[#2D354F] text-[10px] font-mono text-[#60A5FA] tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]"></span>
+<span>PORTRAIT // J. CHOUDHARY</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-[#121520] border border-[#2D354F] text-[9px] font-mono text-[#9499A8] tracking-widest uppercase">DEV.RAW</span>
+</div>
+<!-- Monochromatic Minimal Developer Silhouette Silhouette -->
+<div class="relative my-auto flex items-center justify-center py-6 opacity-75">
+<svg class="w-48 h-48 text-[#1D2233]" fill="none" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100" cy="100" opacity="0.6" r="86" stroke="#2D354F" stroke-dasharray="4 4" stroke-width="1.5"></circle>
+<circle cx="100" cy="75" fill="#0F1117" r="30" stroke="#3B82F6" stroke-width="1.8"></circle>
+<path d="M48 165 C52 122 75 116 100 116 C125 116 148 122 152 165" fill="#0F1117" stroke="#A855F7" stroke-width="1.8"></path>
+<circle cx="100" cy="72" fill="#60A5FA" r="2"></circle>
+</svg>
+</div>
+<!-- Replacement Prompt Bottom Strip -->
+<div class="relative z-10 w-full p-3 rounded-lg bg-[#0F1117]/90 border border-[#2D354F] text-center space-y-1">
+<div class="text-xs font-mono font-semibold text-[#F5F5F7] tracking-wider uppercase">
+                JITENDRA CHOUDHARY
+              </div>
+<p class="text-[11px] font-mono text-[#9499A8]">
+                Click or drop your photo to replace
+              </p>
+</div>
+</div>
+<!-- Technical Metadata Footer -->
+<div class="mt-3 pt-2 border-t border-[#1D2233] flex items-center justify-between text-[10px] font-mono text-[#9499A8] px-1">
+<span class="tracking-wider uppercase">ASPECT 4:5 · HI-RES PROFILE</span>
+<span class="text-[#60A5FA] uppercase tracking-widest font-semibold">ONLINE // 2025</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Scroll Down Anchor -->
+<a class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 text-[#9499A8] hover:text-[#60A5FA] transition-colors z-20 group" href="#about">
+<span class="font-mono text-[10px] tracking-widest uppercase">SCROLL</span>
+<div class="w-4 h-8 rounded-full border border-[#2D354F] flex items-start justify-center p-1 group-hover:border-[#3B82F6] transition-colors">
+<div class="w-1 h-2 rounded-full bg-[#60A5FA] animate-bounce mt-0.5 shadow-[0_0_6px_#3B82F6]"></div>
+</div>
+</a>
+</section>
+<!-- 2. ABOUT SECTION (#about) -->
+<section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#08090C]" id="about">
+<div class="max-w-7xl mx-auto">
+<!-- Section Label -->
+<div class="flex items-center space-x-3 mb-12">
+<span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">01 // ABOUT</span>
+<div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+</div>
+<!-- Editorial 2-column layout with generous whitespace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+<!-- Left Column: Headline & Philosophy Quote -->
+<div class="lg:col-span-5 space-y-8">
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7] leading-[1.08]">
+            CURIOUS BY NATURE.<br/>
+<span class="dual-gradient-text">BUILDER BY CHOICE.</span>
+</h2>
+<div class="pl-6 border-l-2 border-[#A855F7] relative bg-[#0F1117]/30 py-4 pr-4 rounded-r-xl border-y border-r border-[#1D2233]">
+<p class="font-mono text-xs tracking-widest text-[#C084FC] uppercase mb-2 font-semibold">CORE PHILOSOPHY</p>
+<p class="text-[#E2E4E9] text-sm md:text-base leading-relaxed italic font-light">
+              "Great engineering isn't just about syntax—it's about understanding how pieces connect, simplifying complexity, and creating software people enjoy using."
+            </p>
+</div>
+</div>
+<!-- Right Column: Narrative & 3 Info Cards -->
+<div class="lg:col-span-7 space-y-10">
+<div class="space-y-5">
+<p class="text-lg md:text-xl text-[#E2E4E9] font-normal leading-relaxed">
+              I'm an engineering student exploring the intersection of technology, design, and problem-solving. I enjoy learning new tools, experimenting with ideas, and turning concepts into practical projects.
+            </p>
+<p class="text-base md:text-lg text-[#9499A8] font-normal leading-relaxed">
+              My goal is to keep improving, build useful digital experiences, and grow into a developer who combines technical ability with creative thinking.
+            </p>
+</div>
+<!-- 3 Elegant Info Cards: 01 CURRENT FOCUS, 02 MY APPROACH, 03 MY GOAL -->
+<div class="border-t border-[#1D2233] divide-y divide-[#1D2233]">
+<!-- Card 01 -->
+<div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 group hover:bg-[#0F1117]/40 px-3 rounded-lg transition-colors">
+<div class="flex items-baseline space-x-4">
+<span class="font-mono text-xs text-[#3B82F6] font-bold tracking-wider">01</span>
+<h3 class="font-display text-base font-bold text-[#F5F5F7] tracking-wide uppercase group-hover:text-[#60A5FA] transition-colors">
+                  CURRENT FOCUS
+                </h3>
+</div>
+<p class="text-xs md:text-sm text-[#9499A8] max-w-md leading-relaxed sm:text-right">
+                Learning, experimenting, and developing technical skills across core computer science and modern web frameworks.
+              </p>
+</div>
+<!-- Card 02 -->
+<div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 group hover:bg-[#0F1117]/40 px-3 rounded-lg transition-colors">
+<div class="flex items-baseline space-x-4">
+<span class="font-mono text-xs text-[#A855F7] font-bold tracking-wider">02</span>
+<h3 class="font-display text-base font-bold text-[#F5F5F7] tracking-wide uppercase group-hover:text-[#C084FC] transition-colors">
+                  MY APPROACH
+                </h3>
+</div>
+<p class="text-xs md:text-sm text-[#9499A8] max-w-md leading-relaxed sm:text-right">
+                Curiosity, consistency, experimentation, and problem-solving grounded in clean architectural fundamentals.
+              </p>
+</div>
+<!-- Card 03 -->
+<div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 group hover:bg-[#0F1117]/40 px-3 rounded-lg transition-colors">
+<div class="flex items-baseline space-x-4">
+<span class="font-mono text-xs text-[#60A5FA] font-bold tracking-wider">03</span>
+<h3 class="font-display text-base font-bold text-[#F5F5F7] tracking-wide uppercase group-hover:text-[#3B82F6] transition-colors">
+                  MY GOAL
+                </h3>
+</div>
+<p class="text-xs md:text-sm text-[#9499A8] max-w-md leading-relaxed sm:text-right">
+                Build meaningful projects and grow into an impactful software developer crafting high-performance tools.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. SELECTED WORK SECTION (#projects) -->
+<section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#060709]" id="projects">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+<div>
+<div class="flex items-center space-x-3 mb-4">
+<span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">02 // SELECTED WORK</span>
+<div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+</div>
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7]">
+            SELECTED WORK.
+          </h2>
+</div>
+<p class="text-xs font-mono text-[#9499A8] uppercase tracking-wider max-w-md">
+          IDEAS INTO REALITY. SHOWCASING HANDS-ON LEARNING &amp; EXPLORATIONS.
+        </p>
+</div>
+<!-- Asymmetrical Gallery Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- PROJECT 01: FEATURED LARGE HERO CARD (Spans 12 columns with Electric Blue/Purple glow) -->
+<article class="lg:col-span-12 tilt-card rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#60A5FA]/60 hover:shadow-glow-dual overflow-hidden group">
+<div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+<!-- Left side: IDE / Terminal Preview -->
+<div class="lg:col-span-7 bg-[#08090C] p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#1D2233] flex flex-col justify-between relative overflow-hidden">
+<div class="absolute inset-0 bg-grid-cyber opacity-40 pointer-events-none"></div>
+<!-- Sleek Dark Chrome Window Header -->
+<div class="relative z-10 flex items-center justify-between pb-6 border-b border-[#1D2233]">
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#3B82F6]/60"></span>
+<span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#A855F7]/60"></span>
+<span class="w-3 h-3 rounded-full bg-[#1D2233] border border-[#2D354F]"></span>
+<span class="ml-2 font-mono text-[11px] text-[#9499A8]">sys://project-core.cpp</span>
+</div>
+<span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">
+                  FEATURED 01
+                </span>
+</div>
+<!-- Geometric Code Architecture Preview -->
+<div class="relative z-10 py-10 my-auto flex flex-col justify-center font-mono text-xs text-[#9499A8] space-y-2">
+<div class="text-[#60A5FA]">&gt; template &lt;typename T, typename Allocator&gt;</div>
+<div class="text-[#F5F5F7]">&gt; class OptimizedDataGraph {</div>
+<div class="pl-4 text-[#9499A8]">// High-throughput modular data routing &amp; memory efficiency</div>
+<div class="pl-4 text-[#C084FC]">public: auto dispatch(const TaskPipeline&amp; pipeline) noexcept;</div>
+<div class="text-[#F5F5F7]">&gt; };</div>
+</div>
+<!-- Technical Spec Pills -->
+<div class="relative z-10 pt-6 border-t border-[#1D2233] flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-[#060709] text-[11px] font-mono text-[#60A5FA] border border-[#2D354F]">[C++]</span>
+<span class="px-3 py-1 rounded-full bg-[#060709] text-[11px] font-mono text-[#C084FC] border border-[#2D354F]">[Data Structures]</span>
+<span class="px-3 py-1 rounded-full bg-[#060709] text-[11px] font-mono text-[#9499A8] border border-[#1D2233]">[Algorithm Optimization]</span>
+</div>
+</div>
+<!-- Right side: Editorial Project Details -->
+<div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between space-y-8 bg-[#0F1117]">
+<div>
+<span class="font-mono text-xs text-[#60A5FA] tracking-widest uppercase">CORE SYSTEM IMPLEMENTATION</span>
+<h3 class="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors mt-2">
+                  PROJECT NAME
+                </h3>
+<p class="text-sm md:text-base text-[#9499A8] leading-relaxed mt-4">
+                  A short description of the project, its purpose, and the problem it solves. Built to explore algorithms, performance optimization, and modular code architecture.
+                </p>
+</div>
+<div class="pt-6 border-t border-[#1D2233] flex items-center justify-between">
+<a class="inline-flex items-center text-xs font-mono tracking-wider font-semibold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors" href="#contact">
+<span>VIEW PROJECT</span>
+<span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+</a>
+<a class="text-[11px] font-mono text-[#9499A8] hover:text-[#C084FC] transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+                  GITHUB REPO
+                </a>
+</div>
+</div>
+</div>
+</article>
+<!-- PROJECT 02 (Complementary Grid Card) -->
+<article class="lg:col-span-6 tilt-card rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#3B82F6]/60 hover:shadow-glow-blue overflow-hidden flex flex-col justify-between group">
+<!-- Abstract UI Mockup Preview -->
+<div class="relative w-full h-64 bg-[#08090C] border-b border-[#1D2233] p-6 flex flex-col justify-between overflow-hidden">
+<div class="absolute inset-0 bg-grid-cyber opacity-30 pointer-events-none"></div>
+<div class="relative z-10 flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">PROJECT // 02</span>
+<span class="text-[11px] font-mono text-[#9499A8]">EDITABLE TEMPLATE</span>
+</div>
+<!-- Wireframe preview -->
+<div class="relative z-10 my-auto p-4 rounded-xl bg-[#0F1117] border border-[#2D354F] space-y-2.5 max-w-sm mx-auto w-full">
+<div class="flex items-center justify-between">
+<div class="h-2 w-16 bg-[#3B82F6]/50 rounded"></div>
+<div class="h-2 w-8 bg-[#A855F7]/50 rounded"></div>
+</div>
+<div class="h-1.5 w-full bg-[#1D2233] rounded"></div>
+<div class="grid grid-cols-3 gap-2 pt-1">
+<div class="h-8 rounded bg-[#08090C] border border-[#1D2233]"></div>
+<div class="h-8 rounded bg-[#08090C] border border-[#1D2233]"></div>
+<div class="h-8 rounded bg-[#08090C] border border-[#1D2233]"></div>
+</div>
+</div>
+<div class="relative z-10 flex flex-wrap gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-[#060709] text-[11px] font-mono text-[#60A5FA] border border-[#2D354F]">[JavaScript]</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#060709] text-[11px] font-mono text-[#C084FC] border border-[#2D354F]">[Tailwind CSS]</span>
+</div>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+<div>
+<h3 class="font-display text-xl font-bold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors">
+                PROJECT NAME
+              </h3>
+<p class="text-sm text-[#9499A8] leading-relaxed mt-3">
+                A short description of the project, its key features, and its functionality. Designed with responsive layouts, accessible DOM structure, and fluid UI micro-interactions.
+              </p>
+</div>
+<div class="pt-4 border-t border-[#1D2233] flex items-center justify-between">
+<a class="inline-flex items-center text-xs font-mono tracking-wider font-semibold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors" href="#contact">
+<span>VIEW PROJECT</span>
+<span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+</a>
+<span class="text-[10px] font-mono text-[#9499A8]">LIVE DEMO</span>
+</div>
+</div>
+</article>
+<!-- PROJECT 03 (Complementary Grid Card) -->
+<article class="lg:col-span-6 tilt-card rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7]/60 hover:shadow-glow-purple overflow-hidden flex flex-col justify-between group">
+<!-- Abstract UI Mockup Preview -->
+<div class="relative w-full h-64 bg-[#08090C] border-b border-[#1D2233] p-6 flex flex-col justify-between overflow-hidden">
+<div class="absolute inset-0 bg-grid-cyber opacity-30 pointer-events-none"></div>
+<div class="relative z-10 flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#C084FC]">PROJECT // 03</span>
+<span class="text-[11px] font-mono text-[#9499A8]">EDITABLE TEMPLATE</span>
+</div>
+<!-- Wireframe preview -->
+<div class="relative z-10 my-auto p-4 rounded-xl bg-[#0F1117] border border-[#2D354F] space-y-2 max-w-sm mx-auto w-full font-mono text-[10px] text-[#9499A8]">
+<div class="flex items-center justify-between pb-1.5 border-b border-[#1D2233]">
+<span class="text-[#60A5FA]">style-system.css</span>
+<span class="text-[#A855F7]">modular</span>
+</div>
+<div class="text-[#E2E4E9]">:root { --grid-gap: clamp(1rem, 2vw, 3rem); }</div>
+<div class="text-[#9499A8]">.editorial-flow { display: grid; subgrid; }</div>
+</div>
+<div class="relative z-10 flex flex-wrap gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-[#060709] text-[11px] font-mono text-[#60A5FA] border border-[#2D354F]">[HTML5]</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#060709] text-[11px] font-mono text-[#C084FC] border border-[#2D354F]">[CSS Architecture]</span>
+</div>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+<div>
+<h3 class="font-display text-xl font-bold text-[#F5F5F7] group-hover:text-[#C084FC] transition-colors">
+                PROJECT NAME
+              </h3>
+<p class="text-sm text-[#9499A8] leading-relaxed mt-3">
+                A short description of the project and what makes it interesting. Focuses on system logic, clean visual presentation, and thoughtful edge-case handling.
+              </p>
+</div>
+<div class="pt-4 border-t border-[#1D2233] flex items-center justify-between">
+<a class="inline-flex items-center text-xs font-mono tracking-wider font-semibold text-[#F5F5F7] group-hover:text-[#C084FC] transition-colors" href="#contact">
+<span>VIEW PROJECT</span>
+<span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+</a>
+<span class="text-[10px] font-mono text-[#9499A8]">SOURCE CODE</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 4. SKILLS / TOOLKIT SECTION (#skills) -->
+<section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#08090C]" id="skills">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="flex items-center space-x-3 mb-4">
+<span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">03 // TOOLKIT</span>
+<div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7]">
+          TOOLS I'M LEARNING.<br/>
+<span class="dual-gradient-text">SKILLS I'M BUILDING.</span>
+</h2>
+<p class="text-xs font-mono text-[#9499A8] uppercase tracking-wider max-w-xs">
+          HONEST, GROWTH-ORIENTED TOOLKIT WITHOUT ARBITRARY PERCENTAGE BARS.
+        </p>
+</div>
+<!-- Minimalist Typography-led Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Category 1: Programming (C, C++) -->
+<div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#3B82F6] transition-all hover:shadow-glow-blue">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-[#1D2233]">
+<span class="font-mono text-xs text-[#60A5FA] font-bold tracking-wider">GROUP 01</span>
+<span class="text-[11px] font-mono text-[#9499A8] uppercase">SYSTEMS &amp; LOGIC</span>
+</div>
+<h3 class="font-display text-xl font-bold text-[#F5F5F7] mb-6">
+            PROGRAMMING
+          </h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#3B82F6]/50 transition-colors">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]"></span>
+<span class="font-mono text-sm font-semibold text-[#F5F5F7]">C</span>
+</div>
+<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">Core Fundamentals</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#3B82F6]/50 transition-colors">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#60A5FA] shadow-[0_0_8px_#60A5FA]"></span>
+<span class="font-mono text-sm font-semibold text-[#F5F5F7]">C++</span>
+</div>
+<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">OOP / DSA</span>
+</div>
+<div class="p-3.5 rounded-xl border border-dashed border-[#2D354F] text-center text-[#9499A8] font-mono text-xs">
+              + Additional languages added when verified
+            </div>
+</div>
+</div>
+<!-- Category 2: Web Development (HTML5, CSS3, JavaScript) -->
+<div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7] transition-all hover:shadow-glow-purple">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-[#1D2233]">
+<span class="font-mono text-xs text-[#C084FC] font-bold tracking-wider">GROUP 02</span>
+<span class="text-[11px] font-mono text-[#9499A8] uppercase">INTERFACE CRAFT</span>
+</div>
+<h3 class="font-display text-xl font-bold text-[#F5F5F7] mb-6">
+            WEB DEVELOPMENT
+          </h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#A855F7]/50 transition-colors">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#A855F7] shadow-[0_0_8px_#A855F7]"></span>
+<span class="font-mono text-sm font-semibold text-[#F5F5F7]">HTML5</span>
+</div>
+<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">Semantics</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#A855F7]/50 transition-colors">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#C084FC] shadow-[0_0_8px_#C084FC]"></span>
+<span class="font-mono text-sm font-semibold text-[#F5F5F7]">CSS3</span>
+</div>
+<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">Layouts / Grid / Flex</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#A855F7]/50 transition-colors">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#60A5FA] shadow-[0_0_8px_#60A5FA]"></span>
+<span class="font-mono text-sm font-semibold text-[#F5F5F7]">JavaScript</span>
+</div>
+<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">ES6+ / DOM</span>
+</div>
+<div class="p-3.5 rounded-xl border border-dashed border-[#2D354F] text-center text-[#9499A8] font-mono text-xs">
+              + Frameworks added upon active development
+            </div>
+</div>
+</div>
+<!-- Category 3: Tools & Workflow (Git, GitHub, VS Code) -->
+<div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#3B82F6] transition-all hover:shadow-glow-blue">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-[#1D2233]">
+<span class="font-mono text-xs text-[#60A5FA] font-bold tracking-wider">GROUP 03</span>
+<span class="text-[11px] font-mono text-[#9499A8] uppercase">COLLABORATION</span>
+</div>
+<h3 class="font-display text-xl font-bold text-[#F5F5F7] mb-6">
+            TOOLS &amp; WORKFLOW
+          </h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#3B82F6]/50 transition-colors">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]"></span>
+<span class="font-mono text-sm font-semibold text-[#F5F5F7]">Git</span>
+</div>
+<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">Version Control</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#3B82F6]/50 transition-colors">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#A855F7] shadow-[0_0_8px_#A855F7]"></span>
+<span class="font-mono text-sm font-semibold text-[#F5F5F7]">GitHub</span>
+</div>
+<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">Repositories</span>
+</div>
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-[#060709] border border-[#1D2233] hover:border-[#3B82F6]/50 transition-colors">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#60A5FA] shadow-[0_0_8px_#60A5FA]"></span>
+<span class="font-mono text-sm font-semibold text-[#F5F5F7]">VS Code</span>
+</div>
+<span class="text-[10px] font-mono text-[#9499A8] px-2 py-0.5 rounded bg-[#0F1117] border border-[#1D2233]">Environment</span>
+</div>
+<div class="p-3.5 rounded-xl border border-dashed border-[#2D354F] text-center text-[#9499A8] font-mono text-xs">
+              + Additional workflow tools added as learned
+            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. EDUCATION SECTION (#education) -->
+<section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#060709]" id="education">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="flex items-center space-x-3 mb-4">
+<span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">04 // EDUCATION</span>
+<div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F5F5F7]">
+          THE JOURNEY IN PROGRESS.
+        </h2>
+<p class="text-xs font-mono text-[#9499A8] uppercase tracking-wider">
+          ACADEMIC FOUNDATION &amp; COMPUTER SCIENCE ESSENTIALS
+        </p>
+</div>
+<!-- Refined Vertical Timeline with Electric Blue & Purple Luminous Nodes -->
+<div class="relative border-l border-[#2D354F] ml-3 md:ml-6 pl-8 md:pl-12 space-y-12">
+<!-- Timeline Item 01: Engineering Degree -->
+<div class="relative group">
+<!-- Circular luminous electric blue node indicator -->
+<div class="absolute -left-[37px] md:-left-[53px] top-2 w-4 h-4 rounded-full bg-[#060709] border-2 border-[#3B82F6] shadow-[0_0_12px_#3B82F6] flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-[#60A5FA]"></span>
+</div>
+<div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#3B82F6]/60 hover:shadow-glow-blue transition-all">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<span class="px-3 py-1 rounded-full bg-[#060709] border border-[#2D354F] text-xs font-mono text-[#60A5FA] font-semibold">
+                [ACADEMIC YEAR: CURRENT]
+              </span>
+<span class="text-xs font-mono text-[#9499A8] tracking-wide">
+                UNDERGRADUATE STUDIES
+              </span>
+</div>
+<h3 class="font-display text-2xl font-bold text-[#F5F5F7] mt-2 group-hover:text-[#60A5FA] transition-colors">
+              [ENGINEERING DEGREE — B.Tech / B.E.]
+            </h3>
+<p class="text-base text-[#C084FC] font-mono mt-1">
+              [COLLEGE / UNIVERSITY NAME]
+            </p>
+<div class="mt-4 pt-4 border-t border-[#1D2233] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono text-[#9499A8]">
+<div>
+<span class="text-[#F5F5F7] font-semibold">SPECIALIZATION:</span> [Computer Science / Related Engineering Specialization]
+              </div>
+<div>
+<span class="text-[#60A5FA] font-semibold">STATUS:</span> In Progress · Building Core Concepts
+              </div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 02: Senior Secondary -->
+<div class="relative group">
+<!-- Circular luminous violet/purple node indicator -->
+<div class="absolute -left-[37px] md:-left-[53px] top-2 w-4 h-4 rounded-full bg-[#060709] border-2 border-[#A855F7] shadow-[0_0_12px_#A855F7] flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-[#C084FC]"></span>
+</div>
+<div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7]/60 hover:shadow-glow-purple transition-all">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<span class="px-3 py-1 rounded-full bg-[#060709] border border-[#2D354F] text-xs font-mono text-[#C084FC] font-semibold">
+                [PRIOR ACADEMIC MILESTONE]
+              </span>
+<span class="text-xs font-mono text-[#9499A8] tracking-wide">
+                HIGHER SECONDARY EDUCATION
+              </span>
+</div>
+<h3 class="font-display text-xl font-bold text-[#F5F5F7] mt-2 group-hover:text-[#C084FC] transition-colors">
+              [SENIOR SECONDARY / HIGH SCHOOL DEGREE]
+            </h3>
+<p class="text-sm text-[#9499A8] font-mono mt-1">
+              [SCHOOL / INSTITUTION NAME]
+            </p>
+<div class="mt-4 pt-4 border-t border-[#1D2233] text-xs font-mono text-[#9499A8]">
+<span class="text-[#F5F5F7] font-semibold">FOCUS:</span> Science, Mathematics &amp; Analytical Foundations
+            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. CONTACT SECTION (#contact) -->
+<section class="relative py-28 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#08090C]" id="contact">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="flex items-center space-x-3 mb-4">
+<span class="text-xs font-mono tracking-widest text-[#60A5FA] uppercase font-semibold">05 // CONTACT</span>
+<div class="h-px w-16 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left: Major Callout Headline & CTAs -->
+<div class="lg:col-span-7 space-y-6">
+<h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-[#F5F5F7] leading-[1.02]">
+            HAVE AN IDEA?<br/>
+<span class="dual-gradient-text">
+              LET'S BUILD IT.
+            </span>
+</h2>
+<p class="text-base sm:text-lg text-[#9499A8] max-w-lg leading-relaxed">
+            Interested in collaborating, discussing projects, or connecting over technology? I'd love to hear from you.
+          </p>
+<div class="pt-4">
+<a class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#A855F7] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-dual hover:shadow-[0_0_45px_rgba(59,130,246,0.6)] transition-all duration-300 transform active:scale-95 group" href="mailto:your-email@example.com">
+<span>GET IN TOUCH</span>
+<span class="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+</a>
+</div>
+</div>
+<!-- Right: Direct Channels Cards -->
+<div class="lg:col-span-5 space-y-4">
+<!-- Email Card -->
+<a class="block p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#3B82F6] hover:shadow-glow-blue transition-all group" href="mailto:your-email@example.com">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-[10px] font-mono text-[#60A5FA] tracking-widest uppercase font-semibold">DIRECT CONTACT</span>
+<h4 class="font-display text-lg font-bold text-[#F5F5F7] mt-1 group-hover:text-[#60A5FA] transition-colors">
+                  EMAIL
+                </h4>
+<p class="text-xs font-mono text-[#9499A8] mt-1">[your-email@example.com]</p>
+</div>
+<span class="w-10 h-10 rounded-xl bg-[#060709] border border-[#2D354F] flex items-center justify-center text-[#F5F5F7] group-hover:text-white group-hover:bg-[#3B82F6] group-hover:border-[#3B82F6] transition-all">
+                ↗
+              </span>
+</div>
+</a>
+<!-- LinkedIn Card -->
+<a class="block p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7] hover:shadow-glow-purple transition-all group" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-[10px] font-mono text-[#C084FC] tracking-widest uppercase font-semibold">PROFESSIONAL NETWORK</span>
+<h4 class="font-display text-lg font-bold text-[#F5F5F7] mt-1 group-hover:text-[#C084FC] transition-colors">
+                  LINKEDIN
+                </h4>
+<p class="text-xs font-mono text-[#9499A8] mt-1">[linkedin.com/in/jitendra-choudhary]</p>
+</div>
+<span class="w-10 h-10 rounded-xl bg-[#060709] border border-[#2D354F] flex items-center justify-center text-[#F5F5F7] group-hover:text-white group-hover:bg-[#A855F7] group-hover:border-[#A855F7] transition-all">
+                ↗
+              </span>
+</div>
+</a>
+<!-- GitHub Card -->
+<a class="block p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#60A5FA] hover:shadow-glow-blue transition-all group" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-[10px] font-mono text-[#60A5FA] tracking-widest uppercase font-semibold">CODE REPOSITORY</span>
+<h4 class="font-display text-lg font-bold text-[#F5F5F7] mt-1 group-hover:text-[#60A5FA] transition-colors">
+                  GITHUB
+                </h4>
+<p class="text-xs font-mono text-[#9499A8] mt-1">[github.com/jitendra-choudhary]</p>
+</div>
+<span class="w-10 h-10 rounded-xl bg-[#060709] border border-[#2D354F] flex items-center justify-center text-[#F5F5F7] group-hover:text-white group-hover:bg-[#3B82F6] group-hover:border-[#3B82F6] transition-all">
+                ↗
+              </span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. FOOTER -->
+<footer class="relative py-12 px-6 md:px-12 lg:px-20 border-t border-[#1D2233] bg-[#060709] text-[#9499A8]">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+<!-- Left Signature -->
+<div class="flex flex-col items-center md:items-start space-y-1">
+<span class="font-display font-bold text-sm tracking-tight text-[#F5F5F7]">
+          JITENDRA CHOUDHARY
+        </span>
+<span class="font-mono text-xs text-[#9499A8] tracking-wide">
+          DESIGNED WITH CURIOSITY. BUILT WITH INTENTION.
+        </span>
+</div>
+<!-- Links & Back to top -->
+<div class="flex items-center space-x-6 text-xs font-mono">
+<a class="hover:text-[#60A5FA] transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">GITHUB</a>
+<span class="text-[#2D354F]">/</span>
+<a class="hover:text-[#C084FC] transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">LINKEDIN</a>
+<span class="text-[#2D354F]">/</span>
+<a class="hover:text-[#F5F5F7] transition-colors flex items-center space-x-1 group" href="#home">
+<span>BACK TO TOP</span>
+<span class="transform group-hover:-translate-y-0.5 transition-transform text-[#60A5FA]">↑</span>
+</a>
+</div>
+<!-- Copyright -->
+<div class="text-[11px] font-mono text-[#9499A8]/80">
+        © <span id="currentYear">2025</span> ALL RIGHTS RESERVED.
+      </div>
+</div>
+</footer>
+<!-- Web Component definition for Three.js 3D Sculpture Integration -->
+<script>
+    class ThreeJSScene extends HTMLElement {
+      connectedCallback() {
+        const container = this;
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || 420;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+        camera.position.set(0, 0, 7.8);
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.35;
+        container.appendChild(renderer.domElement);
+
+        // Electric Blue + Deep Royal Violet/Purple Cinematic Lighting
+        const ambient = new THREE.AmbientLight(0x0c0d18, 1.2);
+        scene.add(ambient);
+
+        const keyBlue = new THREE.DirectionalLight(0x3b82f6, 4.5);
+        keyBlue.position.set(6, 5, 5);
+        scene.add(keyBlue);
+
+        const rimPurple = new THREE.DirectionalLight(0xa855f7, 4.0);
+        rimPurple.position.set(-6, -4, -4);
+        scene.add(rimPurple);
+
+        const cyanPoint = new THREE.PointLight(0x60a5fa, 3.5, 14);
+        cyanPoint.position.set(0, 3, 3);
+        scene.add(cyanPoint);
+
+        const magentaPoint = new THREE.PointLight(0xc084fc, 2.5, 12);
+        magentaPoint.position.set(-2, -3, 2);
+        scene.add(magentaPoint);
+
+        const rootGroup = new THREE.Group();
+        scene.add(rootGroup);
+
+        // Perspective Floor Helper in Electric Blue & Purple tone
+        const gridHelper = new THREE.GridHelper(18, 28, 0x3b82f6, 0x1d2233);
+        gridHelper.position.y = -3.2;
+        gridHelper.position.z = -1.5;
+        gridHelper.material.transparent = true;
+        gridHelper.material.opacity = 0.25;
+        scene.add(gridHelper);
+
+        // Reflective Metallic Core Form
+        const coreGeo = new THREE.TorusKnotGeometry(1.5, 0.42, 160, 36, 2, 3);
+        const coreMat = new THREE.MeshPhysicalMaterial({
+          color: 0x121522,
+          emissive: 0x060814,
+          roughness: 0.12,
+          metalness: 0.95,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.08,
+          reflectivity: 0.95
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        rootGroup.add(coreMesh);
+
+        // Cyber Wireframe Outer Lattice
+        const wireGeo = new THREE.IcosahedronGeometry(2.5, 2);
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0x60a5fa,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.28
+        });
+        const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+        rootGroup.add(wireMesh);
+
+        // Orbiting Celestial Rings (Blue & Violet)
+        const ringGeo1 = new THREE.TorusGeometry(3.1, 0.016, 16, 120);
+        const ringMat1 = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.65
+        });
+        const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+        ring1.rotation.x = Math.PI * 0.38;
+        ring1.rotation.y = Math.PI * 0.18;
+        rootGroup.add(ring1);
+
+        const ringGeo2 = new THREE.TorusGeometry(3.5, 0.014, 16, 120);
+        const ringMat2 = new THREE.MeshBasicMaterial({
+          color: 0xc084fc,
+          transparent: true,
+          opacity: 0.55
+        });
+        const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+        ring2.rotation.x = -Math.PI * 0.3;
+        ring2.rotation.y = -Math.PI * 0.25;
+        rootGroup.add(ring2);
+
+        // Floating Particles
+        const particleCount = 70;
+        const pPos = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          const r = 2.8 + Math.random() * 2.2;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos((Math.random() * 2) - 1);
+          pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+          pPos[i * 3 + 2] = r * Math.cos(phi);
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({
+          color: 0x93c5fd,
+          size: 0.045,
+          transparent: true,
+          opacity: 0.85
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        rootGroup.add(particles);
+
+        let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+        const onMouseMove = (e) => {
+          const rect = container.getBoundingClientRect();
+          const halfX = rect.left + rect.width / 2;
+          const halfY = rect.top + rect.height / 2;
+          targetX = (e.clientX - halfX) * 0.0012;
+          targetY = (e.clientY - halfY) * 0.0012;
+        };
+        window.addEventListener('mousemove', onMouseMove, { passive: true });
+
+        const onResize = () => {
+          const w = container.clientWidth || window.innerWidth;
+          const h = container.clientHeight || 420;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        };
+        window.addEventListener('resize', onResize);
+
+        const clock = new THREE.Clock();
+        const animate = () => {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          mouseX += (targetX - mouseX) * 0.05;
+          mouseY += (targetY - mouseY) * 0.05;
+
+          rootGroup.rotation.y = t * 0.16 + mouseX * 2.2;
+          rootGroup.rotation.x = Math.sin(t * 0.12) * 0.18 + mouseY * 1.6;
+
+          ring1.rotation.z = t * 0.14;
+          ring2.rotation.z = -t * 0.12;
+          wireMesh.rotation.y = -t * 0.05;
+          particles.rotation.y = t * 0.04;
+          rootGroup.position.y = Math.sin(t * 0.8) * 0.1;
+
+          renderer.render(scene, camera);
+        };
+        animate();
+      }
+    }
+    customElements.define('threejs-scene', ThreeJSScene);
+  </script>
+<!-- GSAP, ScrollTrigger & Dynamic Behaviors -->
+<script>
+    // Dynamic Year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Scroll Navbar Effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('nav-blur-scrolled');
+        navbar.classList.remove('py-6');
+        navbar.classList.add('py-4');
+      } else {
+        navbar.classList.remove('nav-blur-scrolled');
+        navbar.classList.add('py-6');
+        navbar.classList.remove('py-4');
+      }
+    }, { passive: true });
+
+    // Mobile Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    function toggleMobileMenu() {
+      if (mobileDrawer.classList.contains('hidden')) {
+        mobileDrawer.classList.remove('hidden');
+        mobileDrawer.classList.add('flex');
+      } else {
+        mobileDrawer.classList.add('hidden');
+        mobileDrawer.classList.remove('flex');
+      }
+    }
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    }
+
+    // 3D Tilt Effect on cards
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      tiltCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -5;
+          const rotateY = ((x - centerX) / centerX) * 5;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+
+      // GSAP Animations
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Staggered reveal for Hero text
+        gsap.from('.hero-content > *', {
+          y: 35,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.15,
+          ease: 'power3.out'
+        });
+
+        // Fade up for sections
+        const sections = ['#about', '#projects', '#skills', '#education', '#contact'];
+        sections.forEach(secId => {
+          const el = document.querySelector(secId);
+          if (el) {
+            gsap.from(el.querySelectorAll('h2, .grid, .space-y-12, .space-y-4'), {
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 82%',
+              },
+              y: 40,
+              opacity: 0,
+              duration: 0.8,
+              stagger: 0.18,
+              ease: 'power3.out'
+            });
+          }
+        });
+      }
+    }
+  </script>
+</body></html>

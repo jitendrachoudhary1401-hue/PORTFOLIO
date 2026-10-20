@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — Jitendra Choudhary Portfolio</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060709',
+            'obsidian-alt': '#08090C',
+            surface: '#0F1117',
+            'surface-card': '#121520',
+            'surface-card-hover': '#171B29',
+            'border-subtle': '#1D2233',
+            'border-accent': '#2D354F',
+            'electric-blue': '#3B82F6',
+            'electric-blue-light': '#60A5FA',
+            'royal-purple': '#A855F7',
+            'royal-purple-light': '#C084FC',
+            'text-primary': '#F5F5F7',
+            'text-platinum': '#E2E4E9',
+            'text-muted': '#9499A8'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .bg-grid-cyber {
+      background-image: 
+        linear-gradient(to right, rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .active-nav-item {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), rgba(168, 85, 247, 0.08));
+      border-left: 3px solid #3B82F6;
+      color: #F5F5F7 !important;
+    }
+  </style>
+</head>
+<body class="bg-[#060709] text-[#F5F5F7] font-sans antialiased min-h-screen flex flex-col md:flex-row relative overflow-x-hidden selection:bg-[#3B82F6] selection:text-white">
+  
+  <!-- Global Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col space-y-3 pointer-events-none"></div>
+
+  <!-- Loading Screen (Verifying Auth) -->
+  <div id="authGateLoader" class="fixed inset-0 z-50 bg-[#060709] flex flex-col items-center justify-center space-y-4">
+    <div class="w-12 h-12 rounded-full border-2 border-[#2D354F] border-t-[#3B82F6] animate-spin"></div>
+    <div class="text-xs font-mono text-[#9499A8] tracking-widest uppercase animate-pulse">VERIFYING PRIVILEGES...</div>
+  </div>
+
+  <!-- Mobile Top Bar -->
+  <header class="md:hidden flex items-center justify-between p-4 bg-[#08090C] border-b border-[#1D2233] sticky top-0 z-40">
+    <div class="flex items-center space-x-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#C084FC]"></span>
+      <span class="font-mono text-sm font-bold tracking-wider">ADMIN CONSOLE</span>
+    </div>
+    <button id="mobileMenuToggle" class="p-2 text-[#9499A8] hover:text-white focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="w-full md:w-64 bg-[#08090C] border-r border-[#1D2233] flex flex-col justify-between shrink-0 fixed md:sticky top-0 h-screen z-30 transition-transform duration-300 -translate-x-full md:translate-x-0">
+    <div>
+      <!-- Brand Header -->
+      <div class="p-6 border-b border-[#1D2233]">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#3B82F6] to-[#C084FC] flex items-center justify-center text-white font-bold text-xs shadow-glow-blue">
+            JC
+          </div>
+          <div>
+            <h1 class="font-mono text-sm font-bold tracking-wider text-[#F5F5F7]">PORTFOLIO ADMIN</h1>
+            <p class="text-[10px] font-mono text-[#60A5FA]">FIREBASE SECURE NODE</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-4 space-y-1 text-xs font-mono">
+        <button data-tab="overview" class="nav-btn active-nav-item w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>📊</span>
+          <span>1. OVERVIEW</span>
+        </button>
+        <button data-tab="profile" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>👤</span>
+          <span>2. PROFILE</span>
+        </button>
+        <button data-tab="certificates" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>📜</span>
+          <span>3. CERTIFICATES</span>
+        </button>
+        <button data-tab="projects" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>💼</span>
+          <span>4. PROJECTS</span>
+        </button>
+        <button data-tab="skills" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>⚡</span>
+          <span>5. SKILLS</span>
+        </button>
+        <button data-tab="education" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>🎓</span>
+          <span>6. EDUCATION</span>
+        </button>
+        <button data-tab="resume" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>📄</span>
+          <span>7. RESUME</span>
+        </button>
+        <button data-tab="socials" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>🌐</span>
+          <span>8. SOCIAL LINKS</span>
+        </button>
+        <button data-tab="settings" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-[#9499A8] hover:text-[#F5F5F7] hover:bg-[#121520] transition-colors text-left">
+          <span>⚙️</span>
+          <span>9. SETTINGS</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Footer (Live site link & Logout) -->
+    <div class="p-4 border-t border-[#1D2233] space-y-2">
+      <a href="../index.html" target="_blank" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#0F1117] border border-[#2D354F] text-xs font-mono text-[#9499A8] hover:text-[#60A5FA] transition-colors">
+        <span>VIEW LIVE SITE</span>
+        <span>↗</span>
+      </a>
+      <button id="logoutBtn" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-red-950/20 border border-red-900/40 text-xs font-mono text-red-400 hover:bg-red-900/40 hover:text-red-200 transition-colors">
+        <span>LOGOUT</span>
+        <span>⏻</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 min-h-screen p-6 md:p-10 max-w-6xl mx-auto w-full relative z-10">
+    
+    <!-- Cyber Ambient Lights -->
+    <div class="fixed top-1/3 right-10 w-80 h-80 bg-[#3B82F6]/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="fixed bottom-10 left-1/3 w-80 h-80 bg-[#A855F7]/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <!-- ============================================== -->
+    <!-- TAB 1: OVERVIEW -->
+    <!-- ============================================== -->
+    <section id="tab-overview" class="tab-pane space-y-8">
+      <div>
+        <div class="flex items-center space-x-3 mb-2">
+          <span class="text-xs font-mono text-[#60A5FA] tracking-wider uppercase font-semibold">DASHBOARD // OVERVIEW</span>
+          <div class="h-px w-12 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+        </div>
+        <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Welcome, Jitendra</h2>
+        <p class="text-xs font-mono text-[#9499A8] mt-1">Real-time repository statistics synced with Cloud Firestore.</p>
+      </div>
+
+      <!-- Real Metrics Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-[#0F1117] border border-[#2D354F] shadow-lg">
+          <div class="text-[11px] font-mono text-[#9499A8] uppercase">Published Projects</div>
+          <div id="statProjectsCount" class="font-mono text-3xl font-bold text-[#60A5FA] mt-2">--</div>
+          <div class="text-[10px] font-mono text-[#9499A8]/70 mt-1">Stored in /projects</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#0F1117] border border-[#2D354F] shadow-lg">
+          <div class="text-[11px] font-mono text-[#9499A8] uppercase">Certificates</div>
+          <div id="statCertificatesCount" class="font-mono text-3xl font-bold text-[#C084FC] mt-2">--</div>
+          <div class="text-[10px] font-mono text-[#9499A8]/70 mt-1">Verified credentials</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#0F1117] border border-[#2D354F] shadow-lg">
+          <div class="text-[11px] font-mono text-[#9499A8] uppercase">Skills Stored</div>
+          <div id="statSkillsCount" class="font-mono text-3xl font-bold text-[#F5F5F7] mt-2">--</div>
+          <div class="text-[10px] font-mono text-[#9499A8]/70 mt-1">Across 5 categories</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#0F1117] border border-[#2D354F] shadow-lg">
+          <div class="text-[11px] font-mono text-[#9499A8] uppercase">Database Sync</div>
+          <div class="font-mono text-lg font-bold text-emerald-400 mt-2 flex items-center space-x-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>ACTIVE</span>
+          </div>
+          <div class="text-[10px] font-mono text-[#9499A8]/70 mt-1">asia-south1 (Firestore)</div>
+        </div>
+      </div>
+
+      <!-- Quick Action Cards -->
+      <div class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] space-y-4">
+        <h3 class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">Quick Actions</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+          <button onclick="switchTab('projects')" class="p-4 rounded-xl bg-[#08090C] border border-[#1D2233] hover:border-[#3B82F6] text-left transition-colors group">
+            <div class="text-[#60A5FA] font-bold group-hover:translate-x-1 transition-transform">+ NEW PROJECT</div>
+            <div class="text-[#9499A8] mt-1 text-[11px]">Add a newly engineered project</div>
+          </button>
+          <button onclick="switchTab('certificates')" class="p-4 rounded-xl bg-[#08090C] border border-[#1D2233] hover:border-[#C084FC] text-left transition-colors group">
+            <div class="text-[#C084FC] font-bold group-hover:translate-x-1 transition-transform">+ UPLOAD CERTIFICATE</div>
+            <div class="text-[#9499A8] mt-1 text-[11px]">Add achievement / PDF badge</div>
+          </button>
+          <button onclick="switchTab('profile')" class="p-4 rounded-xl bg-[#08090C] border border-[#1D2233] hover:border-[#3B82F6] text-left transition-colors group">
+            <div class="text-[#E2E4E9] font-bold group-hover:translate-x-1 transition-transform">EDIT PROFILE</div>
+            <div class="text-[#9499A8] mt-1 text-[11px]">Update bio, photo & headline</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 2: PROFILE MANAGEMENT -->
+    <!-- ============================================== -->
+    <section id="tab-profile" class="tab-pane hidden space-y-8">
+      <div>
+        <div class="flex items-center space-x-3 mb-2">
+          <span class="text-xs font-mono text-[#60A5FA] tracking-wider uppercase font-semibold">PROFILE // EDIT</span>
+          <div class="h-px w-12 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+        </div>
+        <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Public Profile Management</h2>
+        <p class="text-xs font-mono text-[#9499A8] mt-1">Updates reflect instantly across hero, about, portrait, and footer sections.</p>
+      </div>
+
+      <form id="profileForm" class="space-y-6">
+        <!-- Photo & Avatar Section -->
+        <div class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] space-y-4">
+          <h3 class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">Profile Photograph</h3>
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <div class="w-32 h-40 rounded-xl bg-[#060709] border border-[#2D354F] overflow-hidden flex items-center justify-center relative group shrink-0">
+              <img id="avatarPreview" src="" alt="Profile Photo" class="hidden w-full h-full object-cover"/>
+              <div id="avatarFallback" class="text-xs font-mono text-[#9499A8] text-center p-2">NO PHOTO</div>
+            </div>
+            <div class="space-y-3 flex-1">
+              <p class="text-xs font-mono text-[#9499A8] leading-relaxed">
+                Upload your portrait photograph (JPG, PNG, or WEBP, max 5 MB). Stored securely in Firebase Storage and published on the public portfolio.
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" class="hidden"/>
+                <button type="button" onclick="document.getElementById('avatarFileInput').click()" class="px-4 py-2 rounded-xl bg-[#121520] border border-[#2D354F] text-xs font-mono text-[#60A5FA] hover:border-[#3B82F6] transition-colors">
+                  CHOOSE NEW PHOTO
+                </button>
+                <span id="avatarFileName" class="text-[11px] font-mono text-[#9499A8]">No file selected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Fields -->
+        <div class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">Full Name</label>
+              <input type="text" id="profileName" required class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">Professional Headline</label>
+              <input type="text" id="profileRole" placeholder="Engineering Student · Aspiring Developer" class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">Short Hero Introduction</label>
+            <textarea id="profileHeroIntro" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">About Section Narrative</label>
+            <textarea id="profileAbout" rows="4" class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">Location</label>
+              <input type="text" id="profileLocation" placeholder="India" class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">Public Email</label>
+              <input type="email" id="profileEmail" placeholder="your-email@example.com" class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">Tagline / Motto</label>
+              <input type="text" id="profileTagline" placeholder="Building. Learning. Exploring." class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="saveProfileBtn" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-blue hover:shadow-[0_0_35px_rgba(59,130,246,0.5)] transition-all">
+          SAVE PROFILE CHANGES
+        </button>
+      </form>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 3: CERTIFICATE MANAGEMENT -->
+    <!-- ============================================== -->
+    <section id="tab-certificates" class="tab-pane hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-3 mb-2">
+            <span class="text-xs font-mono text-[#C084FC] tracking-wider uppercase font-semibold">CERTIFICATES // CREDENTIALS</span>
+            <div class="h-px w-12 bg-gradient-to-r from-[#A855F7] to-transparent"></div>
+          </div>
+          <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Certificates & Achievements</h2>
+          <p class="text-xs font-mono text-[#9499A8] mt-1">Upload verified PDF/image credentials (max 5 MB) stored in Firebase Storage.</p>
+        </div>
+        <button onclick="openCertificateModal()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#C084FC] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-purple hover:shadow-[0_0_35px_rgba(168,85,247,0.5)] transition-all">
+          + ADD CERTIFICATE
+        </button>
+      </div>
+
+      <!-- Certificate Grid -->
+      <div id="certificatesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 4: PROJECTS MANAGEMENT -->
+    <!-- ============================================== -->
+    <section id="tab-projects" class="tab-pane hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-3 mb-2">
+            <span class="text-xs font-mono text-[#60A5FA] tracking-wider uppercase font-semibold">PROJECTS // SHOWCASE</span>
+            <div class="h-px w-12 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+          </div>
+          <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Project Management</h2>
+          <p class="text-xs font-mono text-[#9499A8] mt-1">Manage project details, screenshots, GitHub links, and live demos.</p>
+        </div>
+        <button onclick="openProjectModal()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-blue transition-all">
+          + ADD PROJECT
+        </button>
+      </div>
+
+      <!-- Projects List -->
+      <div id="projectsList" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 5: SKILLS MANAGEMENT -->
+    <!-- ============================================== -->
+    <section id="tab-skills" class="tab-pane hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-3 mb-2">
+            <span class="text-xs font-mono text-[#60A5FA] tracking-wider uppercase font-semibold">TOOLKIT // SKILLS</span>
+            <div class="h-px w-12 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+          </div>
+          <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Skills & Toolkit Management</h2>
+          <p class="text-xs font-mono text-[#9499A8] mt-1">Add, edit, reorder, or publish skills across Programming, Web Dev, Tools, etc.</p>
+        </div>
+        <button onclick="openSkillModal()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-blue transition-all">
+          + ADD SKILL
+        </button>
+      </div>
+
+      <div id="skillsContainer" class="space-y-6">
+        <!-- Grouped skills rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 6: EDUCATION MANAGEMENT -->
+    <!-- ============================================== -->
+    <section id="tab-education" class="tab-pane hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-3 mb-2">
+            <span class="text-xs font-mono text-[#C084FC] tracking-wider uppercase font-semibold">ACADEMICS // JOURNEY</span>
+            <div class="h-px w-12 bg-gradient-to-r from-[#A855F7] to-transparent"></div>
+          </div>
+          <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Education & Degree Milestones</h2>
+          <p class="text-xs font-mono text-[#9499A8] mt-1">Manage academic history, degree, institution, and coursework.</p>
+        </div>
+        <button onclick="openEducationModal()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#C084FC] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-purple transition-all">
+          + ADD EDUCATION
+        </button>
+      </div>
+
+      <div id="educationList" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 7: RESUME MANAGEMENT -->
+    <!-- ============================================== -->
+    <section id="tab-resume" class="tab-pane hidden space-y-8">
+      <div>
+        <div class="flex items-center space-x-3 mb-2">
+          <span class="text-xs font-mono text-[#60A5FA] tracking-wider uppercase font-semibold">RESUME // ASSETS</span>
+          <div class="h-px w-12 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+        </div>
+        <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Resume PDF Management</h2>
+        <p class="text-xs font-mono text-[#9499A8] mt-1">Upload a replacement resume PDF to Firebase Storage (max 5 MB). The public download link automatically syncs.</p>
+      </div>
+
+      <div class="p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] space-y-6">
+        <!-- Current Resume Card -->
+        <div class="p-6 rounded-xl bg-[#08090C] border border-[#1D2233] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-xl bg-[#121520] border border-[#2D354F] flex items-center justify-center text-xl text-[#60A5FA]">
+              📄
+            </div>
+            <div>
+              <div id="currentResumeTitle" class="font-mono text-sm font-bold text-[#F5F5F7]">No resume uploaded yet</div>
+              <div id="currentResumeMeta" class="text-xs font-mono text-[#9499A8] mt-0.5">PDF Document · Firebase Storage</div>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <a id="currentResumeLink" href="#" target="_blank" class="hidden px-4 py-2 rounded-xl bg-[#121520] border border-[#2D354F] text-xs font-mono text-[#60A5FA] hover:border-[#3B82F6] transition-colors">
+              VIEW / DOWNLOAD ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Uploader Form -->
+        <form id="resumeUploadForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-2">Select Replacement Resume (PDF Only, Max 5 MB)</label>
+            <input type="file" id="resumeFileInput" accept="application/pdf" class="w-full px-4 py-3 rounded-xl bg-[#08090C] border border-[#2D354F] text-xs font-mono text-[#9499A8] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-mono file:bg-[#121520] file:text-[#60A5FA] hover:file:bg-[#171B29]"/>
+          </div>
+
+          <!-- Progress Bar -->
+          <div id="resumeProgressContainer" class="hidden space-y-1.5">
+            <div class="flex justify-between text-[11px] font-mono text-[#9499A8]">
+              <span>UPLOADING TO STORAGE...</span>
+              <span id="resumeProgressPercent">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#08090C] overflow-hidden">
+              <div id="resumeProgressBar" class="h-full bg-gradient-to-r from-[#3B82F6] to-[#A855F7] w-0 transition-all"></div>
+            </div>
+          </div>
+
+          <button type="submit" id="uploadResumeBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-blue transition-all">
+            UPLOAD & UPDATE RESUME
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 8: SOCIAL LINKS -->
+    <!-- ============================================== -->
+    <section id="tab-socials" class="tab-pane hidden space-y-8">
+      <div>
+        <div class="flex items-center space-x-3 mb-2">
+          <span class="text-xs font-mono text-[#60A5FA] tracking-wider uppercase font-semibold">CHANNELS // CONNECT</span>
+          <div class="h-px w-12 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+        </div>
+        <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Social Channels & Contact Links</h2>
+        <p class="text-xs font-mono text-[#9499A8] mt-1">Configure direct links displayed in contact cards, navbar, and footer.</p>
+      </div>
+
+      <form id="socialsForm" class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">GitHub Profile URL</label>
+          <input type="url" id="socialGithub" placeholder="https://github.com/..." class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">LinkedIn Profile URL</label>
+          <input type="url" id="socialLinkedin" placeholder="https://linkedin.com/in/..." class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">Email Address</label>
+          <input type="email" id="socialEmail" placeholder="your-email@example.com" class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-[#E2E4E9] uppercase mb-1.5">X / Twitter (Optional)</label>
+          <input type="url" id="socialTwitter" placeholder="https://x.com/..." class="w-full px-4 py-2.5 rounded-xl bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] text-xs font-mono focus:outline-none focus:border-[#3B82F6]"/>
+        </div>
+
+        <button type="submit" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] text-white font-mono font-semibold text-xs tracking-wider uppercase shadow-glow-blue transition-all">
+          SAVE SOCIAL LINKS
+        </button>
+      </form>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 9: SETTINGS -->
+    <!-- ============================================== -->
+    <section id="tab-settings" class="tab-pane hidden space-y-8">
+      <div>
+        <div class="flex items-center space-x-3 mb-2">
+          <span class="text-xs font-mono text-[#60A5FA] tracking-wider uppercase font-semibold">SECURITY // SETTINGS</span>
+          <div class="h-px w-12 bg-gradient-to-r from-[#3B82F6] to-transparent"></div>
+        </div>
+        <h2 class="font-mono text-3xl font-bold tracking-tight text-[#F5F5F7]">Administrator Settings & Security</h2>
+        <p class="text-xs font-mono text-[#9499A8] mt-1">Security rules posture, owner credentials, and database synchronization.</p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] space-y-4">
+        <h3 class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">Owner Identity</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+          <div class="p-4 rounded-xl bg-[#08090C] border border-[#1D2233]">
+            <span class="text-[#9499A8] block text-[10px] uppercase">Designated Owner Email</span>
+            <span id="settingsOwnerEmail" class="text-[#F5F5F7] font-semibold">jitendrachoudhary1401@gmail.com</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#08090C] border border-[#1D2233]">
+            <span class="text-[#9499A8] block text-[10px] uppercase">Immutable Firebase UID</span>
+            <span class="text-[#60A5FA] font-semibold break-all">fHna0rKgAtOPYsFiD6xufpHoLii1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] space-y-4">
+        <h3 class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">Database Migration & Initial Seeding</h3>
+        <p class="text-xs font-mono text-[#9499A8] leading-relaxed">
+          If your top-level Firestore collections are empty, click below to sync your real projects and academic background from your existing settings document into the dedicated collections.
+        </p>
+        <button id="seedDataBtn" class="px-6 py-3 rounded-xl bg-[#121520] border border-[#2D354F] hover:border-[#60A5FA] text-xs font-mono text-[#60A5FA] transition-colors">
+          SYNC EXISTING FIRESTORE DATA
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- MODAL: CERTIFICATE CREATE / EDIT -->
+  <!-- ============================================== -->
+  <div id="certificateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="bg-[#0F1117] border border-[#2D354F] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 my-8">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+        <h3 id="certModalTitle" class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">ADD CERTIFICATE</h3>
+        <button onclick="closeCertificateModal()" class="text-[#9499A8] hover:text-[#F5F5F7]">✕</button>
+      </div>
+
+      <form id="certificateForm" class="space-y-4 text-xs font-mono">
+        <input type="hidden" id="certId"/>
+        <input type="hidden" id="certExistingFileUrl"/>
+        
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Title *</label>
+          <input type="text" id="certTitle" required placeholder="e.g. Machine Learning Specialization" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#A855F7]"/>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">Issuing Organization *</label>
+            <input type="text" id="certIssuer" required placeholder="e.g. Coursera / Google" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#A855F7]"/>
+          </div>
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">Issue Date</label>
+            <input type="text" id="certDate" placeholder="e.g. May 2025" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#A855F7]"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Description</label>
+          <textarea id="certDesc" rows="2" placeholder="Brief outline of skills or verified competencies..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#A855F7]"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">Credential ID (Optional)</label>
+            <input type="text" id="certCredentialId" placeholder="ID or alphanumeric code" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#A855F7]"/>
+          </div>
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">Verification URL (Optional)</label>
+            <input type="url" id="certVerificationUrl" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#A855F7]"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Certificate File (PDF, JPG, PNG, max 5 MB)</label>
+          <input type="file" id="certFileInput" accept="application/pdf,image/jpeg,image/png,image/webp" class="w-full px-3 py-2 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#9499A8] file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[11px] file:bg-[#121520] file:text-[#C084FC]"/>
+          <span id="certFileStatus" class="text-[10px] text-[#9499A8] mt-1 block"></span>
+        </div>
+
+        <div class="flex items-center space-x-3 pt-2">
+          <input type="checkbox" id="certPublished" checked class="rounded bg-[#08090C] border-[#2D354F] text-[#A855F7] focus:ring-[#A855F7]"/>
+          <label for="certPublished" class="text-xs text-[#E2E4E9] uppercase">Publish on Public Portfolio</label>
+        </div>
+
+        <div class="flex items-center justify-end space-x-3 pt-3 border-t border-[#1D2233]">
+          <button type="button" onclick="closeCertificateModal()" class="px-4 py-2 rounded-lg bg-[#121520] border border-[#2D354F] text-[#9499A8] hover:text-white">
+            CANCEL
+          </button>
+          <button type="submit" id="saveCertBtn" class="px-6 py-2.5 rounded-lg bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold shadow-glow-purple transition-colors">
+            SAVE CERTIFICATE
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: PROJECT CREATE / EDIT -->
+  <!-- ============================================== -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="bg-[#0F1117] border border-[#2D354F] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 my-8">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+        <h3 id="projectModalTitle" class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">ADD PROJECT</h3>
+        <button onclick="closeProjectModal()" class="text-[#9499A8] hover:text-[#F5F5F7]">✕</button>
+      </div>
+
+      <form id="projectForm" class="space-y-4 text-xs font-mono">
+        <input type="hidden" id="projId"/>
+        <input type="hidden" id="projExistingThumbnailUrl"/>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Project Title *</label>
+          <input type="text" id="projTitle" required placeholder="e.g. CampusCare" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Description *</label>
+          <textarea id="projDesc" rows="3" required placeholder="Outline the project scope, problem solved, and technical features..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Technologies (Comma-separated)</label>
+          <input type="text" id="projTechs" placeholder="React, Firebase, JavaScript, Tailwind CSS" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">GitHub Repository URL</label>
+            <input type="url" id="projGithub" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+          </div>
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">Live Demo URL</label>
+            <input type="url" id="projLive" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Project Thumbnail Image (Max 5 MB)</label>
+          <input type="file" id="projFileInput" accept="image/*" class="w-full px-3 py-2 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#9499A8] file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[11px] file:bg-[#121520] file:text-[#60A5FA]"/>
+          <span id="projFileStatus" class="text-[10px] text-[#9499A8] mt-1 block"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">Display Order</label>
+            <input type="number" id="projOrder" value="1" min="1" class="w-full px-3 py-2 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+          </div>
+          <div class="flex items-center space-x-2 pt-5">
+            <input type="checkbox" id="projFeatured" checked class="rounded bg-[#08090C] border-[#2D354F] text-[#3B82F6] focus:ring-[#3B82F6]"/>
+            <label for="projFeatured" class="text-xs text-[#E2E4E9] uppercase">Featured Card</label>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3 pt-1">
+          <input type="checkbox" id="projPublished" checked class="rounded bg-[#08090C] border-[#2D354F] text-[#3B82F6] focus:ring-[#3B82F6]"/>
+          <label for="projPublished" class="text-xs text-[#E2E4E9] uppercase">Publish to Live Gallery</label>
+        </div>
+
+        <div class="flex items-center justify-end space-x-3 pt-3 border-t border-[#1D2233]">
+          <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-lg bg-[#121520] border border-[#2D354F] text-[#9499A8] hover:text-white">
+            CANCEL
+          </button>
+          <button type="submit" id="saveProjBtn" class="px-6 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-glow-blue transition-colors">
+            SAVE PROJECT
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: SKILL CREATE / EDIT -->
+  <!-- ============================================== -->
+  <div id="skillModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0F1117] border border-[#2D354F] rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+        <h3 id="skillModalTitle" class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">ADD SKILL</h3>
+        <button onclick="closeSkillModal()" class="text-[#9499A8] hover:text-[#F5F5F7]">✕</button>
+      </div>
+
+      <form id="skillForm" class="space-y-4 text-xs font-mono">
+        <input type="hidden" id="skillId"/>
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Skill Name *</label>
+          <input type="text" id="skillName" required placeholder="e.g. C++ or React" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Category *</label>
+          <select id="skillCategory" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]">
+            <option value="Programming">Programming</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Frameworks">Frameworks</option>
+            <option value="Tools">Tools</option>
+            <option value="Other technologies">Other technologies</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Notes / Tag (Optional)</label>
+          <input type="text" id="skillLevel" placeholder="e.g. Core Fundamentals / DSA" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#3B82F6]"/>
+        </div>
+
+        <div class="flex items-center space-x-3 pt-1">
+          <input type="checkbox" id="skillPublished" checked class="rounded bg-[#08090C] border-[#2D354F] text-[#3B82F6] focus:ring-[#3B82F6]"/>
+          <label for="skillPublished" class="text-xs text-[#E2E4E9] uppercase">Publish on Public Portfolio</label>
+        </div>
+
+        <div class="flex items-center justify-end space-x-3 pt-3 border-t border-[#1D2233]">
+          <button type="button" onclick="closeSkillModal()" class="px-4 py-2 rounded-lg bg-[#121520] border border-[#2D354F] text-[#9499A8] hover:text-white">
+            CANCEL
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold transition-colors">
+            SAVE SKILL
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: EDUCATION CREATE / EDIT -->
+  <!-- ============================================== -->
+  <div id="educationModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0F1117] border border-[#2D354F] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
+        <h3 id="eduModalTitle" class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">ADD EDUCATION</h3>
+        <button onclick="closeEducationModal()" class="text-[#9499A8] hover:text-[#F5F5F7]">✕</button>
+      </div>
+
+      <form id="educationForm" class="space-y-4 text-xs font-mono">
+        <input type="hidden" id="eduId"/>
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Degree / Milestone *</label>
+          <input type="text" id="eduDegree" required placeholder="e.g. B.Tech in CSE (AI/ML)" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#C084FC]"/>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Institution *</label>
+          <input type="text" id="eduInstitution" required placeholder="e.g. College / University Name" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#C084FC]"/>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">Start Year</label>
+            <input type="text" id="eduStartYear" placeholder="2022" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#C084FC]"/>
+          </div>
+          <div>
+            <label class="block text-[#E2E4E9] uppercase mb-1">End Year / Status</label>
+            <input type="text" id="eduEndYear" placeholder="Current / 2026" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#C084FC]"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Specialization / Coursework</label>
+          <input type="text" id="eduSpecialization" placeholder="e.g. Data Structures, AI/ML, OS" class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#C084FC]"/>
+        </div>
+
+        <div>
+          <label class="block text-[#E2E4E9] uppercase mb-1">Description</label>
+          <textarea id="eduDesc" rows="2" placeholder="Academic focus and foundational concepts..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#08090C] border border-[#2D354F] text-[#F5F5F7] focus:outline-none focus:border-[#C084FC]"></textarea>
+        </div>
+
+        <div class="flex items-center space-x-3 pt-1">
+          <input type="checkbox" id="eduPublished" checked class="rounded bg-[#08090C] border-[#2D354F] text-[#A855F7] focus:ring-[#A855F7]"/>
+          <label for="eduPublished" class="text-xs text-[#E2E4E9] uppercase">Publish on Public Timeline</label>
+        </div>
+
+        <div class="flex items-center justify-end space-x-3 pt-3 border-t border-[#1D2233]">
+          <button type="button" onclick="closeEducationModal()" class="px-4 py-2 rounded-lg bg-[#121520] border border-[#2D354F] text-[#9499A8] hover:text-white">
+            CANCEL
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold transition-colors">
+            SAVE EDUCATION
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase Scripts & Dashboard Logic -->
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>
