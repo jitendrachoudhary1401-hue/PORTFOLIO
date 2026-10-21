@@ -1,5 +1,5 @@
 // Local Development Server
-// Serves static portfolio files with correct MIME types and /admin routes
+// Serves static portfolio files with correct MIME types
 
 const http = require('http');
 const fs = require('fs');
@@ -22,8 +22,6 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   let reqPath = req.url.split('?')[0];
   if (reqPath === '/') reqPath = '/index.html';
-  if (reqPath === '/admin' || reqPath === '/admin/') reqPath = '/admin/index.html';
-  if (reqPath === '/admin/login' || reqPath === '/admin/login/') reqPath = '/admin/login.html';
 
   // Security check: Block direct access to sensitive configuration, secrets, or dotfiles
   const normalizedUrl = path.normalize(reqPath).replace(/\\/g, '/');

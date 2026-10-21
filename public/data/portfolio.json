@@ -1,0 +1,160 @@
+{
+  "personal": {
+    "name": "Jitendra Choudhary",
+    "role": "Creative Developer & Engineering Student",
+    "tagline": "BUILDING DIGITAL EXPERIENCES.",
+    "heroIntro": "I'm Jitendra Choudhary, an engineering student passionate about technology, creative problem-solving, and building meaningful digital experiences.",
+    "about": "I'm an engineering student exploring the intersection of technology, design, and problem-solving. I enjoy learning new tools, experimenting with ideas, and turning concepts into practical projects.",
+    "aboutSecondary": "My goal is to keep improving, build useful digital experiences, and grow into a developer who combines technical ability with creative thinking.",
+    "location": "India"
+  },
+  "profile": {
+    "photoUrl": ""
+  },
+  "socials": {
+    "email": "jitendrachoudhary1401@gmail.com",
+    "github": "https://github.com/jitendrachoudhary1401-hue",
+    "linkedin": "https://www.linkedin.com/in/jitendra-choudhary-413a34386",
+    "twitter": ""
+  },
+  "resume": {
+    "fileUrl": "",
+    "fileName": "Jitendra_Choudhary_Resume.pdf"
+  },
+  "projects": [
+    {
+      "id": "proj_1",
+      "title": "CampusCare System",
+      "name": "CampusCare System",
+      "category": "CAMPUS UTILITIES & MANAGEMENT",
+      "description": "A transparent digital platform enabling students to report campus and hostel issues directly, tracking resolution stages with live status updates.",
+      "technologies": [
+        "HTML5",
+        "JavaScript",
+        "Firebase"
+      ],
+      "liveUrl": "https://campus-care-system.vercel.app/",
+      "githubUrl": "",
+      "thumbnailUrl": "",
+      "featured": true,
+      "order": 1,
+      "isPublished": true
+    },
+    {
+      "id": "proj_2",
+      "title": "Rescue Paw",
+      "name": "Rescue Paw",
+      "category": "COMMUNITY",
+      "description": "Emergency stray animal welfare application conceived to mobilize local rescue volunteers, clinics, and witnessing citizens through geo-tagged incident reporting.",
+      "technologies": [
+        "JavaScript",
+        "Firebase"
+      ],
+      "liveUrl": "",
+      "githubUrl": "",
+      "thumbnailUrl": "",
+      "featured": false,
+      "order": 2,
+      "isPublished": true
+    },
+    {
+      "id": "proj_3",
+      "title": "Aero Vision",
+      "name": "Aero Vision",
+      "category": "AI / VISION",
+      "description": "Computer vision research exploring detection architectures for aerial and drone imagery across variable altitudes, noise thresholds, and illumination conditions.",
+      "technologies": [
+        "Python",
+        "OpenCV",
+        "AI/ML"
+      ],
+      "liveUrl": "",
+      "githubUrl": "",
+      "thumbnailUrl": "",
+      "featured": false,
+      "order": 3,
+      "isPublished": true
+    }
+  ],
+  "skills": [
+    {
+      "name": "C",
+      "category": "Programming",
+      "level": "Core Fundamentals",
+      "order": 1,
+      "isPublished": true
+    },
+    {
+      "name": "C++",
+      "category": "Programming",
+      "level": "OOP / DSA",
+      "order": 2,
+      "isPublished": true
+    },
+    {
+      "name": "HTML5",
+      "category": "Web Development",
+      "level": "Semantics",
+      "order": 3,
+      "isPublished": true
+    },
+    {
+      "name": "CSS3",
+      "category": "Web Development",
+      "level": "Layouts / Flex / Grid",
+      "order": 4,
+      "isPublished": true
+    },
+    {
+      "name": "JavaScript",
+      "category": "Web Development",
+      "level": "ES6+ / DOM",
+      "order": 5,
+      "isPublished": true
+    },
+    {
+      "name": "Git",
+      "category": "Tools",
+      "level": "Version Control",
+      "order": 6,
+      "isPublished": true
+    },
+    {
+      "name": "GitHub",
+      "category": "Tools",
+      "level": "Repositories",
+      "order": 7,
+      "isPublished": true
+    },
+    {
+      "name": "VS Code",
+      "category": "Tools",
+      "level": "Environment",
+      "order": 8,
+      "isPublished": true
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Technology (B.Tech)",
+      "institution": "Lokmanya Tilak College Of Engineering",
+      "specialization": "Computer Science & Engineering",
+      "startYear": "2025",
+      "endYear": "2029",
+      "description": "Undergraduate Program focused on Core Computing, Data Structures, Algorithms and Modern Engineering.",
+      "order": 1,
+      "isPublished": true
+    },
+    {
+      "degree": "Senior Secondary Education (12th)",
+      "institution": "Swami Vivekanand Jr. College",
+      "specialization": "Science & Mathematics",
+      "startYear": "2023",
+      "endYear": "2025",
+      "description": "Higher Secondary coursework with foundation in Physics, Chemistry, and Advanced Mathematics.",
+      "order": 2,
+      "isPublished": true
+    }
+  ],
+  "certificates": []
+}

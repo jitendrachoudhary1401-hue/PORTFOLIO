@@ -914,8 +914,6 @@
           <span>BACK TO TOP</span>
           <span class="transform group-hover:-translate-y-0.5 transition-transform text-[#60A5FA]">↑</span>
         </a>
-        <span class="text-[#2D354F]">/</span>
-        <a class="text-[#60A5FA]/80 hover:text-[#60A5FA] transition-colors" href="admin/login.html">ADMIN 🔒</a>
       </div>
 
       <div class="text-[11px] font-mono text-[#9499A8]/80">
@@ -1288,28 +1286,8 @@
     };
   </script>
 
-  <!-- FIREBASE DATA SYNCHRONIZATION MODULE -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-    import { 
-      getFirestore, 
-      doc, 
-      getDoc, 
-      collection, 
-      getDocs, 
-      query, 
-      where, 
-      orderBy,
-      addDoc,
-      serverTimestamp 
-    } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
-
-    import { firebaseConfig } from "./firebase-config.js";
-
-    // Initialize Firebase Client
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
+  <!-- PORTFOLIO DATA SYNCHRONIZATION MODULE (JSON) -->
+  <script>
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
@@ -1322,63 +1300,82 @@
 
     // Load Public Content
     async function loadPublicContent() {
-      await Promise.allSettled([
-        loadProfileAndSocials(),
-        loadResume(),
-        loadProjects(),
-        loadSkills(),
-        loadEducation(),
-        loadCertificates()
-      ]);
-      attachTiltEffect();
+      try {
+        const response = await fetch('./public/data/portfolio.json');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+
+        loadProfileAndSocials(data.personal || {}, data.profile || {}, data.socials || {});
+        loadResume(data.resume || {});
+        loadProjects(data.projects || []);
+        loadSkills(data.skills || []);
+        loadEducation(data.education || []);
+        loadCertificates(data.certificates || []);
+      } catch (err) {
+        console.warn("Portfolio data load notice:", err);
+      } finally {
+        if (typeof attachTiltEffect === 'function') {
+          attachTiltEffect();
+        }
+      }
     }
 
     // 1. Profile & Socials
-    async function loadProfileAndSocials() {
+    function loadProfileAndSocials(personal, profile, socials) {
       try {
-        const [personalSnap, profileSnap, socialsSnap] = await Promise.all([
-          getDoc(doc(db, "settings", "personalInfo")),
-          getDoc(doc(db, "settings", "profile")),
-          getDoc(doc(db, "settings", "socials"))
-        ]);
-
-        const personal = personalSnap.exists() ? personalSnap.data() : {};
-        const profile = profileSnap.exists() ? profileSnap.data() : {};
-        const socials = socialsSnap.exists() ? socialsSnap.data() : {};
-
         if (personal.name) {
-          document.getElementById('pageTitle').textContent = `${personal.name} — Creative Developer & Engineering Student`;
-          document.getElementById('navBrandName').textContent = personal.name.toUpperCase();
-          document.getElementById('heroNameText').textContent = personal.name.toUpperCase();
-          document.getElementById('portraitBadgeName').textContent = `PORTRAIT // ${personal.name.toUpperCase()}`;
-          document.getElementById('portraitCardName').textContent = personal.name.toUpperCase();
-          document.getElementById('footerBrandName').textContent = personal.name.toUpperCase();
+          const pageTitle = document.getElementById('pageTitle');
+          if (pageTitle) pageTitle.textContent = `${personal.name} — Creative Developer & Engineering Student`;
+          const navBrand = document.getElementById('navBrandName');
+          if (navBrand) navBrand.textContent = personal.name.toUpperCase();
+          const heroName = document.getElementById('heroNameText');
+          if (heroName) heroName.textContent = personal.name.toUpperCase();
+          const portraitBadge = document.getElementById('portraitBadgeName');
+          if (portraitBadge) portraitBadge.textContent = `PORTRAIT // ${personal.name.toUpperCase()}`;
+          const portraitCard = document.getElementById('portraitCardName');
+          if (portraitCard) portraitCard.textContent = personal.name.toUpperCase();
+          const footerBrand = document.getElementById('footerBrandName');
+          if (footerBrand) footerBrand.textContent = personal.name.toUpperCase();
         }
 
         if (personal.role) {
-          document.getElementById('heroRoleBadge').textContent = personal.role.toUpperCase();
-          document.getElementById('portraitCardSubtitle').textContent = personal.role;
+          const heroRole = document.getElementById('heroRoleBadge');
+          if (heroRole) heroRole.textContent = personal.role.toUpperCase();
+          const portraitSubtitle = document.getElementById('portraitCardSubtitle');
+          if (portraitSubtitle) portraitSubtitle.textContent = personal.role;
         }
 
         if (personal.tagline) {
-          document.getElementById('heroTaglineText').textContent = personal.tagline.toUpperCase();
+          const heroTagline = document.getElementById('heroTaglineText');
+          if (heroTagline) heroTagline.textContent = personal.tagline.toUpperCase();
         }
 
         if (personal.heroIntro) {
-          document.getElementById('heroBioText').textContent = personal.heroIntro;
+          const heroBio = document.getElementById('heroBioText');
+          if (heroBio) heroBio.textContent = personal.heroIntro;
         }
 
         if (personal.about) {
-          document.getElementById('aboutTextMain').textContent = personal.about;
+          const aboutMain = document.getElementById('aboutTextMain');
+          if (aboutMain) aboutMain.textContent = personal.about;
+        }
+
+        if (personal.aboutSecondary) {
+          const aboutSecondary = document.getElementById('aboutTextSecondary');
+          if (aboutSecondary) aboutSecondary.textContent = personal.aboutSecondary;
         }
 
         // Portrait photo
         if (profile.photoUrl) {
           const img = document.getElementById('portraitPhotoImg');
           const silhouette = document.getElementById('portraitSilhouette');
-          img.src = profile.photoUrl;
-          img.classList.remove('hidden');
-          silhouette.classList.add('hidden');
+          if (img && silhouette) {
+            img.src = profile.photoUrl;
+            img.classList.remove('hidden');
+            silhouette.classList.add('hidden');
+          }
         }
 
         // Channels & Contact
@@ -1387,18 +1384,26 @@
         const linkedin = (personal.contact && personal.contact.linkedin) || socials.linkedin || 'https://www.linkedin.com/in/jitendra-choudhary-413a34386';
 
         if (email) {
-          document.getElementById('contactEmailLink').href = `mailto:${email}`;
-          document.getElementById('contactEmailText').textContent = email;
+          const emailLink = document.getElementById('contactEmailLink');
+          const emailText = document.getElementById('contactEmailText');
+          if (emailLink) emailLink.href = `mailto:${email}`;
+          if (emailText) emailText.textContent = email;
         }
         if (github) {
-          document.getElementById('contactGithubLink').href = github;
-          document.getElementById('contactGithubText').textContent = github.replace('https://', '');
-          document.getElementById('footerGithubLink').href = github;
+          const ghLink = document.getElementById('contactGithubLink');
+          const ghText = document.getElementById('contactGithubText');
+          const footerGh = document.getElementById('footerGithubLink');
+          if (ghLink) ghLink.href = github;
+          if (ghText) ghText.textContent = github.replace('https://', '');
+          if (footerGh) footerGh.href = github;
         }
         if (linkedin) {
-          document.getElementById('contactLinkedinLink').href = linkedin;
-          document.getElementById('contactLinkedinText').textContent = linkedin.replace('https://', '');
-          document.getElementById('footerLinkedinLink').href = linkedin;
+          const inLink = document.getElementById('contactLinkedinLink');
+          const inText = document.getElementById('contactLinkedinText');
+          const footerIn = document.getElementById('footerLinkedinLink');
+          if (inLink) inLink.href = linkedin;
+          if (inText) inText.textContent = linkedin.replace('https://', '');
+          if (footerIn) footerIn.href = linkedin;
         }
       } catch (err) {
         console.warn("Notice: Loaded default profile fallback:", err);
@@ -1406,20 +1411,20 @@
     }
 
     // 2. Resume Link
-    async function loadResume() {
+    function loadResume(resume) {
       try {
-        const resumeSnap = await getDoc(doc(db, "settings", "resume"));
-        if (resumeSnap.exists() && resumeSnap.data().fileUrl) {
-          const url = resumeSnap.data().fileUrl;
+        if (resume && resume.fileUrl) {
+          const url = resume.fileUrl;
           const heroResumeBtn = document.getElementById('heroResumeBtn');
           const navResumeBtn = document.getElementById('navResumeBtn');
           const mobileResumeBtn = document.getElementById('mobileResumeBtn');
 
-          heroResumeBtn.href = url;
-          heroResumeBtn.classList.remove('hidden');
-
-          navResumeBtn.href = url;
-          mobileResumeBtn.href = url;
+          if (heroResumeBtn) {
+            heroResumeBtn.href = url;
+            heroResumeBtn.classList.remove('hidden');
+          }
+          if (navResumeBtn) navResumeBtn.href = url;
+          if (mobileResumeBtn) mobileResumeBtn.href = url;
         }
       } catch (err) {
         console.warn("Resume fallback notice:", err);
@@ -1427,28 +1432,15 @@
     }
 
     // 3. Projects
-    async function loadProjects() {
+    function loadProjects(rawProjects) {
       try {
-        let projects = [];
-        const q = query(collection(db, "projects"), where("isPublished", "==", true));
-        const snapshot = await getDocs(q);
-
-        snapshot.forEach(docSnap => {
-          projects.push({ id: docSnap.id, ...docSnap.data() });
-        });
-
-        // Fallback to settings/projectsData if collection hasn't been synced yet
-        if (projects.length === 0) {
-          const settingsSnap = await getDoc(doc(db, "settings", "projectsData"));
-          if (settingsSnap.exists() && settingsSnap.data().list) {
-            projects = settingsSnap.data().list;
-          }
-        }
-
+        let projects = Array.isArray(rawProjects) ? rawProjects.filter(p => p.isPublished !== false) : [];
         projects.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
 
         if (projects.length > 0) {
           const container = document.getElementById('publicProjectsGrid');
+          if (!container) return;
+
           container.innerHTML = projects.map((proj, idx) => {
             const isFeatured = idx === 0 || proj.featured;
             const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
@@ -1553,14 +1545,9 @@
     }
 
     // 4. Skills
-    async function loadSkills() {
+    function loadSkills(rawSkills) {
       try {
-        const q = query(collection(db, "skills"), where("isPublished", "==", true));
-        const snapshot = await getDocs(q);
-        let skills = [];
-        snapshot.forEach(docSnap => skills.push(docSnap.data()));
-
-        // Default fallback if database has no entries yet
+        let skills = Array.isArray(rawSkills) ? rawSkills.filter(s => s.isPublished !== false) : [];
         if (skills.length === 0) {
           skills = [
             { name: 'C', category: 'Programming', level: 'Core Fundamentals', order: 1 },
@@ -1576,7 +1563,6 @@
 
         skills.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
 
-        // Dynamically detect all distinct categories preserving logical order
         const preferredOrder = ['Programming', 'Web Development', 'Frameworks', 'Tools', 'Cloud'];
         const categorySet = [];
 
@@ -1635,14 +1621,9 @@
     }
 
     // 5. Education
-    async function loadEducation() {
+    function loadEducation(rawEdu) {
       try {
-        const q = query(collection(db, "education"), where("isPublished", "==", true));
-        const snapshot = await getDocs(q);
-        let education = [];
-        snapshot.forEach(docSnap => education.push(docSnap.data()));
-
-        // Default fallback if database has no entries yet
+        let education = Array.isArray(rawEdu) ? rawEdu.filter(e => e.isPublished !== false) : [];
         if (education.length === 0) {
           education = [
             {
@@ -1714,14 +1695,12 @@
     }
 
     // 6. Certificates Gallery
-    async function loadCertificates() {
+    function loadCertificates(rawCerts) {
       try {
-        const q = query(collection(db, "certificates"), where("isPublished", "==", true));
-        const snapshot = await getDocs(q);
-        const certificates = [];
-        snapshot.forEach(docSnap => certificates.push({ id: docSnap.id, ...docSnap.data() }));
-
+        const certificates = Array.isArray(rawCerts) ? rawCerts.filter(c => c.isPublished !== false) : [];
         const container = document.getElementById('publicCertificatesGrid');
+        if (!container) return;
+
         if (certificates.length === 0) {
           container.innerHTML = `
             <div class="col-span-full p-8 rounded-2xl bg-[#0F1117] border border-[#2D354F] text-center font-mono text-xs text-[#9499A8]">
@@ -1768,45 +1747,42 @@
       }
     }
 
-    // Contact Form Submission Handler
+    // Contact Form Submission Handler (Direct Email Dispatch)
     const inquiryForm = document.getElementById('contactInquiryForm');
-    inquiryForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('contactName').value.trim();
-      const email = document.getElementById('contactEmail').value.trim();
-      const message = document.getElementById('contactMsg').value.trim();
-      const status = document.getElementById('contactFormStatus');
-      const btn = document.getElementById('contactSubmitBtn');
-      const btnText = document.getElementById('contactBtnText');
+    if (inquiryForm) {
+      inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const message = document.getElementById('contactMsg').value.trim();
+        const status = document.getElementById('contactFormStatus');
+        const btn = document.getElementById('contactSubmitBtn');
+        const btnText = document.getElementById('contactBtnText');
 
-      if (!name || !email || !message) return;
+        if (!name || !email || !message) return;
 
-      btn.disabled = true;
-      btnText.textContent = 'DISPATCHING...';
-      status.classList.add('hidden');
+        btn.disabled = true;
+        btnText.textContent = 'DISPATCHING...';
+        status.classList.add('hidden');
 
-      try {
-        await addDoc(collection(db, "contacts"), {
-          name,
-          email,
-          message,
-          timestamp: serverTimestamp(),
-          createdAt: new Date().toISOString()
-        });
+        try {
+          const mailtoSubject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+          const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+          window.location.href = `mailto:jitendrachoudhary1401@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
-        status.textContent = "Thank you! Your message has been securely delivered to Jitendra.";
-        status.className = "text-xs font-mono mt-2 text-emerald-400 block";
-        inquiryForm.reset();
-      } catch (err) {
-        console.error("Message send error:", err);
-        status.textContent = "Inquiry sent via mailto fallback.";
-        status.className = "text-xs font-mono mt-2 text-[#9499A8] block";
-        window.location.href = `mailto:jitendrachoudhary1401@gmail.com?subject=Message from ${encodeURIComponent(name)}&body=${encodeURIComponent(message)}`;
-      } finally {
-        btn.disabled = false;
-        btnText.textContent = 'SEND INQUIRY';
-      }
-    });
+          status.textContent = "Thank you! Opening your email client to send your inquiry to Jitendra.";
+          status.className = "text-xs font-mono mt-2 text-emerald-400 block";
+          inquiryForm.reset();
+        } catch (err) {
+          console.error("Message send error:", err);
+          status.textContent = "Please send your inquiry directly to jitendrachoudhary1401@gmail.com";
+          status.className = "text-xs font-mono mt-2 text-[#9499A8] block";
+        } finally {
+          btn.disabled = false;
+          btnText.textContent = 'SEND INQUIRY';
+        }
+      });
+    }
 
     // Execute load
     loadPublicContent();
