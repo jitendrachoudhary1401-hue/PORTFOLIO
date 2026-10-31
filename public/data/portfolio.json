@@ -9,7 +9,7 @@
     "location": "India"
   },
   "profile": {
-    "photoUrl": "/images/WhatsApp Image 2026-10-15 at 8.42.20 PM.jpeg"
+    "photoUrl": "images/profile.jpeg"
   },
   "socials": {
     "email": "jitendrachoudhary1401@gmail.com",
@@ -18,7 +18,7 @@
     "twitter": ""
   },
   "resume": {
-    "fileUrl": "/images/Jitendra Choudhary - Resume.pdf",
+    "fileUrl": "images/Jitendra Choudhary - Resume.pdf",
     "fileName": "Jitendra_Choudhary_Resume.pdf"
   },
   "projects": [
@@ -164,7 +164,7 @@
       "issuer": "VIT MAURITIUS",
       "description": "Write a short description about what you learned or accomplished.",
       "date": "2026",
-      "imageUrl": "/images/CodeofSpade Team.jpeg",
+      "imageUrl": "images/CodeofSpade Team.jpeg",
       "fileUrl": "",
       "order": 1,
       "isPublished": true
@@ -175,7 +175,7 @@
       "issuer": "Workshop Organization",
       "description": "Completed a technical workshop and learned about relevant tools and concepts.",
       "date": "2026",
-      "imageUrl": "/images/certificate-2.png",
+      "imageUrl": "images/certificate-2.png",
       "fileUrl": "",
       "order": 2,
       "isPublished": true
