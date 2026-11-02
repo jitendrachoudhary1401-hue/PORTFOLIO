@@ -290,12 +290,19 @@
 
     /* Modal */
     html.light #certPreviewModal {
-      background-color: rgba(15, 23, 42, 0.6) !important;
+      background-color: rgba(15, 23, 42, 0.75) !important;
     }
     html.light #certPreviewModal > div {
       background-color: #FFFFFF !important;
       border-color: #CBD5E1 !important;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    }
+    html.light #certPreviewTitle {
+      color: #0F172A !important;
+    }
+    html.light #certPreviewBody {
+      background-color: #0B0F19 !important;
+      border-color: #E2E8F0 !important;
     }
 
     /* Portrait Silhouette */
@@ -644,11 +651,9 @@
                   FEATURED 01
                 </span>
               </div>
-              <div class="relative z-10 py-10 my-auto flex flex-col justify-center font-mono text-xs text-[#9499A8] space-y-2">
-                <div class="text-[#60A5FA]">&gt; class CampusCareReportingFlow {</div>
-                <div class="pl-4 text-[#F5F5F7]">public: auto dispatchIssueTicket(const IncidentReport&amp; report);</div>
-                <div class="pl-4 text-[#C084FC]">// Real-time facility reporting &amp; transparent administrative feedback loops</div>
-                <div class="text-[#60A5FA]">&gt; };</div>
+              <div class="relative z-10 my-4 rounded-xl overflow-hidden border border-[#2D354F] aspect-video bg-[#060709] shadow-lg group/fallbackimg">
+                <img src="images/campuscare-thumbnail.jpg" alt="CampusCare System" class="w-full h-full object-cover transition-transform duration-700 group-hover/fallbackimg:scale-105 group-hover:scale-105" loading="lazy"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060709]/80 via-transparent to-transparent opacity-60"></div>
               </div>
               <div class="relative z-10 pt-6 border-t border-[#1D2233] flex flex-wrap gap-2">
                 <span class="px-3 py-1 rounded-full bg-[#060709] text-[11px] font-mono text-[#60A5FA] border border-[#2D354F]">[HTML5]</span>
@@ -685,6 +690,10 @@
                 <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">PROJECT // 02</span>
                 <span class="text-[11px] font-mono text-[#9499A8]">COMMUNITY</span>
               </div>
+              <div class="my-4 rounded-xl overflow-hidden border border-[#2D354F] aspect-video bg-[#060709] relative shadow-md group/cardimg">
+                <img src="images/rescue-paw-thumbnail.jpg" alt="Rescue Paw" class="w-full h-full object-cover transition-transform duration-700 group-hover/cardimg:scale-105 group-hover:scale-105" loading="lazy"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060709]/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+              </div>
               <h3 class="font-display text-xl font-bold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors mt-4">
                 Rescue Paw
               </h3>
@@ -706,6 +715,10 @@
               <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
                 <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#C084FC]">PROJECT // 03</span>
                 <span class="text-[11px] font-mono text-[#9499A8]">AI / VISION</span>
+              </div>
+              <div class="my-4 rounded-xl overflow-hidden border border-[#2D354F] aspect-video bg-[#060709] relative shadow-md group/cardimg">
+                <img src="images/aero-vision-thumbnail.jpg" alt="Aero Vision" class="w-full h-full object-cover transition-transform duration-700 group-hover/cardimg:scale-105 group-hover:scale-105" loading="lazy"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060709]/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
               </div>
               <h3 class="font-display text-xl font-bold text-[#F5F5F7] group-hover:text-[#C084FC] transition-colors mt-4">
                 Aero Vision
@@ -923,19 +936,20 @@
   </footer>
 
   <!-- Certificate Preview Modal -->
-  <div id="certPreviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-    <div class="bg-[#0F1117] border border-[#2D354F] rounded-2xl max-w-3xl w-full p-6 shadow-2xl space-y-4">
+  <div id="certPreviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md" onclick="if(event.target===this)closeCertPreview()">
+    <div class="bg-[#0F1117] border border-[#2D354F] rounded-2xl max-w-4xl w-full p-6 shadow-2xl space-y-4 max-h-[92vh] flex flex-col">
       <div class="flex items-center justify-between pb-3 border-b border-[#1D2233]">
-        <h3 id="certPreviewTitle" class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider">CERTIFICATE PREVIEW</h3>
-        <button onclick="closeCertPreview()" class="text-[#9499A8] hover:text-[#F5F5F7] text-lg font-mono">✕</button>
+        <h3 id="certPreviewTitle" class="font-mono text-sm font-bold text-[#F5F5F7] uppercase tracking-wider truncate mr-4">CERTIFICATE PREVIEW</h3>
+        <button onclick="closeCertPreview()" class="text-[#9499A8] hover:text-[#F5F5F7] text-xl font-mono px-2 py-0.5 rounded hover:bg-[#1D2233] transition-colors" title="Close Preview">✕</button>
       </div>
-      <div id="certPreviewBody" class="w-full h-96 sm:h-[450px] bg-[#060709] rounded-xl overflow-hidden flex items-center justify-center border border-[#1D2233]">
+      <div id="certPreviewBody" class="w-full h-[55vh] sm:h-[65vh] max-h-[700px] bg-[#060709] rounded-xl overflow-hidden flex items-center justify-center border border-[#1D2233] p-2 sm:p-4">
         <!-- PDF embed or Image -->
       </div>
       <div class="flex items-center justify-between pt-2 text-xs font-mono">
-        <span id="certPreviewMeta" class="text-[#9499A8]"></span>
-        <a id="certPreviewDownloadBtn" href="#" target="_blank" class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-glow-blue transition-colors">
-          OPEN DIRECT FILE ↗
+        <span id="certPreviewMeta" class="text-[#9499A8]">Verified Digital Record</span>
+        <a id="certPreviewDownloadBtn" href="#" target="_blank" class="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-glow-blue transition-colors inline-flex items-center space-x-1.5">
+          <span>OPEN DIRECT FILE</span>
+          <span>↗</span>
         </a>
       </div>
     </div>
@@ -1268,22 +1282,44 @@
       const body = document.getElementById('certPreviewBody');
       const titleEl = document.getElementById('certPreviewTitle');
       const downloadBtn = document.getElementById('certPreviewDownloadBtn');
+      if (!modal || !body) return;
 
-      titleEl.textContent = title;
-      downloadBtn.href = url;
+      if (titleEl) titleEl.textContent = title || 'Certificate Preview';
+      if (downloadBtn) {
+        downloadBtn.href = url;
+        downloadBtn.setAttribute('download', (title || 'Certificate').replace(/[^a-zA-Z0-9_-]/g, '_'));
+      }
 
-      if (url.includes('.pdf') || type.includes('pdf')) {
-        body.innerHTML = `<iframe src="${url}" class="w-full h-full border-0"></iframe>`;
+      let safeUrl = url || '';
+      try {
+        safeUrl = encodeURI(decodeURI(url));
+      } catch (e) {
+        safeUrl = url;
+      }
+
+      const isPdf = (safeUrl && safeUrl.toLowerCase().includes('.pdf')) || (type && type.toLowerCase().includes('pdf'));
+      if (isPdf) {
+        body.innerHTML = `<iframe src="${safeUrl}" class="w-full h-full border-0 rounded-lg bg-white" title="${escapeHtml(title)}"></iframe>`;
       } else {
-        body.innerHTML = `<img src="${url}" alt="${title}" class="max-w-full max-h-full object-contain"/>`;
+        body.innerHTML = `<img src="${safeUrl}" alt="${escapeHtml(title)}" class="rounded-lg shadow-2xl transition-all" style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block; margin: auto;"/>`;
       }
       modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     };
 
     window.closeCertPreview = function() {
-      document.getElementById('certPreviewModal').classList.add('hidden');
-      document.getElementById('certPreviewBody').innerHTML = '';
+      const modal = document.getElementById('certPreviewModal');
+      if (modal) modal.classList.add('hidden');
+      const body = document.getElementById('certPreviewBody');
+      if (body) body.innerHTML = '';
+      document.body.style.overflow = '';
     };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.closeCertPreview();
+      }
+    });
   </script>
 
   <!-- PORTFOLIO DATA SYNCHRONIZATION MODULE (JSON) -->
@@ -1445,6 +1481,7 @@
             const isFeatured = idx === 0 || proj.featured;
             const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
             const colSpan = isFeatured ? 'lg:col-span-12' : 'lg:col-span-6';
+            const thumb = proj.thumbnailUrl || proj.thumbnail || proj.imageUrl || proj.image || '';
 
             return `
               <article class="${colSpan} tilt-card rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#60A5FA]/60 hover:shadow-glow-dual overflow-hidden flex flex-col justify-between group">
@@ -1461,9 +1498,10 @@
                         </div>
                         <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">FEATURED 01</span>
                       </div>
-                      ${proj.thumbnailUrl ? `
-                        <div class="relative z-10 my-4 rounded-xl overflow-hidden border border-[#2D354F] max-h-56">
-                          <img src="${proj.thumbnailUrl}" alt="${escapeHtml(proj.title || proj.name)}" class="w-full h-full object-cover"/>
+                      ${thumb ? `
+                        <div class="relative z-10 my-4 rounded-xl overflow-hidden border border-[#2D354F] aspect-video max-h-64 bg-[#060709] shadow-lg group/featuredimg">
+                          <img src="${escapeHtml(thumb)}" alt="${escapeHtml(proj.title || proj.name)}" class="w-full h-full object-cover transition-transform duration-700 group-hover/featuredimg:scale-105 group-hover:scale-105" loading="lazy" onerror="this.parentElement.style.display='none'"/>
+                          <div class="absolute inset-0 bg-gradient-to-t from-[#060709]/80 via-transparent to-transparent opacity-60"></div>
                         </div>
                       ` : `
                         <div class="relative z-10 py-10 my-auto flex flex-col justify-center font-mono text-xs text-[#9499A8] space-y-2">
@@ -1505,11 +1543,17 @@
                         <span class="px-2.5 py-1 rounded bg-[#060709] border border-[#2D354F] text-[10px] font-mono text-[#60A5FA]">PROJECT // 0${idx + 1}</span>
                         <span class="text-[11px] font-mono text-[#9499A8]">${escapeHtml(proj.category || 'FEATURED')}</span>
                       </div>
-                      ${proj.thumbnailUrl ? `
-                        <div class="my-4 rounded-xl overflow-hidden border border-[#2D354F] max-h-48">
-                          <img src="${proj.thumbnailUrl}" alt="${escapeHtml(proj.title || proj.name)}" class="w-full h-full object-cover"/>
+                      ${thumb ? `
+                        <div class="my-4 rounded-xl overflow-hidden border border-[#2D354F] aspect-video bg-[#060709] relative shadow-md group/cardimg">
+                          <img src="${escapeHtml(thumb)}" alt="${escapeHtml(proj.title || proj.name)}" class="w-full h-full object-cover transition-transform duration-700 group-hover/cardimg:scale-105 group-hover:scale-105" loading="lazy" onerror="this.parentElement.style.display='none'"/>
+                          <div class="absolute inset-0 bg-gradient-to-t from-[#060709]/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
                         </div>
-                      ` : ''}
+                      ` : `
+                        <div class="my-4 rounded-xl overflow-hidden border border-[#1D2233] bg-[#060709]/60 aspect-video flex flex-col items-center justify-center p-4 text-center">
+                          <span class="text-2xl mb-1 text-[#60A5FA]">⚡</span>
+                          <span class="text-[10px] font-mono text-[#9499A8] uppercase tracking-wider">${escapeHtml(proj.category || 'PROJECT')}</span>
+                        </div>
+                      `}
                       <h3 class="font-display text-xl font-bold text-[#F5F5F7] group-hover:text-[#60A5FA] transition-colors mt-4">
                         ${escapeHtml(proj.title || proj.name)}
                       </h3>
@@ -1710,38 +1754,74 @@
           return;
         }
 
-        container.innerHTML = certificates.map(cert => `
-          <div class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7] hover:shadow-glow-purple transition-all flex flex-col justify-between space-y-4 group">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-[#1D2233] text-[10px] font-mono">
-                <span class="px-2 py-0.5 rounded bg-[#060709] border border-[#2D354F] text-[#C084FC]">VERIFIED CREDENTIAL</span>
-                <span class="text-[#9499A8]">${escapeHtml(cert.issueDate || '')}</span>
+        container.innerHTML = certificates.map(cert => {
+          const certImg = cert.imageUrl || cert.thumbnailUrl || cert.image || '';
+          const previewTarget = cert.fileUrl || cert.imageUrl || cert.thumbnailUrl || '';
+          const isPdf = (cert.fileUrl && cert.fileUrl.toLowerCase().endsWith('.pdf')) || (cert.imageUrl && cert.imageUrl.toLowerCase().endsWith('.pdf'));
+          const previewType = isPdf ? 'pdf' : 'image';
+          const displayDate = cert.date || cert.issueDate || '';
+          const safeTarget = (previewTarget || '').replace(/'/g, "\\'");
+          const safeTitle = (cert.title || '').replace(/'/g, "\\'");
+
+          return `
+            <div class="p-6 rounded-2xl bg-[#0F1117] border border-[#2D354F] hover:border-[#A855F7] hover:shadow-glow-purple transition-all flex flex-col justify-between space-y-4 group">
+              <div>
+                <div class="flex items-center justify-between pb-3 border-b border-[#1D2233] text-[10px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-[#060709] border border-[#2D354F] text-[#C084FC]">VERIFIED CREDENTIAL</span>
+                  <span class="text-[#9499A8]">${escapeHtml(displayDate)}</span>
+                </div>
+
+                ${certImg ? `
+                  <div class="relative my-3 rounded-xl overflow-hidden border border-[#2D354F] group-hover:border-[#A855F7]/70 aspect-[16/11] bg-[#060709] cursor-pointer group/certimg shadow-md" onclick="openCertPreview('${safeTarget}', '${safeTitle}', '${previewType}')">
+                    <img src="${encodeURI(certImg)}" alt="${escapeHtml(cert.title)}" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover/certimg:scale-105 group-hover:scale-105" loading="lazy" onerror="this.parentElement.style.display='none'"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#060709]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span class="px-3.5 py-1.5 rounded-full bg-[#060709]/95 border border-[#A855F7] text-[11px] font-mono text-[#C084FC] flex items-center space-x-1.5 shadow-glow-purple">
+                        <span>VIEW CERTIFICATE</span>
+                        <span>↗</span>
+                      </span>
+                    </div>
+                  </div>
+                ` : (isPdf ? `
+                  <div class="relative my-3 rounded-xl overflow-hidden border border-[#2D354F] group-hover:border-[#A855F7]/70 aspect-[16/11] bg-[#08090C] cursor-pointer flex flex-col items-center justify-center p-4 group/certpdf shadow-md" onclick="openCertPreview('${safeTarget}', '${safeTitle}', 'pdf')">
+                    <div class="w-12 h-12 rounded-xl bg-[#060709] border border-[#A855F7]/40 flex items-center justify-center text-[#C084FC] text-2xl shadow-glow-purple mb-2 group-hover/certpdf:scale-110 transition-transform">
+                      📄
+                    </div>
+                    <span class="font-mono text-xs text-[#F5F5F7] font-semibold">OFFICIAL PDF DOCUMENT</span>
+                    <span class="font-mono text-[10px] text-[#9499A8] mt-1">CLICK TO VIEW &amp; INSPECT</span>
+                  </div>
+                ` : `
+                  <div class="relative my-3 rounded-xl overflow-hidden border border-[#1D2233] aspect-[16/11] bg-[#060709] flex flex-col items-center justify-center p-4">
+                    <span class="text-3xl mb-1 text-[#C084FC]">🎓</span>
+                    <span class="font-mono text-[11px] text-[#9499A8]">ACADEMIC HONORS</span>
+                  </div>
+                `)}
+
+                <h3 class="font-display text-lg font-bold text-[#F5F5F7] group-hover:text-[#C084FC] transition-colors mt-2">
+                  ${escapeHtml(cert.title)}
+                </h3>
+                <div class="text-xs font-mono text-[#60A5FA] mt-1">${escapeHtml(cert.issuer || cert.issuingOrganization || '')}</div>
+                <p class="text-xs font-mono text-[#9499A8] leading-relaxed mt-2 line-clamp-3">
+                  ${escapeHtml(cert.description || '')}
+                </p>
               </div>
-              <h3 class="font-display text-lg font-bold text-[#F5F5F7] group-hover:text-[#C084FC] transition-colors mt-3">
-                ${escapeHtml(cert.title)}
-              </h3>
-              <div class="text-xs font-mono text-[#60A5FA] mt-1">${escapeHtml(cert.issuer || cert.issuingOrganization || '')}</div>
-              <p class="text-xs font-mono text-[#9499A8] leading-relaxed mt-2 line-clamp-3">
-                ${escapeHtml(cert.description || '')}
-              </p>
-            </div>
 
-            <div class="pt-4 border-t border-[#1D2233] flex items-center justify-between">
-              ${cert.fileUrl ? `
-                <button onclick="openCertPreview('${cert.fileUrl}', '${escapeHtml(cert.title)}', '${cert.fileType || ''}')" class="inline-flex items-center text-xs font-mono text-[#F5F5F7] group-hover:text-[#C084FC] font-semibold transition-colors">
-                  <span>PREVIEW</span>
-                  <span class="ml-1.5">↗</span>
-                </button>
-              ` : '<span class="text-xs font-mono text-[#9499A8]">DIGITAL RECORD</span>'}
+              <div class="pt-4 border-t border-[#1D2233] flex items-center justify-between">
+                ${previewTarget ? `
+                  <button onclick="openCertPreview('${safeTarget}', '${safeTitle}', '${previewType}')" class="inline-flex items-center text-xs font-mono text-[#F5F5F7] group-hover:text-[#C084FC] font-semibold transition-colors">
+                    <span>PREVIEW CREDENTIAL</span>
+                    <span class="ml-1.5">↗</span>
+                  </button>
+                ` : '<span class="text-xs font-mono text-[#9499A8]">DIGITAL RECORD</span>'}
 
-              ${cert.verificationUrl ? `
-                <a href="${cert.verificationUrl}" target="_blank" class="text-[11px] font-mono text-[#9499A8] hover:text-[#60A5FA] transition-colors">
-                  VERIFY ID
-                </a>
-              ` : ''}
+                ${cert.verificationUrl ? `
+                  <a href="${cert.verificationUrl}" target="_blank" class="text-[11px] font-mono text-[#9499A8] hover:text-[#60A5FA] transition-colors">
+                    VERIFY ID
+                  </a>
+                ` : ''}
+              </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       } catch (err) {
         console.warn("Certificates fallback notice:", err);
       }

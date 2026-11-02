@@ -23,7 +23,7 @@
   },
   "projects": [
     {
-      "id": "proj_1",
+      "id": "Latest project",
       "title": "CampusCare System",
       "name": "CampusCare System",
       "category": "CAMPUS UTILITIES & MANAGEMENT",
@@ -35,8 +35,8 @@
         "Firebase"
       ],
       "liveUrl": "https://campus-care-system.vercel.app/",
-      "githubUrl": "",
-      "thumbnailUrl": "",
+      "githubUrl": "https://github.com/jitendrachoudhary1401-hue/CampusCare-System.git",
+      "thumbnailUrl": "images/campuscare-thumbnail.jpg",
       "featured": true,
       "order": 1,
       "isPublished": true
@@ -53,7 +53,7 @@
       ],
       "liveUrl": "",
       "githubUrl": "",
-      "thumbnailUrl": "",
+      "thumbnailUrl": "images/rescue-paw-thumbnail.jpg",
       "featured": false,
       "order": 2,
       "isPublished": true
@@ -71,7 +71,7 @@
       ],
       "liveUrl": "",
       "githubUrl": "",
-      "thumbnailUrl": "",
+      "thumbnailUrl": "images/aero-vision-thumbnail.jpg",
       "featured": false,
       "order": 3,
       "isPublished": true
@@ -159,25 +159,80 @@
   ],
   "certificates": [
     {
-      "id": "cert_1",
-      "title": "Certificate Name",
-      "issuer": "VIT MAURITIUS",
-      "description": "Write a short description about what you learned or accomplished.",
+      "id": "cert_isro",
+      "title": "Bharatiya Antariksh Hackathon 2026",
+      "issuer": "Indian Space Research Organisation (ISRO)",
+      "description": "Certificate of Participation for successful idea submission and commitment to solving real-world space challenges in the national hackathon.",
       "date": "2026",
-      "imageUrl": "images/CodeofSpade Team.jpeg",
-      "fileUrl": "",
+      "imageUrl": "images/ISRO certificate.jpg",
+      "fileUrl": "images/ISRO certificate.jpg",
       "order": 1,
       "isPublished": true
     },
     {
-      "id": "cert_2",
-      "title": "Workshop Certificate",
-      "issuer": "Workshop Organization",
-      "description": "Completed a technical workshop and learned about relevant tools and concepts.",
-      "date": "2026",
-      "imageUrl": "images/certificate-2.png",
-      "fileUrl": "",
+      "id": "cert_tech_ideathon",
+      "title": "Tech-Ideathon 2026",
+      "issuer": "VIT Mauritius & IoES",
+      "description": "Awarded to Team Novatech for outstanding participation in Tech-Ideathon organized by VIT Mauritius in association with The Institution of Engineers and Scientists.",
+      "date": "Feb 2026",
+      "imageUrl": "images/Certificaate of Tech Ideathon.jpg",
+      "fileUrl": "images/Certificaate of Tech Ideathon.jpg",
       "order": 2,
+      "isPublished": true
+    },
+    {
+      "id": "cert_codequest",
+      "title": "CodeQuest: Online Treasure Hunt",
+      "issuer": "IIM Lucknow (M-DAY 2026) & Unstop",
+      "description": "Participated representing Lokmanya Tilak College of Engineering (LTCE) in the competitive algorithmic treasure hunt organized by IIM Lucknow.",
+      "date": "2026",
+      "imageUrl": "images/Code quist.jpg",
+      "fileUrl": "images/Code quist.jpg",
+      "order": 3,
+      "isPublished": true
+    },
+    {
+      "id": "cert_code_of_spade",
+      "title": "Code of Spade — Technovate'26",
+      "issuer": "RAIT, D.Y. Patil University",
+      "description": "Certificate of Achievement awarded to Team NovaTech in the Code of Spade competitive hackathon at Ramrao Adik Institute of Technology.",
+      "date": "Apr 2026",
+      "imageUrl": "images/CodeofSpade Team.jpeg",
+      "fileUrl": "images/CodeofSpade Team.jpeg",
+      "order": 4,
+      "isPublished": true
+    },
+    {
+      "id": "cert_chem_poster",
+      "title": "Chemistry Poster Competition (2nd Rank)",
+      "issuer": "Lokmanya Tilak College of Engineering",
+      "description": "Secured II rank in the Department of First Year Engineering competition on the occasion of National Science Day 2026.",
+      "date": "Feb 2026",
+      "imageUrl": "images/New Doc 02-27-2026 00.01_1.jpg",
+      "fileUrl": "images/New Doc 02-27-2026 00.01_1.jpg",
+      "order": 5,
+      "isPublished": true
+    },
+    {
+      "id": "cert_build_it_on",
+      "title": "BUILD IT ON Certificate",
+      "issuer": "Technical Competition",
+      "description": "Official certificate of technical participation and project implementation.",
+      "date": "2026",
+      "imageUrl": "",
+      "fileUrl": "images/BUILD IT ON CERTIFICATE.pdf",
+      "order": 6,
+      "isPublished": true
+    },
+    {
+      "id": "cert_pravah",
+      "title": "Pravah Technical Certificate",
+      "issuer": "LTCE Pravah Festival",
+      "description": "Official participation certificate in technical showcase during college festival.",
+      "date": "2026",
+      "imageUrl": "",
+      "fileUrl": "images/Pravah Certificate.pdf",
+      "order": 7,
       "isPublished": true
     }
   ]
