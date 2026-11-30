@@ -112,8 +112,8 @@
         "OpenCV",
         "AI/ML"
       ],
-      "liveUrl": "",
-      "githubUrl": "",
+      "liveUrl": "https://aero-vision-chi.vercel.app/",
+      "githubUrl": "https://github.com/aaryankasaudhan91-dev/Aero-Vision",
       "thumbnailUrl": "images/aero-vision-thumbnail.jpg",
       "featured": false,
       "order": 5,
