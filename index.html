@@ -104,6 +104,8 @@
 
     /* Glass Surfaces */
     .glass-card {
+      position: relative;
+      overflow: hidden;
       background: var(--glass-bg);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
@@ -112,10 +114,100 @@
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease, background 0.32s ease;
     }
 
+    /* Cursor Magnetic Spotlight on Glass Cards */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(59, 130, 246, 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Holographic Diagonal Shimmer Sweep */
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -130%;
+      width: 65%;
+      height: 220%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.48) 50%, rgba(96, 165, 250, 0.28) 62%, transparent 80%);
+      transform: rotate(18deg);
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .glass-card:hover::after {
+      left: 165%;
+    }
+    html.dark .glass-card::after {
+      background: linear-gradient(110deg, transparent 20%, rgba(147, 197, 253, 0.22) 50%, rgba(56, 189, 248, 0.18) 62%, transparent 80%);
+    }
+
+    .glass-card-hover {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
     .glass-card-hover:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       box-shadow: var(--glass-shadow-hover);
-      border-color: rgba(59, 130, 246, 0.55);
+      border-color: rgba(59, 130, 246, 0.65);
+    }
+
+    /* Stat Card Auto Shimmer Wave */
+    @keyframes statShimmer {
+      0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      40% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+      100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+    }
+    .stat-card-sheen {
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.38), rgba(255, 255, 255, 0.55), transparent);
+      animation: statShimmer 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Skills Dock Wave Hover */
+    .skill-tile {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .skill-tile:hover {
+      transform: translateY(-7px) scale(1.06);
+      border-color: rgba(37, 99, 235, 0.7);
+      box-shadow: 0 16px 32px -8px rgba(37, 99, 235, 0.32), 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+
+    /* CTA Energy Ripple */
+    @keyframes plasmaPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55), 0 14px 30px -8px rgba(37, 99, 235, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0), 0 18px 40px -4px rgba(56, 189, 248, 0.75); }
+    }
+    .plasma-cta {
+      animation: plasmaPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Left Vertical Progress Rail */
+    .rail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: rgba(100, 116, 139, 0.4);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rail-dot.active {
+      height: 24px;
+      background: linear-gradient(180deg, #2563EB, #38BDF8);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.75);
     }
 
     .glass-strong {
@@ -266,6 +358,23 @@
     </svg>
   </div>
 
+  <!-- GLOBAL KINETIC PARTICLE & ENERGY BURST LAYER -->
+  <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-20" aria-hidden="true"></canvas>
+
+  <!-- LEFT VERTICAL SECTION PROGRESS RAIL (Matches 01 / 07 rail in video) -->
+  <aside id="sectionRail" class="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center space-y-3 py-4 px-2.5 rounded-full glass-pill" aria-label="Section progress">
+    <span id="railCounter" class="font-mono text-[10px] font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">01/07</span>
+    <div class="flex flex-col items-center space-y-2.5">
+      <a href="#home" data-section="home" class="rail-dot active" title="Home"></a>
+      <a href="#about" data-section="about" class="rail-dot" title="About Me"></a>
+      <a href="#projects" data-section="projects" class="rail-dot" title="Projects"></a>
+      <a href="#skills" data-section="skills" class="rail-dot" title="Skills"></a>
+      <a href="#education" data-section="education" class="rail-dot" title="Education"></a>
+      <a href="#certificates" data-section="certificates" class="rail-dot" title="Achievements"></a>
+      <a href="#contact" data-section="contact" class="rail-dot" title="Let's Connect"></a>
+    </div>
+  </aside>
+
   <!-- FLOATING GLASS NAVIGATION -->
   <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10 transition-all duration-300">
     <div id="navbar" class="max-w-7xl mx-auto rounded-2xl glass-card px-4 sm:px-6 py-3 flex items-center justify-between transition-all duration-300">
@@ -376,11 +485,11 @@
 
             <!-- Action Pills -->
             <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <a href="#projects" class="btn-primary-glow inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full text-white text-xs sm:text-sm font-semibold tracking-wide">
+              <a href="#projects" class="btn-primary-glow plasma-cta fx-burst inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full text-white text-xs sm:text-sm font-semibold tracking-wide">
                 <span>Explore My Work</span>
                 <span>→</span>
               </a>
-              <a id="heroResumeBtn" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank" class="inline-flex items-center space-x-2 px-5 py-3.5 rounded-full glass-pill text-ink text-xs sm:text-sm font-semibold hover:border-[#3B82F6]/60 transition-all">
+              <a id="heroResumeBtn" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank" class="fx-burst inline-flex items-center space-x-2 px-5 py-3.5 rounded-full glass-pill text-ink text-xs sm:text-sm font-semibold hover:border-[#3B82F6]/60 transition-all">
                 <span class="w-5 h-5 rounded-full bg-[#2563EB]/12 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center text-[10px]">▶</span>
                 <span>Resume</span>
               </a>
@@ -402,8 +511,8 @@
             </div>
 
             <!-- Glowing Pedestal Aura -->
-            <div class="absolute bottom-8 w-64 h-14 rounded-full bg-gradient-to-r from-[#3B82F6]/30 via-[#38BDF8]/40 to-[#2563EB]/30 blur-2xl pointer-events-none"></div>
-            <div class="absolute bottom-10 w-56 h-8 rounded-[100%] border border-[#60A5FA]/40 bg-white/15 backdrop-blur-sm pointer-events-none"></div>
+            <div class="absolute bottom-7 w-72 h-16 rounded-full bg-gradient-to-r from-[#3B82F6]/40 via-[#38BDF8]/55 to-[#2563EB]/40 blur-2xl pointer-events-none"></div>
+            <div class="absolute bottom-9 w-64 h-9 rounded-[100%] border border-[#60A5FA]/55 bg-white/15 backdrop-blur-sm pointer-events-none shadow-[0_0_25px_rgba(56,189,248,0.35)]"></div>
 
             <!-- Three.js Canvas Container -->
             <div id="threejsHeroContainer" class="w-full h-[360px] sm:h-[440px] relative z-10 cursor-grab active:cursor-grabbing"></div>
@@ -412,40 +521,43 @@
           <!-- Right Column: 3 Floating Frosted Glass Stat Cards -->
           <div class="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 gap-3.5 hero-stagger">
             <!-- Stat 1: Projects -->
-            <div class="glass-card glass-card-hover rounded-2xl p-4 flex flex-col justify-between">
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3B82F6]/20 to-[#60A5FA]/10 border border-[#3B82F6]/25 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-3">
+            <div class="glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
+              <span class="stat-card-sheen" aria-hidden="true"></span>
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3B82F6]/20 to-[#60A5FA]/10 border border-[#3B82F6]/25 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-3 relative z-10">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                 </svg>
               </div>
-              <div>
+              <div class="relative z-10">
                 <div id="statProjectsCount" class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">3+</div>
                 <div class="text-xs font-medium text-dim mt-1">Projects</div>
               </div>
             </div>
 
             <!-- Stat 2: Certifications -->
-            <div class="glass-card glass-card-hover rounded-2xl p-4 flex flex-col justify-between">
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB]/20 to-[#38BDF8]/15 border border-[#3B82F6]/25 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-3">
+            <div class="glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
+              <span class="stat-card-sheen" style="animation-delay: 1.8s;" aria-hidden="true"></span>
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB]/20 to-[#38BDF8]/15 border border-[#3B82F6]/25 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-3 relative z-10">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
                 </svg>
               </div>
-              <div>
+              <div class="relative z-10">
                 <div id="statCertsCount" class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">7+</div>
                 <div class="text-xs font-medium text-dim mt-1">Certifications</div>
               </div>
             </div>
 
             <!-- Stat 3: Learning Mode -->
-            <div class="glass-card glass-card-hover rounded-2xl p-4 flex flex-col justify-between">
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0EA5E9]/20 to-[#3B82F6]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8] mb-3">
+            <div class="glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
+              <span class="stat-card-sheen" style="animation-delay: 3.6s;" aria-hidden="true"></span>
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0EA5E9]/20 to-[#3B82F6]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8] mb-3 relative z-10">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
                 </svg>
               </div>
-              <div>
-                <div class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">100%</div>
+              <div class="relative z-10">
+                <div id="statLearningCount" class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">100%</div>
                 <div class="text-xs font-medium text-dim mt-1">Learning Mode</div>
               </div>
             </div>
@@ -686,6 +798,8 @@
     <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-10">
       <div class="max-w-7xl mx-auto">
         <div class="glass-card rounded-[32px] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <!-- Holographic Swirling Portal Ring (Matches Contact Portal in Sample Video) -->
+          <canvas id="portalCanvas" class="hidden md:block absolute -right-10 -bottom-10 w-[340px] h-[340px] pointer-events-none opacity-80" aria-hidden="true"></canvas>
           <!-- Subtle Luminous Corner Glow -->
           <div class="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-[#3B82F6]/20 blur-[90px] pointer-events-none"></div>
 
@@ -705,10 +819,10 @@
                 </h2>
 
                 <!-- Glowing Circular Energy Button (Iconic centerpiece from video) -->
-                <button type="button" onclick="document.getElementById('contactName').focus()" class="relative shrink-0 w-28 h-28 rounded-full flex items-center justify-center group cursor-pointer focus:outline-none self-start sm:self-center">
-                  <span class="absolute inset-0 rounded-full bg-[#3B82F6]/30 blur-xl energy-ring"></span>
-                  <span class="absolute inset-1 rounded-full border-2 border-[#60A5FA]/70 energy-ring"></span>
-                  <span class="relative w-24 h-24 rounded-full btn-primary-glow flex flex-col items-center justify-center text-white text-xs font-semibold tracking-wide text-center leading-tight group-hover:scale-105 transition-transform">
+                <button type="button" onclick="document.getElementById('contactName').focus()" class="fx-burst relative shrink-0 w-28 h-28 rounded-full flex items-center justify-center group cursor-pointer focus:outline-none self-start sm:self-center">
+                  <span class="absolute inset-0 rounded-full bg-[#3B82F6]/35 blur-xl energy-ring"></span>
+                  <span class="absolute inset-1 rounded-full border-2 border-[#60A5FA]/80 energy-ring"></span>
+                  <span class="relative w-24 h-24 rounded-full btn-primary-glow plasma-cta flex flex-col items-center justify-center text-white text-xs font-semibold tracking-wide text-center leading-tight group-hover:scale-105 transition-transform">
                     <span>Get in</span>
                     <span>Touch</span>
                   </span>
@@ -872,40 +986,56 @@
       const rootGroup = new THREE.Group();
       scene.add(rootGroup);
 
-      // 1. Inner Faceted Blue Crystal Core
-      const innerGeo = new THREE.IcosahedronGeometry(1.18, 1);
-      const innerMat = new THREE.MeshPhysicalMaterial({
-        color: 0x3b82f6,
-        emissive: 0x1d4ed8,
-        emissiveIntensity: 0.45,
-        roughness: 0.12,
-        metalness: 0.25,
+      // 1. Inner Glowing Cube Prism + Faceted Crystal Core (Matches Frame 00:00)
+      const cubeGeo = new THREE.BoxGeometry(1.12, 1.12, 1.12);
+      const cubeMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        emissive: 0x2563eb,
+        emissiveIntensity: 0.65,
+        roughness: 0.08,
+        metalness: 0.3,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.05,
+        transparent: true,
+        opacity: 0.85
+      });
+      const innerCube = new THREE.Mesh(cubeGeo, cubeMat);
+      innerCube.rotation.set(Math.PI * 0.22, Math.PI * 0.25, 0);
+      rootGroup.add(innerCube);
+
+      const innerGeo = new THREE.IcosahedronGeometry(1.24, 0);
+      const innerMat = new THREE.MeshPhysicalMaterial({
+        color: 0x60a5fa,
+        emissive: 0x1d4ed8,
+        emissiveIntensity: 0.35,
+        roughness: 0.1,
+        metalness: 0.2,
+        clearcoat: 1.0,
+        transparent: true,
+        opacity: 0.5,
         flatShading: true
       });
       const innerCrystal = new THREE.Mesh(innerGeo, innerMat);
       rootGroup.add(innerCrystal);
 
       // Subtle glowing wireframe lattice over inner crystal
-      const latticeGeo = new THREE.IcosahedronGeometry(1.21, 1);
+      const latticeGeo = new THREE.IcosahedronGeometry(1.28, 1);
       const latticeMat = new THREE.MeshBasicMaterial({
-        color: 0x93c5fd,
+        color: 0xbae6fd,
         wireframe: true,
         transparent: true,
-        opacity: 0.55
+        opacity: 0.5
       });
       const latticeMesh = new THREE.Mesh(latticeGeo, latticeMat);
       rootGroup.add(latticeMesh);
 
       // 2. Outer Frosted Crystal Glass Shell
-      const shellGeo = new THREE.IcosahedronGeometry(1.62, 2);
+      const shellGeo = new THREE.IcosahedronGeometry(1.66, 2);
       const shellMat = new THREE.MeshPhysicalMaterial({
         color: 0xe0f2fe,
-        roughness: 0.06,
+        roughness: 0.05,
         metalness: 0.08,
         transparent: true,
-        opacity: 0.34,
+        opacity: 0.28,
         clearcoat: 1.0,
         clearcoatRoughness: 0.04,
         reflectivity: 1.0
@@ -913,67 +1043,112 @@
       const shellMesh = new THREE.Mesh(shellGeo, shellMat);
       rootGroup.add(shellMesh);
 
-      // 3. Sleek Tilted Orbital Glass Rings (matching video centerpiece)
-      const ringGeo1 = new THREE.TorusGeometry(2.35, 0.055, 24, 140);
-      const ringMat1 = new THREE.MeshPhysicalMaterial({
-        color: 0xdbeafe,
-        emissive: 0x3b82f6,
-        emissiveIntensity: 0.18,
+      // 3. Sleek Tilted Orbital Glass Rings + Orbiting Spheres (Matches Frame 00:00-00:02)
+      const ringConfigs = [
+        { r: 2.32, tube: 0.052, rx: Math.PI * 0.36, ry: Math.PI * 0.18, color: 0xe0f2fe, emissive: 0x3b82f6, speed: 0.28 },
+        { r: 2.66, tube: 0.032, rx: -Math.PI * 0.32, ry: -Math.PI * 0.24, color: 0x60a5fa, emissive: 0x2563eb, speed: -0.22 },
+        { r: 2.95, tube: 0.02, rx: Math.PI * 0.16, ry: -Math.PI * 0.42, color: 0x93c5fd, emissive: 0x38bdf8, speed: 0.17 }
+      ];
+      const rings = [];
+      const orbitNodes = [];
+      const nodeGeo = new THREE.SphereGeometry(0.11, 20, 20);
+      const nodeMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe0f2fe,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 0.55,
         roughness: 0.08,
-        metalness: 0.2,
-        transparent: true,
-        opacity: 0.72,
+        metalness: 0.45,
         clearcoat: 1.0
       });
-      const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
-      ring1.rotation.x = Math.PI * 0.36;
-      ring1.rotation.y = Math.PI * 0.18;
-      rootGroup.add(ring1);
 
-      const ringGeo2 = new THREE.TorusGeometry(2.68, 0.032, 20, 140);
-      const ringMat2 = new THREE.MeshPhysicalMaterial({
-        color: 0x60a5fa,
-        emissive: 0x2563eb,
-        emissiveIntensity: 0.3,
-        roughness: 0.1,
-        metalness: 0.35,
-        transparent: true,
-        opacity: 0.65,
-        clearcoat: 1.0
+      ringConfigs.forEach((cfg, idx) => {
+        const rg = new THREE.TorusGeometry(cfg.r, cfg.tube, 20, 140);
+        const rm = new THREE.MeshPhysicalMaterial({
+          color: cfg.color,
+          emissive: cfg.emissive,
+          emissiveIntensity: 0.26,
+          roughness: 0.08,
+          metalness: 0.25,
+          transparent: true,
+          opacity: 0.72,
+          clearcoat: 1.0
+        });
+        const ring = new THREE.Mesh(rg, rm);
+        ring.rotation.x = cfg.rx;
+        ring.rotation.y = cfg.ry;
+
+        const node = new THREE.Mesh(nodeGeo, nodeMat);
+        node.position.set(cfg.r, 0, 0);
+        ring.add(node);
+        if (idx === 0) {
+          const node2 = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), nodeMat);
+          node2.position.set(-cfg.r, 0, 0);
+          ring.add(node2);
+        }
+
+        rootGroup.add(ring);
+        rings.push({ mesh: ring, speed: cfg.speed });
+        orbitNodes.push(node);
       });
-      const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
-      ring2.rotation.x = -Math.PI * 0.32;
-      ring2.rotation.y = -Math.PI * 0.24;
-      rootGroup.add(ring2);
 
-      // 4. Orbiting Luminous Blue Sparks
-      const sparkCount = 70;
+      // 4. Holographic Pedestal Rings Below Core
+      const pedestalGroup = new THREE.Group();
+      pedestalGroup.position.set(0, -2.35, 0);
+      [1.45, 2.05, 2.55].forEach((pr, idx) => {
+        const pg = new THREE.TorusGeometry(pr, idx === 1 ? 0.025 : 0.015, 16, 120);
+        const pm = new THREE.MeshBasicMaterial({
+          color: idx === 1 ? 0x38bdf8 : 0x60a5fa,
+          transparent: true,
+          opacity: idx === 1 ? 0.65 : 0.35
+        });
+        const pmMesh = new THREE.Mesh(pg, pm);
+        pmMesh.rotation.x = Math.PI * 0.5;
+        pedestalGroup.add(pmMesh);
+      });
+      scene.add(pedestalGroup);
+
+      // 5. Orbiting Luminous Blue Sparks
+      const sparkCount = 85;
       const sparkPos = new Float32Array(sparkCount * 3);
       for (let i = 0; i < sparkCount; i++) {
-        const r = 2.0 + Math.random() * 1.45;
+        const r = 2.0 + Math.random() * 1.65;
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos((Math.random() * 2) - 1);
         sparkPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-        sparkPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.75;
+        sparkPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.78;
         sparkPos[i * 3 + 2] = r * Math.cos(phi);
       }
       const sparkGeo = new THREE.BufferGeometry();
       sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
       const sparkMat = new THREE.PointsMaterial({
-        color: 0x3b82f6,
-        size: 0.065,
+        color: 0x38bdf8,
+        size: 0.068,
         transparent: true,
-        opacity: 0.85
+        opacity: 0.9
       });
       const sparks = new THREE.Points(sparkGeo, sparkMat);
       rootGroup.add(sparks);
 
-      // Interactive Mouse Drag / Hover Parallax
+      // Interactive Mouse Drag / Hover Parallax + Energy Spin Boost
       let targetX = 0, targetY = 0, curX = 0, curY = 0;
+      let spinBoost = 0, isDragging = false, lastDragX = 0, dragRotY = 0;
+
       window.addEventListener('mousemove', (e) => {
-        targetX = ((e.clientX / window.innerWidth) - 0.5) * 0.65;
-        targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.45;
+        targetX = ((e.clientX / window.innerWidth) - 0.5) * 0.75;
+        targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.5;
+        if (isDragging) {
+          dragRotY += (e.clientX - lastDragX) * 0.012;
+          lastDragX = e.clientX;
+        }
       }, { passive: true });
+
+      container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        lastDragX = e.clientX;
+        spinBoost = 1.6;
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      container.addEventListener('mouseenter', () => { spinBoost = Math.max(spinBoost, 0.8); });
 
       const onResize = () => {
         const w = container.clientWidth || 420;
@@ -988,21 +1163,30 @@
       function animate() {
         requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
+        const scrollRatio = Math.min(window.scrollY / 900, 1);
 
-        curX += (targetX - curX) * 0.05;
-        curY += (targetY - curY) * 0.05;
+        curX += (targetX - curX) * 0.055;
+        curY += (targetY - curY) * 0.055;
+        spinBoost *= 0.96;
 
-        rootGroup.position.y = Math.sin(t * 1.1) * 0.14;
-        rootGroup.rotation.y = t * 0.22 + curX;
-        rootGroup.rotation.x = Math.sin(t * 0.5) * 0.08 + curY;
+        rootGroup.position.y = 0.15 + Math.sin(t * 1.15) * 0.15 - scrollRatio * 0.35;
+        rootGroup.rotation.y = t * 0.24 + curX + dragRotY + scrollRatio * 1.2;
+        rootGroup.rotation.x = Math.sin(t * 0.55) * 0.09 + curY;
 
-        innerCrystal.rotation.y = t * 0.35;
-        latticeMesh.rotation.y = t * 0.35;
-        shellMesh.rotation.y = -t * 0.18;
+        innerCube.rotation.x = t * 0.32 + spinBoost * 0.4;
+        innerCube.rotation.y = t * 0.45 + spinBoost * 0.6;
+        cubeMat.emissiveIntensity = 0.55 + Math.sin(t * 2.2) * 0.15 + spinBoost * 0.35;
 
-        ring1.rotation.z = t * 0.24;
-        ring2.rotation.z = -t * 0.19;
-        sparks.rotation.y = t * 0.08;
+        innerCrystal.rotation.y = -t * 0.28;
+        latticeMesh.rotation.y = -t * 0.28;
+        shellMesh.rotation.y = -t * 0.16;
+
+        rings.forEach(r => {
+          r.mesh.rotation.z = t * (r.speed + spinBoost * 0.18);
+        });
+        pedestalGroup.rotation.y = t * 0.18;
+        pedestalGroup.scale.setScalar(1 + Math.sin(t * 1.6) * 0.03);
+        sparks.rotation.y = t * 0.11;
 
         renderer.render(scene, camera);
       }
@@ -1300,8 +1484,8 @@
         : allSkillsCache.filter(s => (s.category || 'General') === activeSkillFilter);
 
       container.innerHTML = visible.map(s => `
-        <div class="glass-pill rounded-2xl p-3.5 flex flex-col items-center text-center space-y-2.5 hover:-translate-y-1 hover:border-[#3B82F6]/60 transition-all group">
-          <div class="transform group-hover:scale-105 transition-transform">
+        <div class="skill-tile glass-pill rounded-2xl p-3.5 flex flex-col items-center text-center space-y-2.5 group cursor-pointer">
+          <div class="transform group-hover:scale-110 transition-transform">
             ${getSkillBadgeMarkup(s.name)}
           </div>
           <div>
@@ -1638,22 +1822,312 @@
       });
     }
 
-    // GSAP Entrance
-    if (typeof gsap !== 'undefined') {
-      gsap.from('.hero-stagger', {
-        y: 26,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.14,
-        ease: 'power3.out'
+    // =========================================================
+    // KINETIC PARTICLE STREAM, CURSOR SPARKS & ENERGY BURST FX
+    // =========================================================
+    (function initKineticFX() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('fxCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
       });
+
+      const particles = [];
+      const shockwaves = [];
+      const streamMotes = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: 0.45 + Math.random() * 0.75,
+        vy: -0.25 + Math.random() * 0.5,
+        size: 1.4 + Math.random() * 2.2,
+        phase: i * 0.45
+      }));
+
+      function spawnBurst(x, y, count = 24) {
+        shockwaves.push({ x, y, r: 8, maxR: 135, alpha: 0.75 });
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+          const speed = 1.8 + Math.random() * 4.2;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 1.5 + Math.random() * 2.5,
+            alpha: 1,
+            decay: 0.02 + Math.random() * 0.015,
+            hue: Math.random() > 0.4 ? '56, 189, 248' : '37, 99, 235'
+          });
+        }
+      }
+
+      let lastTrail = 0;
+      window.addEventListener('mousemove', (e) => {
+        const now = performance.now();
+        if (now - lastTrail > 28) {
+          lastTrail = now;
+          particles.push({
+            x: e.clientX,
+            y: e.clientY,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: (Math.random() - 0.5) * 0.9 - 0.3,
+            r: 1.4 + Math.random() * 1.8,
+            alpha: 0.7,
+            decay: 0.025,
+            hue: '96, 165, 250'
+          });
+        }
+      }, { passive: true });
+
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('.fx-burst, button, .btn-primary-glow');
+        if (target) {
+          spawnBurst(e.clientX, e.clientY, 26);
+        } else {
+          spawnBurst(e.clientX, e.clientY, 10);
+        }
+      });
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Sweeping luminous stream motes
+        const t = performance.now() * 0.001;
+        for (const m of streamMotes) {
+          m.x += m.vx;
+          m.y += Math.sin(t + m.phase) * 0.45 + m.vy * 0.3;
+          if (m.x > w + 20) m.x = -20;
+          if (m.y < -20) m.y = h + 20;
+          if (m.y > h + 20) m.y = -20;
+
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.fill();
+        }
+
+        // Expanding shockwaves
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const s = shockwaves[i];
+          s.r += (s.maxR - s.r) * 0.14;
+          s.alpha *= 0.9;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${s.alpha})`;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          if (s.alpha < 0.03) shockwaves.splice(i, 1);
+        }
+
+        // Sparks
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // =========================================================
+    // CONTACT HOLOGRAPHIC PORTAL RING (Matches Frame 00:08-00:09)
+    // =========================================================
+    (function initContactPortal() {
+      const canvas = document.getElementById('portalCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = (canvas.width = canvas.height = 340);
+      const cx = size / 2;
+      const cy = size / 2;
+
+      const sparks = Array.from({ length: 42 }, (_, i) => ({
+        angle: (Math.PI * 2 * i) / 42,
+        r: 92 + (i % 4) * 9,
+        speed: 0.012 + (i % 5) * 0.004,
+        size: 1.5 + (i % 3) * 0.8
+      }));
+
+      function drawPortal() {
+        ctx.clearRect(0, 0, size, size);
+        const t = performance.now() * 0.001;
+
+        // Outer soft halo
+        const grad = ctx.createRadialGradient(cx, cy, 40, cx, cy, 145);
+        grad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
+        grad.addColorStop(0.55, 'rgba(37, 99, 235, 0.16)');
+        grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 145, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rotating dashed energy rings
+        [88, 108, 126].forEach((radius, idx) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * (idx % 2 === 0 ? 0.55 : -0.4));
+          ctx.beginPath();
+          ctx.arc(0, 0, radius, 0, Math.PI * 1.65);
+          ctx.strokeStyle = idx === 1 ? 'rgba(56, 189, 248, 0.7)' : 'rgba(59, 130, 246, 0.45)';
+          ctx.lineWidth = idx === 1 ? 2.5 : 1.5;
+          ctx.setLineDash(idx === 2 ? [10, 12] : []);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Swirling portal sparks
+        for (const s of sparks) {
+          s.angle += s.speed;
+          const x = cx + Math.cos(s.angle) * (s.r + Math.sin(t * 2 + s.angle) * 4);
+          const y = cy + Math.sin(s.angle) * (s.r + Math.cos(t * 2 + s.angle) * 4);
+          ctx.beginPath();
+          ctx.arc(x, y, s.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(147, 197, 253, 0.85)';
+          ctx.fill();
+        }
+
+        requestAnimationFrame(drawPortal);
+      }
+      drawPortal();
+    })();
+
+    // =========================================================
+    // CURSOR SPOTLIGHT, 3D CARD TILT & SCROLLSPY RAIL
+    // =========================================================
+    function bindInteractiveCards() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.glass-card').forEach(card => {
+        if (card.dataset.fxBound) return;
+        card.dataset.fxBound = '1';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+
+          if (!reduced && card.classList.contains('glass-card-hover')) {
+            const rx = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+            const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          if (card.classList.contains('glass-card-hover')) {
+            card.style.transform = '';
+          }
+        });
+      });
+    }
+
+    // Section ScrollSpy for Left Progress Rail
+    (function initSectionScrollSpy() {
+      const sectionIds = ['home', 'about', 'projects', 'skills', 'education', 'certificates', 'contact'];
+      const counter = document.getElementById('railCounter');
+      const dots = document.querySelectorAll('#sectionRail .rail-dot');
+
+      const updateRail = () => {
+        const scrollMid = window.scrollY + window.innerHeight * 0.4;
+        let activeIdx = 0;
+        sectionIds.forEach((id, idx) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollMid) activeIdx = idx;
+        });
+        if (counter) counter.textContent = `0${activeIdx + 1}/0${sectionIds.length}`;
+        dots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIdx));
+      };
+
+      window.addEventListener('scroll', updateRail, { passive: true });
+      updateRail();
+    })();
+
+    // GSAP Entrance & ScrollTrigger Choreography
+    function initScrollAnimations() {
+      if (typeof gsap === 'undefined') return;
+      if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-stagger', {
+        y: 32,
+        scale: 0.97,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.14,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+
+      // Animate Stat Counters
+      const animNum = (id, target, suffix = '') => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.4,
+          delay: 0.35,
+          ease: 'power2.out',
+          onUpdate: () => { el.textContent = `${Math.round(obj.val)}${suffix}`; }
+        });
+      };
+      animNum('statLearningCount', 100, '%');
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        ['#about', '#projects', '#skills', '#education', '#certificates', '#contact'].forEach(sel => {
+          const sec = document.querySelector(sel);
+          if (!sec) return;
+          const targets = sec.querySelectorAll('.glass-card, .skill-tile');
+          if (targets.length === 0) return;
+
+          gsap.from(targets, {
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 82%',
+              once: true
+            },
+            y: 36,
+            opacity: 0,
+            scale: 0.96,
+            duration: 0.72,
+            stagger: 0.09,
+            ease: 'power3.out',
+            clearProps: 'transform'
+          });
+        });
+      }
     }
 
     // Load data from portfolio.json with instant fallback
     renderPortfolio(FALLBACK_DATA);
+    bindInteractiveCards();
+    initScrollAnimations();
+
     fetch('./public/data/portfolio.json')
       .then(res => res.ok ? res.json() : null)
-      .then(data => { if (data) renderPortfolio(data); })
+      .then(data => {
+        if (data) {
+          renderPortfolio(data);
+          bindInteractiveCards();
+        }
+      })
       .catch(() => {});
   </script>
 </body>
