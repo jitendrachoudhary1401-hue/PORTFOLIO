@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="en">
+
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title id="pageTitle">Jitendra Choudhary — Creative Developer &amp; Engineering Student</title>
-  <meta name="description" content="Portfolio of Jitendra Choudhary, engineering student exploring technology, creative problem-solving, and building meaningful digital experiences."/>
-  <meta name="google-site-verification" content="RdZ-wH9bgkUbAC_fpTwn_EnjioxVARwfvp8aplUSzB0"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Jitendra Choudhary | Creative Developer & AI/ML Student</title>
+
+  <meta name="description"
+    content="Portfolio of Jitendra Choudhary, Computer Science Engineering (AI & ML) student, creative developer, and technology enthusiast. Explore my projects, software development journey, AI/ML interests, and digital experiences." />
+  <meta name="google-site-verification" content="RdZ-wH9bgkUbAC_fpTwn_EnjioxVARwfvp8aplUSzB0" />
 
   <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & Inter -->
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
   <!-- Three.js & GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -43,7 +49,7 @@
 
   <!-- Theme Init (Defaults to Luminous Glass Light Design matching reference) -->
   <script>
-    (function() {
+    (function () {
       try {
         const savedTheme = localStorage.getItem('portfolio-theme-v2');
         if (savedTheme === 'dark') {
@@ -126,6 +132,7 @@
       pointer-events: none;
       z-index: 1;
     }
+
     .glass-card:hover::before {
       opacity: 1;
     }
@@ -144,9 +151,11 @@
       pointer-events: none;
       z-index: 2;
     }
+
     .glass-card:hover::after {
       left: 165%;
     }
+
     html.dark .glass-card::after {
       background: linear-gradient(110deg, transparent 20%, rgba(147, 197, 253, 0.22) 50%, rgba(56, 189, 248, 0.18) 62%, transparent 80%);
     }
@@ -155,6 +164,7 @@
       transform-style: preserve-3d;
       will-change: transform;
     }
+
     .glass-card-hover:hover {
       transform: translateY(-5px);
       box-shadow: var(--glass-shadow-hover);
@@ -163,11 +173,26 @@
 
     /* Stat Card Auto Shimmer Wave */
     @keyframes statShimmer {
-      0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
-      15% { opacity: 0.7; }
-      40% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
-      100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+      0% {
+        transform: translateX(-140%) skewX(-18deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.7;
+      }
+
+      40% {
+        transform: translateX(240%) skewX(-18deg);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateX(240%) skewX(-18deg);
+        opacity: 0;
+      }
     }
+
     .stat-card-sheen {
       position: absolute;
       inset: 0;
@@ -179,9 +204,18 @@
 
     /* Blinking Code Cursor on Hero Tagline */
     @keyframes cursorBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.15; }
+
+      0%,
+      49% {
+        opacity: 1;
+      }
+
+      50%,
+      100% {
+        opacity: 0.15;
+      }
     }
+
     .cursor-blink {
       animation: cursorBlink 1.05s steps(2, start) infinite;
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
@@ -189,10 +223,24 @@
 
     /* Stat Card Electric Flare (Ignited on Hero CTA hover/click) */
     @keyframes statFlareAnim {
-      0% { box-shadow: var(--glass-shadow); border-color: var(--glass-border); }
-      45% { box-shadow: 0 0 36px rgba(56, 189, 248, 0.72), 0 0 18px rgba(37, 99, 235, 0.55), inset 0 0 18px rgba(147, 197, 253, 0.45); border-color: rgba(56, 189, 248, 0.95); transform: translateY(-4px) scale(1.03); }
-      100% { box-shadow: var(--glass-shadow); border-color: var(--glass-border); transform: translateY(0) scale(1); }
+      0% {
+        box-shadow: var(--glass-shadow);
+        border-color: var(--glass-border);
+      }
+
+      45% {
+        box-shadow: 0 0 36px rgba(56, 189, 248, 0.72), 0 0 18px rgba(37, 99, 235, 0.55), inset 0 0 18px rgba(147, 197, 253, 0.45);
+        border-color: rgba(56, 189, 248, 0.95);
+        transform: translateY(-4px) scale(1.03);
+      }
+
+      100% {
+        box-shadow: var(--glass-shadow);
+        border-color: var(--glass-border);
+        transform: translateY(0) scale(1);
+      }
     }
+
     .stat-flare {
       animation: statFlareAnim 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -208,12 +256,14 @@
     .skill-tile {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
+
     .skill-tile:hover,
     .skill-tile.skill-wave-lit {
       transform: translateY(-8px) scale(1.07);
       border-color: rgba(37, 99, 235, 0.78);
       box-shadow: 0 18px 36px -8px rgba(37, 99, 235, 0.38), 0 0 22px rgba(56, 189, 248, 0.36);
     }
+
     .skill-tile.neighbor {
       transform: translateY(-4px) scale(1.03);
       border-color: rgba(96, 165, 250, 0.55);
@@ -221,9 +271,17 @@
 
     /* CTA Energy Ripple */
     @keyframes plasmaPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55), 0 14px 30px -8px rgba(37, 99, 235, 0.55); }
-      50% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0), 0 18px 40px -4px rgba(56, 189, 248, 0.75); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55), 0 14px 30px -8px rgba(37, 99, 235, 0.55);
+      }
+
+      50% {
+        box-shadow: 0 0 0 12px rgba(59, 130, 246, 0), 0 18px 40px -4px rgba(56, 189, 248, 0.75);
+      }
     }
+
     .plasma-cta {
       animation: plasmaPulse 2.8s ease-in-out infinite;
     }
@@ -236,6 +294,7 @@
       background: rgba(100, 116, 139, 0.4);
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     .rail-dot.active {
       height: 24px;
       background: linear-gradient(180deg, #2563EB, #38BDF8);
@@ -262,9 +321,17 @@
       box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .text-ink { color: var(--text-primary); }
-    .text-sub { color: var(--text-secondary); }
-    .text-dim { color: var(--text-muted); }
+    .text-ink {
+      color: var(--text-primary);
+    }
+
+    .text-sub {
+      color: var(--text-secondary);
+    }
+
+    .text-dim {
+      color: var(--text-muted);
+    }
 
     .accent-gradient-text {
       background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 45%, #0284C7 100%);
@@ -291,21 +358,40 @@
 
     /* Floating Animation */
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
     }
+
     .animate-float-slow {
       animation: floatSlow 5.5s ease-in-out infinite;
     }
+
     .animate-float-delayed {
       animation: floatSlow 6.5s ease-in-out 1.4s infinite;
     }
 
     /* Luminous Energy Ring for Connect CTA */
     @keyframes pulseRing {
-      0%, 100% { transform: scale(1); opacity: 0.7; }
-      50% { transform: scale(1.08); opacity: 1; }
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
     }
+
     .energy-ring {
       animation: pulseRing 3.4s ease-in-out infinite;
     }
@@ -323,6 +409,7 @@
       background: rgba(255, 255, 255, 0.82);
       box-shadow: 0 12px 35px -8px rgba(30, 64, 175, 0.14);
     }
+
     html.dark .nav-scrolled {
       background: rgba(11, 20, 42, 0.86);
       box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.55);
@@ -335,17 +422,20 @@
       color: #0B1324;
       transition: all 0.25s ease;
     }
+
     .glass-input:focus {
       background: rgba(255, 255, 255, 0.92);
       border-color: #2563EB;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
       outline: none;
     }
+
     html.dark .glass-input {
       background: rgba(10, 19, 40, 0.72);
       border-color: rgba(96, 165, 250, 0.25);
       color: #F1F5F9;
     }
+
     html.dark .glass-input:focus {
       background: rgba(15, 27, 56, 0.92);
       border-color: #60A5FA;
@@ -353,7 +443,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
@@ -362,31 +455,40 @@
     }
   </style>
 </head>
+
 <body class="antialiased relative">
 
   <!-- ATMOSPHERIC LUMINOUS BACKGROUND LAYER -->
   <div class="bg-atmosphere" aria-hidden="true">
     <!-- Ambient Radial Glows -->
-    <div class="absolute -top-40 -left-32 w-[42rem] h-[42rem] rounded-full bg-[#60A5FA]/20 dark:bg-[#2563EB]/15 blur-[130px]"></div>
-    <div class="absolute top-1/4 right-[-10%] w-[46rem] h-[46rem] rounded-full bg-[#38BDF8]/18 dark:bg-[#1D4ED8]/15 blur-[150px]"></div>
-    <div class="absolute bottom-[-15%] left-1/4 w-[44rem] h-[44rem] rounded-full bg-[#818CF8]/15 dark:bg-[#3B82F6]/12 blur-[140px]"></div>
+    <div
+      class="absolute -top-40 -left-32 w-[42rem] h-[42rem] rounded-full bg-[#60A5FA]/20 dark:bg-[#2563EB]/15 blur-[130px]">
+    </div>
+    <div
+      class="absolute top-1/4 right-[-10%] w-[46rem] h-[46rem] rounded-full bg-[#38BDF8]/18 dark:bg-[#1D4ED8]/15 blur-[150px]">
+    </div>
+    <div
+      class="absolute bottom-[-15%] left-1/4 w-[44rem] h-[44rem] rounded-full bg-[#818CF8]/15 dark:bg-[#3B82F6]/12 blur-[140px]">
+    </div>
 
     <!-- Subtle Futuristic Sweeping Orbital Arcs -->
-    <svg class="w-full h-full opacity-45 dark:opacity-25" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+    <svg class="w-full h-full opacity-45 dark:opacity-25" viewBox="0 0 1440 900" fill="none"
+      preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id="arcGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
-          <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.45"/>
-          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+          <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="arcGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.5"/>
-          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.5" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <path d="M-120 720 C 320 480, 780 180, 1540 310" stroke="url(#arcGrad1)" stroke-width="1.6"/>
-      <path d="M-80 790 C 380 560, 860 280, 1520 420" stroke="url(#arcGrad2)" stroke-width="1.1"/>
-      <ellipse cx="900" cy="430" rx="520" ry="180" transform="rotate(-14 900 430)" stroke="url(#arcGrad1)" stroke-width="1" stroke-dasharray="6 8"/>
+      <path d="M-120 720 C 320 480, 780 180, 1540 310" stroke="url(#arcGrad1)" stroke-width="1.6" />
+      <path d="M-80 790 C 380 560, 860 280, 1520 420" stroke="url(#arcGrad2)" stroke-width="1.1" />
+      <ellipse cx="900" cy="430" rx="520" ry="180" transform="rotate(-14 900 430)" stroke="url(#arcGrad1)"
+        stroke-width="1" stroke-dasharray="6 8" />
     </svg>
   </div>
 
@@ -394,8 +496,11 @@
   <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-20" aria-hidden="true"></canvas>
 
   <!-- LEFT VERTICAL SECTION PROGRESS RAIL (Matches 01 / 07 rail in video) -->
-  <aside id="sectionRail" class="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center space-y-3 py-4 px-2.5 rounded-full glass-pill" aria-label="Section progress">
-    <span id="railCounter" class="font-mono text-[10px] font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">01/07</span>
+  <aside id="sectionRail"
+    class="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center space-y-3 py-4 px-2.5 rounded-full glass-pill"
+    aria-label="Section progress">
+    <span id="railCounter"
+      class="font-mono text-[10px] font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">01/07</span>
     <div class="flex flex-col items-center space-y-2.5">
       <a href="#home" data-section="home" class="rail-dot active" title="Home"></a>
       <a href="#about" data-section="about" class="rail-dot" title="About Me"></a>
@@ -409,14 +514,17 @@
 
   <!-- FLOATING GLASS NAVIGATION -->
   <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10 transition-all duration-300">
-    <div id="navbar" class="max-w-7xl mx-auto rounded-2xl glass-card px-4 sm:px-6 py-3 flex items-center justify-between transition-all duration-300">
+    <div id="navbar"
+      class="max-w-7xl mx-auto rounded-2xl glass-card px-4 sm:px-6 py-3 flex items-center justify-between transition-all duration-300">
       <!-- Brand -->
       <a href="#home" class="flex items-center space-x-3 group">
         <span class="relative flex h-3 w-3 items-center justify-center">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3B82F6] opacity-60"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-tr from-[#2563EB] to-[#38BDF8] shadow-[0_0_12px_rgba(37,99,235,0.8)]"></span>
+          <span
+            class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-tr from-[#2563EB] to-[#38BDF8] shadow-[0_0_12px_rgba(37,99,235,0.8)]"></span>
         </span>
-        <span id="navBrandName" class="font-display font-bold tracking-tight text-sm sm:text-base text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
+        <span id="navBrandName"
+          class="font-display font-bold tracking-tight text-sm sm:text-base text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
           JITENDRA CHOUDHARY
         </span>
       </a>
@@ -425,33 +533,42 @@
       <nav class="hidden lg:flex items-center space-x-7 text-xs font-mono font-medium tracking-wider text-sub">
         <a href="#home" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Home</a>
         <a href="#about" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">About</a>
-        <a href="#projects" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Projects</a>
+        <a href="#projects"
+          class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Projects</a>
         <a href="#skills" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Skills</a>
-        <a href="#education" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Education</a>
-        <a href="#certificates" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Achievements</a>
-        <a href="#contact" class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Connect</a>
+        <a href="#education"
+          class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Education</a>
+        <a href="#certificates"
+          class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Achievements</a>
+        <a href="#contact"
+          class="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors uppercase">Connect</a>
       </nav>
 
       <!-- Actions -->
       <div class="flex items-center space-x-2.5 sm:space-x-3">
         <!-- Theme Toggle -->
-        <button id="themeToggleBtn" type="button" aria-label="Toggle theme" title="Switch Theme" class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-sub hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-all">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle theme" title="Switch Theme"
+          class="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-sub hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-all">
           <svg id="themeIconMoon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
           <svg id="themeIconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
         </button>
 
         <!-- Resume Link -->
-        <a id="navResumeBtn" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank" class="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl glass-pill text-[11px] font-mono font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:border-[#3B82F6]/60 transition-all">
+        <a id="navResumeBtn" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank"
+          class="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl glass-pill text-[11px] font-mono font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:border-[#3B82F6]/60 transition-all">
           <span>RESUME</span>
           <span>↓</span>
         </a>
 
         <!-- Availability Badge -->
-        <div class="hidden xl:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl glass-pill text-[10px] font-mono font-semibold tracking-wider text-ink uppercase">
+        <div
+          class="hidden xl:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl glass-pill text-[10px] font-mono font-semibold tracking-wider text-ink uppercase">
           <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]"></span>
           <span>Open to Collaborate</span>
         </div>
@@ -459,22 +576,25 @@
         <!-- Mobile Menu Toggle -->
         <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl glass-pill text-ink">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16m-7 6h7"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16m-7 6h7" />
           </svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobileDrawer" class="hidden lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl glass-strong p-5 flex-col space-y-3 font-mono text-xs tracking-wider text-sub">
+    <div id="mobileDrawer"
+      class="hidden lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl glass-strong p-5 flex-col space-y-3 font-mono text-xs tracking-wider text-sub">
       <a href="#home" onclick="toggleMobileMenu()" class="py-1.5 hover:text-[#2563EB] block">01 // HOME</a>
       <a href="#about" onclick="toggleMobileMenu()" class="py-1.5 hover:text-[#2563EB] block">02 // ABOUT ME</a>
       <a href="#projects" onclick="toggleMobileMenu()" class="py-1.5 hover:text-[#2563EB] block">03 // PROJECTS</a>
       <a href="#skills" onclick="toggleMobileMenu()" class="py-1.5 hover:text-[#2563EB] block">04 // SKILLS</a>
       <a href="#education" onclick="toggleMobileMenu()" class="py-1.5 hover:text-[#2563EB] block">05 // EDUCATION</a>
-      <a href="#certificates" onclick="toggleMobileMenu()" class="py-1.5 hover:text-[#2563EB] block">06 // ACHIEVEMENTS</a>
+      <a href="#certificates" onclick="toggleMobileMenu()" class="py-1.5 hover:text-[#2563EB] block">06 //
+        ACHIEVEMENTS</a>
       <a href="#contact" onclick="toggleMobileMenu()" class="py-1.5 hover:text-[#2563EB] block">07 // LET'S CONNECT</a>
-      <a id="mobileResumeBtn" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank" onclick="toggleMobileMenu()" class="py-1.5 text-[#2563EB] dark:text-[#60A5FA] font-semibold block">RESUME ↓</a>
+      <a id="mobileResumeBtn" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank"
+        onclick="toggleMobileMenu()" class="py-1.5 text-[#2563EB] dark:text-[#60A5FA] font-semibold block">RESUME ↓</a>
     </div>
   </header>
 
@@ -492,104 +612,134 @@
             <div class="flex items-center space-x-3">
               <span class="font-mono text-xs font-semibold text-dim tracking-widest">01 / 07</span>
               <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full glass-pill">
-                <img id="heroAvatarImg" src="images/profile.jpeg" alt="Jitendra Choudhary" class="w-5 h-5 rounded-full object-cover object-top border border-[#3B82F6]/50" onerror="this.style.display='none'"/>
-                <span class="text-xs font-medium text-ink">Hey, I'm <strong id="heroGreetingName" class="font-semibold">Jitendra Choudhary</strong></span>
+                <img id="heroAvatarImg" src="images/profile.jpeg" alt="Jitendra Choudhary"
+                  class="w-5 h-5 rounded-full object-cover object-top border border-[#3B82F6]/50"
+                  onerror="this.style.display='none'" />
+                <span class="text-xs font-medium text-ink">Hey, I'm <strong id="heroGreetingName"
+                    class="font-semibold">Jitendra Choudhary</strong></span>
               </div>
             </div>
 
             <div>
-              <div id="heroRoleBadge" class="inline-block text-[11px] font-mono font-semibold uppercase tracking-widest text-[#2563EB] dark:text-[#60A5FA] mb-3">
+              <div id="heroRoleBadge"
+                class="inline-block text-[11px] font-mono font-semibold uppercase tracking-widest text-[#2563EB] dark:text-[#60A5FA] mb-3">
                 Creative Developer &amp; Engineering Student
               </div>
-              <h1 id="heroTaglineHeading" class="font-display text-4xl sm:text-5xl xl:text-[3.6rem] font-extrabold tracking-tight leading-[1.04] text-ink uppercase">
-                BUILDING<br/>
-                DIGITAL<br/>
+              <h1 id="heroTaglineHeading"
+                class="font-display text-4xl sm:text-5xl xl:text-[3.6rem] font-extrabold tracking-tight leading-[1.04] text-ink uppercase">
+                BUILDING<br />
+                DIGITAL<br />
                 <span class="inline-flex items-baseline">
                   <span class="accent-gradient-text">EXPERIENCES</span>
-                  <span class="cursor-blink ml-1.5 inline-block w-7 h-1.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] translate-y-[-2px]"></span>
+                  <span
+                    class="cursor-blink ml-1.5 inline-block w-7 h-1.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] translate-y-[-2px]"></span>
                 </span>
               </h1>
             </div>
 
             <p id="heroBioText" class="text-sm sm:text-base text-sub leading-relaxed max-w-md">
-              I'm Jitendra Choudhary, an engineering student passionate about technology, creative problem-solving, and building meaningful digital experiences.
+              I'm Jitendra Choudhary, an engineering student passionate about technology, creative problem-solving, and
+              building meaningful digital experiences.
             </p>
 
             <!-- Action Pills -->
             <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <a id="heroExploreBtn" href="#projects" class="btn-primary-glow plasma-cta fx-burst inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full text-white text-xs sm:text-sm font-semibold tracking-wide">
+              <a id="heroExploreBtn" href="#projects"
+                class="btn-primary-glow plasma-cta fx-burst inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full text-white text-xs sm:text-sm font-semibold tracking-wide">
                 <span>Explore My Work</span>
                 <span>→</span>
               </a>
-              <a id="heroResumeBtn" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank" class="fx-burst inline-flex items-center space-x-2 px-5 py-3.5 rounded-full glass-pill text-ink text-xs sm:text-sm font-semibold hover:border-[#3B82F6]/60 transition-all">
-                <span class="w-5 h-5 rounded-full bg-[#2563EB]/12 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center text-[10px]">▶</span>
+              <a id="heroResumeBtn" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank"
+                class="fx-burst inline-flex items-center space-x-2 px-5 py-3.5 rounded-full glass-pill text-ink text-xs sm:text-sm font-semibold hover:border-[#3B82F6]/60 transition-all">
+                <span
+                  class="w-5 h-5 rounded-full bg-[#2563EB]/12 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center text-[10px]">▶</span>
                 <span>Resume</span>
               </a>
             </div>
           </div>
 
           <!-- Center Column: Interactive 3D Glass Core & Orbital Rings -->
-          <div class="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[430px] hero-stagger">
+          <div
+            class="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[430px] hero-stagger">
             <!-- Floating Decorative Glass Code Chips -->
-            <div class="hidden sm:flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl glass-pill text-[11px] font-mono text-sub absolute top-6 right-4 z-20 animate-float-slow">
+            <div
+              class="hidden sm:flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl glass-pill text-[11px] font-mono text-sub absolute top-6 right-4 z-20 animate-float-slow">
               <span class="text-[#2563EB] dark:text-[#60A5FA]">&lt;</span>
               <span>creator /</span>
               <span class="text-[#2563EB] dark:text-[#60A5FA]">&gt;</span>
             </div>
-            <div class="hidden sm:flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl glass-pill text-[11px] font-mono text-sub absolute top-20 right-0 z-20 animate-float-delayed">
+            <div
+              class="hidden sm:flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl glass-pill text-[11px] font-mono text-sub absolute top-20 right-0 z-20 animate-float-delayed">
               <span class="text-[#2563EB] dark:text-[#60A5FA]">&lt;</span>
               <span>problem solver</span>
               <span class="text-[#2563EB] dark:text-[#60A5FA]">&gt;</span>
             </div>
 
             <!-- Glowing Pedestal Aura -->
-            <div class="absolute bottom-7 w-72 h-16 rounded-full bg-gradient-to-r from-[#3B82F6]/40 via-[#38BDF8]/55 to-[#2563EB]/40 blur-2xl pointer-events-none"></div>
-            <div class="absolute bottom-9 w-64 h-9 rounded-[100%] border border-[#60A5FA]/55 bg-white/15 backdrop-blur-sm pointer-events-none shadow-[0_0_25px_rgba(56,189,248,0.35)]"></div>
+            <div
+              class="absolute bottom-7 w-72 h-16 rounded-full bg-gradient-to-r from-[#3B82F6]/40 via-[#38BDF8]/55 to-[#2563EB]/40 blur-2xl pointer-events-none">
+            </div>
+            <div
+              class="absolute bottom-9 w-64 h-9 rounded-[100%] border border-[#60A5FA]/55 bg-white/15 backdrop-blur-sm pointer-events-none shadow-[0_0_25px_rgba(56,189,248,0.35)]">
+            </div>
 
             <!-- Three.js Canvas Container -->
-            <div id="threejsHeroContainer" class="w-full h-[360px] sm:h-[440px] relative z-10 cursor-grab active:cursor-grabbing"></div>
+            <div id="threejsHeroContainer"
+              class="w-full h-[360px] sm:h-[440px] relative z-10 cursor-grab active:cursor-grabbing"></div>
           </div>
 
           <!-- Right Column: 3 Floating Frosted Glass Stat Cards -->
           <div class="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 gap-3.5 hero-stagger">
             <!-- Stat 1: Projects -->
-            <div class="stat-card glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
+            <div
+              class="stat-card glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
               <span class="stat-card-sheen" aria-hidden="true"></span>
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3B82F6]/20 to-[#60A5FA]/10 border border-[#3B82F6]/25 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-3 relative z-10">
+              <div
+                class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3B82F6]/20 to-[#60A5FA]/10 border border-[#3B82F6]/25 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-3 relative z-10">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
               <div class="relative z-10">
-                <div id="statProjectsCount" class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">3+</div>
+                <div id="statProjectsCount"
+                  class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">3+</div>
                 <div class="text-xs font-medium text-dim mt-1">Projects</div>
               </div>
             </div>
 
             <!-- Stat 2: Certifications -->
-            <div class="stat-card glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
+            <div
+              class="stat-card glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
               <span class="stat-card-sheen" style="animation-delay: 1.8s;" aria-hidden="true"></span>
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB]/20 to-[#38BDF8]/15 border border-[#3B82F6]/25 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-3 relative z-10">
+              <div
+                class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB]/20 to-[#38BDF8]/15 border border-[#3B82F6]/25 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] mb-3 relative z-10">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                 </svg>
               </div>
               <div class="relative z-10">
-                <div id="statCertsCount" class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">7+</div>
+                <div id="statCertsCount" class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">
+                  7+</div>
                 <div class="text-xs font-medium text-dim mt-1">Certifications</div>
               </div>
             </div>
 
             <!-- Stat 3: Learning Mode -->
-            <div class="stat-card glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
+            <div
+              class="stat-card glass-card glass-card-hover fx-burst rounded-2xl p-4 flex flex-col justify-between cursor-pointer">
               <span class="stat-card-sheen" style="animation-delay: 3.6s;" aria-hidden="true"></span>
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0EA5E9]/20 to-[#3B82F6]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8] mb-3 relative z-10">
+              <div
+                class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0EA5E9]/20 to-[#3B82F6]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8] mb-3 relative z-10">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
               </div>
               <div class="relative z-10">
-                <div id="statLearningCount" class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">100%</div>
+                <div id="statLearningCount"
+                  class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-none">100%</div>
                 <div class="text-xs font-medium text-dim mt-1">Learning Mode</div>
               </div>
             </div>
@@ -607,7 +757,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <!-- Section Label Column -->
-          <div class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 pt-2">
+          <div
+            class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 pt-2">
             <span class="font-mono text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-widest">02</span>
             <h2 class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-ink">ABOUT ME</h2>
             <div class="hidden lg:block w-10 h-0.5 bg-gradient-to-r from-[#2563EB] to-transparent mt-2"></div>
@@ -616,23 +767,34 @@
           <!-- Wide Glassmorphic Showcase Card -->
           <div class="lg:col-span-10 relative">
             <!-- Decorative Floating </> Glass Icon -->
-            <div class="hidden md:flex w-14 h-14 rounded-2xl glass-strong items-center justify-center font-mono font-bold text-lg text-[#2563EB] dark:text-[#60A5FA] absolute -top-6 right-6 z-20 animate-float-slow">
+            <div
+              class="hidden md:flex w-14 h-14 rounded-2xl glass-strong items-center justify-center font-mono font-bold text-lg text-[#2563EB] dark:text-[#60A5FA] absolute -top-6 right-6 z-20 animate-float-slow">
               &lt;/&gt;
             </div>
 
-            <div class="glass-card rounded-[28px] p-5 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div
+              class="glass-card rounded-[28px] p-5 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <!-- Portrait Image Frame -->
               <div class="md:col-span-5 relative">
-                <div class="relative rounded-2xl overflow-hidden aspect-[4/4.6] border border-white/80 dark:border-[#3B82F6]/30 shadow-lg bg-slate-900/10">
-                  <img id="portraitPhotoImg" src="images/profile.jpeg" alt="Jitendra Choudhary" class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105" onerror="this.classList.add('hidden'); document.getElementById('portraitFallback').classList.remove('hidden');"/>
-                  <div id="portraitFallback" class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1E3A8A] to-[#0F172A] text-white font-display text-4xl font-bold">JC</div>
+                <div
+                  class="relative rounded-2xl overflow-hidden aspect-[4/4.6] border border-white/80 dark:border-[#3B82F6]/30 shadow-lg bg-slate-900/10">
+                  <img id="portraitPhotoImg" src="images/profile.jpeg" alt="Jitendra Choudhary"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                    onerror="this.classList.add('hidden'); document.getElementById('portraitFallback').classList.remove('hidden');" />
+                  <div id="portraitFallback"
+                    class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1E3A8A] to-[#0F172A] text-white font-display text-4xl font-bold">
+                    JC</div>
                   <div class="absolute inset-0 bg-gradient-to-t from-[#0B1324]/75 via-transparent to-transparent"></div>
                   <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
                     <div>
-                      <div id="portraitCardName" class="font-display font-bold text-sm tracking-wide">Jitendra Choudhary</div>
-                      <div id="portraitCardSubtitle" class="text-[11px] font-mono text-blue-200">Engineering Student · India</div>
+                      <div id="portraitCardName" class="font-display font-bold text-sm tracking-wide">Jitendra Choudhary
+                      </div>
+                      <div id="portraitCardSubtitle" class="text-[11px] font-mono text-blue-200">Engineering Student ·
+                        India</div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] font-mono uppercase">EST. 2024</span>
+                    <span
+                      class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] font-mono uppercase">EST.
+                      2024</span>
                   </div>
                 </div>
               </div>
@@ -644,42 +806,53 @@
                 </h3>
 
                 <p id="aboutTextMain" class="text-sm sm:text-base text-sub leading-relaxed">
-                  I'm an engineering student exploring the intersection of technology, design, and problem-solving. I enjoy learning new tools, experimenting with ideas, and turning concepts into practical projects.
+                  I'm an engineering student exploring the intersection of technology, design, and problem-solving. I
+                  enjoy learning new tools, experimenting with ideas, and turning concepts into practical projects.
                 </p>
 
                 <p id="aboutTextSecondary" class="text-sm text-dim leading-relaxed">
-                  My goal is to keep improving, build useful digital experiences, and grow into a developer who combines technical ability with creative thinking.
+                  My goal is to keep improving, build useful digital experiences, and grow into a developer who combines
+                  technical ability with creative thinking.
                 </p>
 
                 <!-- Core Philosophy Callout -->
                 <div class="p-4 rounded-2xl glass-pill border-l-4 border-l-[#2563EB]">
                   <p class="text-xs sm:text-sm italic text-sub leading-relaxed">
-                    "Great engineering isn't just about syntax—it's about understanding how pieces connect, simplifying complexity, and creating software people enjoy using."
+                    "Great engineering isn't just about syntax—it's about understanding how pieces connect, simplifying
+                    complexity, and creating software people enjoy using."
                   </p>
                 </div>
 
                 <!-- 3 Pillars: Current Focus / My Approach / My Goal -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <div class="p-3.5 rounded-2xl glass-pill">
-                    <div class="text-[10px] font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase tracking-wider">01 · Focus</div>
+                    <div
+                      class="text-[10px] font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase tracking-wider">
+                      01 · Focus</div>
                     <div class="text-xs font-semibold text-ink mt-1">Core CS, AI/ML &amp; Web</div>
                   </div>
                   <div class="p-3.5 rounded-2xl glass-pill">
-                    <div class="text-[10px] font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase tracking-wider">02 · Approach</div>
+                    <div
+                      class="text-[10px] font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase tracking-wider">
+                      02 · Approach</div>
                     <div class="text-xs font-semibold text-ink mt-1">Clean Fundamentals</div>
                   </div>
                   <div class="p-3.5 rounded-2xl glass-pill">
-                    <div class="text-[10px] font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase tracking-wider">03 · Goal</div>
+                    <div
+                      class="text-[10px] font-mono font-bold text-[#2563EB] dark:text-[#60A5FA] uppercase tracking-wider">
+                      03 · Goal</div>
                     <div class="text-xs font-semibold text-ink mt-1">Impactful Software</div>
                   </div>
                 </div>
 
                 <div class="pt-1 flex flex-wrap items-center gap-3">
-                  <a href="#education" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full btn-primary-glow text-white text-xs font-semibold">
+                  <a href="#education"
+                    class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full btn-primary-glow text-white text-xs font-semibold">
                     <span>Academic Journey</span>
                     <span>→</span>
                   </a>
-                  <a id="aboutResumeLink" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank" class="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-full glass-pill text-xs font-semibold text-ink hover:text-[#2563EB] transition-colors">
+                  <a id="aboutResumeLink" href="images/Jitendra%20Choudhary%20-%20Resume.pdf" target="_blank"
+                    class="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-full glass-pill text-xs font-semibold text-ink hover:text-[#2563EB] transition-colors">
                     <span>View Resume</span>
                     <span>↗</span>
                   </a>
@@ -700,10 +873,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <!-- Left Section Label -->
-          <div class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 pt-2">
+          <div
+            class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 pt-2">
             <div>
               <span class="font-mono text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-widest">03</span>
-              <h2 class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-ink mt-1">PROJECTS</h2>
+              <h2 class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-ink mt-1">PROJECTS
+              </h2>
               <div class="hidden lg:block w-10 h-0.5 bg-gradient-to-r from-[#2563EB] to-transparent mt-2"></div>
             </div>
             <p class="text-[11px] font-mono text-dim uppercase tracking-wider max-w-[160px] lg:mt-3 hidden sm:block">
@@ -716,8 +891,10 @@
             <div class="flex items-center justify-between">
               <span class="text-xs font-mono text-dim uppercase tracking-wider">Featured Builds &amp; Research</span>
               <div class="flex items-center space-x-2">
-                <button type="button" id="projPrevBtn" aria-label="Previous project highlight" class="fx-burst w-9 h-9 rounded-full glass-pill flex items-center justify-center text-ink hover:text-[#2563EB] hover:border-[#3B82F6]/60 transition-all text-sm font-bold">‹</button>
-                <button type="button" id="projNextBtn" aria-label="Next project highlight" class="fx-burst w-9 h-9 rounded-full glass-pill flex items-center justify-center text-ink hover:text-[#2563EB] hover:border-[#3B82F6]/60 transition-all text-sm font-bold">›</button>
+                <button type="button" id="projPrevBtn" aria-label="Previous project highlight"
+                  class="fx-burst w-9 h-9 rounded-full glass-pill flex items-center justify-center text-ink hover:text-[#2563EB] hover:border-[#3B82F6]/60 transition-all text-sm font-bold">‹</button>
+                <button type="button" id="projNextBtn" aria-label="Next project highlight"
+                  class="fx-burst w-9 h-9 rounded-full glass-pill flex items-center justify-center text-ink hover:text-[#2563EB] hover:border-[#3B82F6]/60 transition-all text-sm font-bold">›</button>
               </div>
             </div>
             <div id="publicProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -737,7 +914,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
           <!-- Left Label -->
-          <div class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2">
+          <div
+            class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2">
             <div>
               <span class="font-mono text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-widest">04</span>
               <h2 class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-ink mt-1">SKILLS</h2>
@@ -753,7 +931,8 @@
             <div class="glass-card rounded-[28px] p-5 sm:p-7 space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 class="font-display text-lg sm:text-xl font-bold text-ink">Tools I'm Learning. <span class="accent-gradient-text">Skills I'm Building.</span></h3>
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-ink">Tools I'm Learning. <span
+                      class="accent-gradient-text">Skills I'm Building.</span></h3>
                 </div>
                 <div id="skillCategoryFilters" class="flex flex-wrap items-center gap-2">
                   <!-- Filter pills injected dynamically -->
@@ -779,10 +958,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <!-- Left Label -->
-          <div class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 pt-2">
+          <div
+            class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 pt-2">
             <div>
               <span class="font-mono text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-widest">05</span>
-              <h2 class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-ink mt-1">EDUCATION</h2>
+              <h2 class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-ink mt-1">EDUCATION
+              </h2>
               <div class="hidden lg:block w-10 h-0.5 bg-gradient-to-r from-[#2563EB] to-transparent mt-2"></div>
             </div>
             <p class="text-[11px] font-mono text-dim uppercase tracking-wider hidden sm:block lg:mt-2">
@@ -809,10 +990,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <!-- Left Label -->
-          <div class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 pt-2">
+          <div
+            class="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 pt-2">
             <div>
               <span class="font-mono text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-widest">06</span>
-              <h2 class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-ink mt-1">ACHIEVEMENTS</h2>
+              <h2 class="font-display text-sm sm:text-base font-bold tracking-wider uppercase text-ink mt-1">
+                ACHIEVEMENTS</h2>
               <div class="hidden lg:block w-10 h-0.5 bg-gradient-to-r from-[#2563EB] to-transparent mt-2"></div>
             </div>
             <p class="text-[11px] font-mono text-dim uppercase tracking-wider hidden sm:block lg:mt-2">
@@ -838,7 +1021,9 @@
       <div class="max-w-7xl mx-auto">
         <div class="glass-card rounded-[32px] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
           <!-- Subtle Luminous Corner Glow -->
-          <div class="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-[#3B82F6]/20 blur-[90px] pointer-events-none"></div>
+          <div
+            class="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-[#3B82F6]/20 blur-[90px] pointer-events-none">
+          </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
 
@@ -850,16 +1035,19 @@
               </div>
 
               <div class="flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
-                <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-ink leading-[1.08]">
-                  Let's Build Something<br/>
+                <h2
+                  class="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-ink leading-[1.08]">
+                  Let's Build Something<br />
                   <span class="accent-gradient-text">Impactful</span> Together.
                 </h2>
 
                 <!-- Glowing Circular Energy Button (Iconic centerpiece from video) -->
-                <button id="contactGetInTouchBtn" type="button" onclick="document.getElementById('contactName').focus()" class="fx-burst relative shrink-0 w-28 h-28 rounded-full flex items-center justify-center group cursor-pointer focus:outline-none self-start sm:self-center">
+                <button id="contactGetInTouchBtn" type="button" onclick="document.getElementById('contactName').focus()"
+                  class="fx-burst relative shrink-0 w-28 h-28 rounded-full flex items-center justify-center group cursor-pointer focus:outline-none self-start sm:self-center">
                   <span class="absolute inset-0 rounded-full bg-[#3B82F6]/40 blur-xl energy-ring"></span>
                   <span class="absolute inset-1 rounded-full border-2 border-[#60A5FA]/85 energy-ring"></span>
-                  <span class="relative w-24 h-24 rounded-full btn-primary-glow plasma-cta flex flex-col items-center justify-center text-white text-xs font-semibold tracking-wide text-center leading-tight group-hover:scale-105 transition-transform">
+                  <span
+                    class="relative w-24 h-24 rounded-full btn-primary-glow plasma-cta flex flex-col items-center justify-center text-white text-xs font-semibold tracking-wide text-center leading-tight group-hover:scale-105 transition-transform">
                     <span>Get in</span>
                     <span>Touch</span>
                   </span>
@@ -867,25 +1055,31 @@
               </div>
 
               <p class="text-sm text-sub max-w-xl leading-relaxed">
-                Interested in collaborating, discussing projects, or connecting over technology? Send an instant message or reach out across channels.
+                Interested in collaborating, discussing projects, or connecting over technology? Send an instant message
+                or reach out across channels.
               </p>
 
               <!-- Compact Frosted Contact Form (Web3Forms) -->
               <form id="contact-form" class="space-y-3.5 max-w-xl pt-1">
-                <input type="hidden" name="access_key" value="e50b96a7-c580-4afb-938d-0654d3a5af56"/>
-                <input type="hidden" name="subject" value="New Portfolio Inquiry - JITU.DEV"/>
+                <input type="hidden" name="access_key" value="e50b96a7-c580-4afb-938d-0654d3a5af56" />
+                <input type="hidden" name="subject" value="New Portfolio Inquiry - JITU.DEV" />
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <input id="contactName" type="text" name="name" required placeholder="Your Name" aria-label="Your Name" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"/>
-                  <input id="contactEmail" type="email" name="email" required placeholder="Your Email" aria-label="Your Email" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"/>
+                  <input id="contactName" type="text" name="name" required placeholder="Your Name"
+                    aria-label="Your Name" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium" />
+                  <input id="contactEmail" type="email" name="email" required placeholder="Your Email"
+                    aria-label="Your Email" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium" />
                 </div>
-                <textarea id="contactMsg" name="message" rows="3" required placeholder="Let's build something impactful..." aria-label="Message" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"></textarea>
+                <textarea id="contactMsg" name="message" rows="3" required
+                  placeholder="Let's build something impactful..." aria-label="Message"
+                  class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"></textarea>
 
                 <!-- Spam protection -->
-                <input type="checkbox" name="botcheck" style="display:none"/>
+                <input type="checkbox" name="botcheck" style="display:none" />
 
                 <div class="flex flex-wrap items-center gap-4">
-                  <button type="submit" id="contactSubmitBtn" class="btn-primary-glow fx-burst inline-flex items-center space-x-2 px-6 py-3 rounded-full text-white text-xs font-semibold tracking-wide">
+                  <button type="submit" id="contactSubmitBtn"
+                    class="btn-primary-glow fx-burst inline-flex items-center space-x-2 px-6 py-3 rounded-full text-white text-xs font-semibold tracking-wide">
                     Send Inquiry ↗
                   </button>
                   <p id="form-status" class="text-xs font-mono"></p>
@@ -896,60 +1090,88 @@
             <!-- Right Stacked Channel Pills + Visible Holographic Portal Vortex (Frames 00:08-00:09) -->
             <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
               <div class="sm:col-span-7 space-y-3.5">
-              <!-- LinkedIn -->
-              <a id="contactLinkedinLink" href="https://www.linkedin.com/in/jitendra-choudhary-413a34386" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-2xl p-4 sm:p-5 flex items-center justify-between hover:border-[#2563EB]/60 hover:-translate-y-0.5 transition-all group">
-                <div class="flex items-center space-x-4 min-w-0">
-                  <div class="w-11 h-11 rounded-xl bg-[#0A66C2]/15 border border-[#0A66C2]/30 flex items-center justify-center text-[#0A66C2] dark:text-[#60A5FA] font-display font-bold text-base shrink-0">
-                    in
+                <!-- LinkedIn -->
+                <a id="contactLinkedinLink" href="https://www.linkedin.com/in/jitendra-choudhary-413a34386"
+                  target="_blank" rel="noopener noreferrer"
+                  class="glass-pill rounded-2xl p-4 sm:p-5 flex items-center justify-between hover:border-[#2563EB]/60 hover:-translate-y-0.5 transition-all group">
+                  <div class="flex items-center space-x-4 min-w-0">
+                    <div
+                      class="w-11 h-11 rounded-xl bg-[#0A66C2]/15 border border-[#0A66C2]/30 flex items-center justify-center text-[#0A66C2] dark:text-[#60A5FA] font-display font-bold text-base shrink-0">
+                      in
+                    </div>
+                    <div class="min-w-0">
+                      <div
+                        class="font-display font-bold text-sm text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
+                        LinkedIn</div>
+                      <div id="contactLinkedinText" class="text-xs font-mono text-dim truncate">
+                        linkedin.com/in/jitendra-choudhary-413a34386</div>
+                    </div>
                   </div>
-                  <div class="min-w-0">
-                    <div class="font-display font-bold text-sm text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">LinkedIn</div>
-                    <div id="contactLinkedinText" class="text-xs font-mono text-dim truncate">linkedin.com/in/jitendra-choudhary-413a34386</div>
-                  </div>
-                </div>
-                <span class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-xs text-sub group-hover:text-[#2563EB] shrink-0">↗</span>
-              </a>
+                  <span
+                    class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-xs text-sub group-hover:text-[#2563EB] shrink-0">↗</span>
+                </a>
 
-              <!-- GitHub -->
-              <a id="contactGithubLink" href="https://github.com/jitendrachoudhary1401-hue" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-2xl p-4 sm:p-5 flex items-center justify-between hover:border-[#2563EB]/60 hover:-translate-y-0.5 transition-all group">
-                <div class="flex items-center space-x-4 min-w-0">
-                  <div class="w-11 h-11 rounded-xl bg-slate-900/10 dark:bg-white/10 border border-slate-500/25 flex items-center justify-center text-ink shrink-0">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
-                    </svg>
+                <!-- GitHub -->
+                <a id="contactGithubLink" href="https://github.com/jitendrachoudhary1401-hue" target="_blank"
+                  rel="noopener noreferrer"
+                  class="glass-pill rounded-2xl p-4 sm:p-5 flex items-center justify-between hover:border-[#2563EB]/60 hover:-translate-y-0.5 transition-all group">
+                  <div class="flex items-center space-x-4 min-w-0">
+                    <div
+                      class="w-11 h-11 rounded-xl bg-slate-900/10 dark:bg-white/10 border border-slate-500/25 flex items-center justify-center text-ink shrink-0">
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd"
+                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                          clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div
+                        class="font-display font-bold text-sm text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
+                        GitHub</div>
+                      <div id="contactGithubText" class="text-xs font-mono text-dim truncate">
+                        github.com/jitendrachoudhary1401-hue</div>
+                    </div>
                   </div>
-                  <div class="min-w-0">
-                    <div class="font-display font-bold text-sm text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">GitHub</div>
-                    <div id="contactGithubText" class="text-xs font-mono text-dim truncate">github.com/jitendrachoudhary1401-hue</div>
-                  </div>
-                </div>
-                <span class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-xs text-sub group-hover:text-[#2563EB] shrink-0">↗</span>
-              </a>
+                  <span
+                    class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-xs text-sub group-hover:text-[#2563EB] shrink-0">↗</span>
+                </a>
 
-              <!-- Email -->
-              <a id="contactEmailLink" href="mailto:jitendrachoudhary1401@gmail.com" class="glass-pill rounded-2xl p-4 sm:p-5 flex items-center justify-between hover:border-[#2563EB]/60 hover:-translate-y-0.5 transition-all group">
-                <div class="flex items-center space-x-4 min-w-0">
-                  <div class="w-11 h-11 rounded-xl bg-[#2563EB]/12 border border-[#2563EB]/30 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
+                <!-- Email -->
+                <a id="contactEmailLink" href="mailto:jitendrachoudhary1401@gmail.com"
+                  class="glass-pill rounded-2xl p-4 sm:p-5 flex items-center justify-between hover:border-[#2563EB]/60 hover:-translate-y-0.5 transition-all group">
+                  <div class="flex items-center space-x-4 min-w-0">
+                    <div
+                      class="w-11 h-11 rounded-xl bg-[#2563EB]/12 border border-[#2563EB]/30 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div
+                        class="font-display font-bold text-sm text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
+                        Email</div>
+                      <div id="contactEmailText" class="text-xs font-mono text-dim truncate">
+                        jitendrachoudhary1401@gmail.com</div>
+                    </div>
                   </div>
-                  <div class="min-w-0">
-                    <div class="font-display font-bold text-sm text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">Email</div>
-                    <div id="contactEmailText" class="text-xs font-mono text-dim truncate">jitendrachoudhary1401@gmail.com</div>
-                  </div>
-                </div>
-                <span class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-xs text-sub group-hover:text-[#2563EB] shrink-0">↗</span>
-              </a>
+                  <span
+                    class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-xs text-sub group-hover:text-[#2563EB] shrink-0">↗</span>
+                </a>
               </div>
 
               <!-- Dedicated Swirling Holographic Portal Vortex -->
               <div class="sm:col-span-5 flex flex-col items-center justify-center relative py-2">
                 <div class="relative w-[220px] h-[220px] flex items-center justify-center">
-                  <div class="absolute inset-3 rounded-full bg-gradient-to-tr from-[#2563EB]/30 via-[#38BDF8]/30 to-[#818CF8]/25 blur-2xl pointer-events-none"></div>
-                  <canvas id="portalCanvas" class="w-[220px] h-[220px] relative z-10 cursor-pointer" title="Interactive Energy Portal"></canvas>
+                  <div
+                    class="absolute inset-3 rounded-full bg-gradient-to-tr from-[#2563EB]/30 via-[#38BDF8]/30 to-[#818CF8]/25 blur-2xl pointer-events-none">
+                  </div>
+                  <canvas id="portalCanvas" class="w-[220px] h-[220px] relative z-10 cursor-pointer"
+                    title="Interactive Energy Portal"></canvas>
                 </div>
-                <div class="w-40 h-3 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8]/55 to-transparent blur-sm -mt-2 pointer-events-none"></div>
+                <div
+                  class="w-40 h-3 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8]/55 to-transparent blur-sm -mt-2 pointer-events-none">
+                </div>
               </div>
             </div>
 
@@ -962,15 +1184,18 @@
 
   <!-- FOOTER -->
   <footer class="relative z-10 py-8 px-4 sm:px-6 lg:px-10">
-    <div class="max-w-7xl mx-auto glass-pill rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-dim">
+    <div
+      class="max-w-7xl mx-auto glass-pill rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-dim">
       <div class="flex items-center space-x-2">
         <span id="footerBrandName" class="font-display font-bold text-ink">JITENDRA CHOUDHARY</span>
         <span>·</span>
         <span>Designed with curiosity. Built with intention.</span>
       </div>
       <div class="flex items-center space-x-5">
-        <a id="footerGithubLink" href="https://github.com/jitendrachoudhary1401-hue" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563EB] transition-colors">GitHub</a>
-        <a id="footerLinkedinLink" href="https://www.linkedin.com/in/jitendra-choudhary-413a34386" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563EB] transition-colors">LinkedIn</a>
+        <a id="footerGithubLink" href="https://github.com/jitendrachoudhary1401-hue" target="_blank"
+          rel="noopener noreferrer" class="hover:text-[#2563EB] transition-colors">GitHub</a>
+        <a id="footerLinkedinLink" href="https://www.linkedin.com/in/jitendra-choudhary-413a34386" target="_blank"
+          rel="noopener noreferrer" class="hover:text-[#2563EB] transition-colors">LinkedIn</a>
         <a href="#home" class="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">Back to Top ↑</a>
         <span>© <span id="currentYear">2026</span></span>
       </div>
@@ -978,18 +1203,26 @@
   </footer>
 
   <!-- CERTIFICATE PREVIEW MODAL -->
-  <div id="certPreviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md" onclick="if(event.target===this)closeCertPreview()">
+  <div id="certPreviewModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md"
+    onclick="if(event.target===this)closeCertPreview()">
     <div class="glass-strong rounded-3xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] flex flex-col">
       <div class="flex items-center justify-between pb-3 border-b border-slate-400/25">
-        <h3 id="certPreviewTitle" class="font-display text-sm sm:text-base font-bold text-ink uppercase tracking-wide truncate mr-4">Certificate Preview</h3>
-        <button onclick="closeCertPreview()" class="w-8 h-8 rounded-full glass-pill text-sub hover:text-ink flex items-center justify-center font-mono text-sm" title="Close">✕</button>
+        <h3 id="certPreviewTitle"
+          class="font-display text-sm sm:text-base font-bold text-ink uppercase tracking-wide truncate mr-4">Certificate
+          Preview</h3>
+        <button onclick="closeCertPreview()"
+          class="w-8 h-8 rounded-full glass-pill text-sub hover:text-ink flex items-center justify-center font-mono text-sm"
+          title="Close">✕</button>
       </div>
-      <div id="certPreviewBody" class="w-full h-[55vh] sm:h-[65vh] max-h-[680px] bg-slate-950/90 rounded-2xl overflow-hidden flex items-center justify-center border border-white/20 p-2 sm:p-4">
+      <div id="certPreviewBody"
+        class="w-full h-[55vh] sm:h-[65vh] max-h-[680px] bg-slate-950/90 rounded-2xl overflow-hidden flex items-center justify-center border border-white/20 p-2 sm:p-4">
         <!-- Image or PDF iframe -->
       </div>
       <div class="flex items-center justify-between pt-1 text-xs font-mono">
         <span class="text-dim">Verified Credential Record</span>
-        <a id="certPreviewDownloadBtn" href="#" target="_blank" class="btn-primary-glow px-4 py-2 rounded-full text-white font-semibold inline-flex items-center space-x-1.5">
+        <a id="certPreviewDownloadBtn" href="#" target="_blank"
+          class="btn-primary-glow px-4 py-2 rounded-full text-white font-semibold inline-flex items-center space-x-1.5">
           <span>Open Direct File</span>
           <span>↗</span>
         </a>
@@ -1483,7 +1716,7 @@
         const isDark = document.documentElement.classList.toggle('dark');
         try {
           localStorage.setItem('portfolio-theme-v2', isDark ? 'dark' : 'light');
-        } catch (e) {}
+        } catch (e) { }
         updateThemeIcons();
       });
     }
@@ -1873,7 +2106,7 @@
     }
 
     // Certificate Modal
-    window.openCertPreview = function(url, title, type = 'image') {
+    window.openCertPreview = function (url, title, type = 'image') {
       const modal = document.getElementById('certPreviewModal');
       const body = document.getElementById('certPreviewBody');
       const titleEl = document.getElementById('certPreviewTitle');
@@ -1881,7 +2114,7 @@
       if (!modal || !body) return;
 
       let safeUrl = url || '';
-      try { safeUrl = encodeURI(decodeURI(url)); } catch (e) {}
+      try { safeUrl = encodeURI(decodeURI(url)); } catch (e) { }
 
       if (titleEl) titleEl.textContent = title || 'Certificate Preview';
       if (dlBtn) {
@@ -1898,7 +2131,7 @@
       document.body.style.overflow = 'hidden';
     };
 
-    window.closeCertPreview = function() {
+    window.closeCertPreview = function () {
       const modal = document.getElementById('certPreviewModal');
       const body = document.getElementById('certPreviewBody');
       if (modal) modal.classList.add('hidden');
@@ -2361,7 +2594,7 @@
 
     // Wrap renderSkillsDock so filtering re-binds neighbor dock hover
     const _origRenderSkillsDock = window.renderSkillsDock;
-    window.renderSkillsDock = function(filter) {
+    window.renderSkillsDock = function (filter) {
       _origRenderSkillsDock(filter);
       bindSkillsDockWave();
     };
@@ -2380,8 +2613,9 @@
           if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   </script>
   <script src="contact.js"></script>
 </body>
+
 </html>
