@@ -870,19 +870,25 @@
                 Interested in collaborating, discussing projects, or connecting over technology? Send an instant message or reach out across channels.
               </p>
 
-              <!-- Compact Frosted Contact Form -->
-              <form id="contactInquiryForm" class="space-y-3.5 max-w-xl pt-1">
+              <!-- Compact Frosted Contact Form (Web3Forms) -->
+              <form id="contact-form" class="space-y-3.5 max-w-xl pt-1">
+                <input type="hidden" name="access_key" value="e50b96a7-c580-4afb-938d-0654d3a5af56"/>
+                <input type="hidden" name="subject" value="New Portfolio Inquiry - JITU.DEV"/>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <input id="contactName" type="text" required placeholder="Your Name" aria-label="Your Name" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"/>
-                  <input id="contactEmail" type="email" required placeholder="Your Email" aria-label="Your Email" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"/>
+                  <input id="contactName" type="text" name="name" required placeholder="Your Name" aria-label="Your Name" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"/>
+                  <input id="contactEmail" type="email" name="email" required placeholder="Your Email" aria-label="Your Email" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"/>
                 </div>
-                <textarea id="contactMsg" rows="3" required placeholder="Let's build something impactful..." aria-label="Message" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"></textarea>
+                <textarea id="contactMsg" name="message" rows="3" required placeholder="Let's build something impactful..." aria-label="Message" class="glass-input w-full px-4 py-3 rounded-xl text-xs font-medium"></textarea>
+
+                <!-- Spam protection -->
+                <input type="checkbox" name="botcheck" style="display:none"/>
+
                 <div class="flex flex-wrap items-center gap-4">
-                  <button type="submit" id="contactSubmitBtn" class="btn-primary-glow inline-flex items-center space-x-2 px-6 py-3 rounded-full text-white text-xs font-semibold tracking-wide">
-                    <span id="contactBtnText">Send Inquiry</span>
-                    <span>↗</span>
+                  <button type="submit" id="contactSubmitBtn" class="btn-primary-glow fx-burst inline-flex items-center space-x-2 px-6 py-3 rounded-full text-white text-xs font-semibold tracking-wide">
+                    Send Inquiry ↗
                   </button>
-                  <div id="contactFormStatus" class="text-xs font-mono hidden"></div>
+                  <p id="form-status" class="text-xs font-mono"></p>
                 </div>
               </form>
             </div>
@@ -1846,29 +1852,7 @@
       if (e.key === 'Escape') window.closeCertPreview();
     });
 
-    // Contact Form Handler
-    const inquiryForm = document.getElementById('contactInquiryForm');
-    if (inquiryForm) {
-      inquiryForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('contactName').value.trim();
-        const email = document.getElementById('contactEmail').value.trim();
-        const msg = document.getElementById('contactMsg').value.trim();
-        const status = document.getElementById('contactFormStatus');
-        if (!name || !email || !msg) return;
-
-        const targetEmail = (document.getElementById('contactEmailText')?.textContent || 'jitendrachoudhary1401@gmail.com').trim();
-        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
-        window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-
-        if (status) {
-          status.textContent = "Opening your email client to send your inquiry...";
-          status.className = "text-xs font-mono text-emerald-600 dark:text-emerald-400 block";
-        }
-        inquiryForm.reset();
-      });
-    }
+    // Contact Form handled externally in contact.js
 
     // =========================================================
     // KINETIC COMET RIBBONS, CURSOR SPARKS & ENERGY BURST FX
@@ -2340,5 +2324,6 @@
       })
       .catch(() => {});
   </script>
+  <script src="contact.js"></script>
 </body>
 </html>
