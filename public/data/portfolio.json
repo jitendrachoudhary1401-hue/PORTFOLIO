@@ -23,6 +23,28 @@
   },
   "projects": [
     {
+      "id": "proj_pramaan",
+      "title": "PRAMAAN — AICTE Regulatory Intelligence Platform",
+      "name": "PRAMAAN",
+      "category": "AI REGULATORY INTELLIGENCE",
+      "description": "PRAMAAN is an AI-powered regulatory intelligence platform designed to automate preliminary scrutiny of AICTE applications. It uses document intelligence, OCR, computer vision and configurable regulatory rules to classify documents, extract information, detect inconsistencies and validate application requirements. The platform generates evidence-linked findings and supports authorized reviewers through transparent, traceable and human-controlled decision-making.",
+      "technologies": [
+        "React",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "OCR",
+        "OpenCV",
+        "AI/NLP"
+      ],
+      "liveUrl": "https://pramaan-x371.vercel.app/login",
+      "githubUrl": "",
+      "thumbnailUrl": "images/pramaan-thumbnail.jpg",
+      "featured": true,
+      "order": 1,
+      "isPublished": true
+    },
+    {
       "id": "proj_onecase",
       "title": "OneCase — Institution Complaint Coordination Platform",
       "name": "OneCase",
@@ -40,7 +62,7 @@
       "githubUrl": "https://github.com/jitendrachoudhary1401-hue/SIH-Solution/tree/V2",
       "thumbnailUrl": "images/onecase-thumbnail.png",
       "featured": true,
-      "order": 1,
+      "order": 2,
       "isPublished": true
     },
     {
@@ -59,7 +81,7 @@
       "githubUrl": "https://github.com/jitendrachoudhary1401-hue/CampusCare-System.git",
       "thumbnailUrl": "images/campuscare-thumbnail.jpg",
       "featured": true,
-      "order": 2,
+      "order": 3,
       "isPublished": true
     },
     {
@@ -76,7 +98,7 @@
       "githubUrl": "",
       "thumbnailUrl": "images/rescue-paw-thumbnail.jpg",
       "featured": false,
-      "order": 3,
+      "order": 4,
       "isPublished": true
     },
     {
@@ -94,7 +116,7 @@
       "githubUrl": "",
       "thumbnailUrl": "images/aero-vision-thumbnail.jpg",
       "featured": false,
-      "order": 4,
+      "order": 5,
       "isPublished": true
     }
   ],
