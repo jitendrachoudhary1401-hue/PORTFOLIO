@@ -23,6 +23,27 @@
   },
   "projects": [
     {
+      "id": "proj_onecase",
+      "title": "OneCase — Institution Complaint Coordination Platform",
+      "name": "OneCase",
+      "category": "GOVERNANCE & AI COORDINATION",
+      "description": "OneCase is a centralized complaint monitoring and coordination platform designed to help AICTE officials manage institution-related complaints across multiple Bureaus and Cells. It brings institution profiles, complaint tracking, case ownership, status monitoring and AI-assisted overlap detection into one unified dashboard, enabling better coordination, transparency and informed decision-making.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Flask",
+        "Python",
+        "PostgreSQL",
+        "AI/NLP"
+      ],
+      "liveUrl": "https://sih-solution-kappa.vercel.app/",
+      "githubUrl": "https://github.com/jitendrachoudhary1401-hue/SIH-Solution/tree/V2",
+      "thumbnailUrl": "images/onecase-thumbnail.png",
+      "featured": true,
+      "order": 1,
+      "isPublished": true
+    },
+    {
       "id": "Latest project",
       "title": "CampusCare System",
       "name": "CampusCare System",
@@ -38,7 +59,7 @@
       "githubUrl": "https://github.com/jitendrachoudhary1401-hue/CampusCare-System.git",
       "thumbnailUrl": "images/campuscare-thumbnail.jpg",
       "featured": true,
-      "order": 1,
+      "order": 2,
       "isPublished": true
     },
     {
@@ -55,7 +76,7 @@
       "githubUrl": "",
       "thumbnailUrl": "images/rescue-paw-thumbnail.jpg",
       "featured": false,
-      "order": 2,
+      "order": 3,
       "isPublished": true
     },
     {
@@ -73,7 +94,7 @@
       "githubUrl": "",
       "thumbnailUrl": "images/aero-vision-thumbnail.jpg",
       "featured": false,
-      "order": 3,
+      "order": 4,
       "isPublished": true
     }
   ],

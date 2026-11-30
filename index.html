@@ -720,7 +720,7 @@
                 <button type="button" id="projNextBtn" aria-label="Next project highlight" class="fx-burst w-9 h-9 rounded-full glass-pill flex items-center justify-center text-ink hover:text-[#2563EB] hover:border-[#3B82F6]/60 transition-all text-sm font-bold">›</button>
               </div>
             </div>
-            <div id="publicProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div id="publicProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <!-- Rendered dynamically from portfolio.json (with static fallback) -->
             </div>
           </div>
@@ -1272,6 +1272,20 @@
       },
       projects: [
         {
+          id: "proj_onecase",
+          title: "OneCase — Institution Complaint Coordination Platform",
+          name: "OneCase",
+          category: "GOVERNANCE & AI COORDINATION",
+          description: "OneCase is a centralized complaint monitoring and coordination platform designed to help AICTE officials manage institution-related complaints across multiple Bureaus and Cells. It brings institution profiles, complaint tracking, case ownership, status monitoring and AI-assisted overlap detection into one unified dashboard, enabling better coordination, transparency and informed decision-making.",
+          technologies: ["React", "TypeScript", "Flask", "Python", "PostgreSQL", "AI/NLP"],
+          liveUrl: "https://sih-solution-kappa.vercel.app/",
+          githubUrl: "https://github.com/jitendrachoudhary1401-hue/SIH-Solution/tree/V2",
+          thumbnailUrl: "images/onecase-thumbnail.png",
+          featured: true,
+          order: 1,
+          isPublished: true
+        },
+        {
           id: "Latest project",
           title: "CampusCare System",
           name: "CampusCare System",
@@ -1282,7 +1296,7 @@
           githubUrl: "https://github.com/jitendrachoudhary1401-hue/CampusCare-System.git",
           thumbnailUrl: "images/campuscare-thumbnail.jpg",
           featured: true,
-          order: 1,
+          order: 2,
           isPublished: true
         },
         {
@@ -1296,7 +1310,7 @@
           githubUrl: "",
           thumbnailUrl: "images/rescue-paw-thumbnail.jpg",
           featured: false,
-          order: 2,
+          order: 3,
           isPublished: true
         },
         {
@@ -1310,7 +1324,7 @@
           githubUrl: "",
           thumbnailUrl: "images/aero-vision-thumbnail.jpg",
           featured: false,
-          order: 3,
+          order: 4,
           isPublished: true
         }
       ],
@@ -1678,14 +1692,14 @@
                   <h3 class="font-display text-xl font-bold text-ink group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
                     ${escapeHtml(title)}
                   </h3>
-                  <p class="text-xs sm:text-sm text-sub leading-relaxed mt-2 line-clamp-3">
+                  <p class="text-xs sm:text-sm text-sub leading-relaxed mt-2">
                     ${escapeHtml(desc)}
                   </p>
                 </div>
 
                 ${thumb ? `
                   <div class="rounded-2xl overflow-hidden border border-white/75 dark:border-blue-400/20 aspect-video bg-slate-900 shadow-md relative">
-                    <img src="${encodeURI(thumb)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"/>
+                    <img src="${encodeURI(thumb)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" loading="lazy"/>
                   </div>
                 ` : ''}
               </div>
@@ -1700,7 +1714,7 @@
                       <span>Live Demo</span>
                       <span>↗</span>
                     </a>
-                  ` : `<span class="text-dim">${idx === 1 ? 'Prototype' : 'Research'}</span>`}
+                  ` : `<span class="text-dim">${(proj.category || '').toUpperCase().includes('AI') ? 'Research' : 'Prototype'}</span>`}
                   ${proj.githubUrl ? `
                     <a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" class="text-sub hover:text-[#2563EB] transition-colors">
                       GitHub ↗
