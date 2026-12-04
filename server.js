@@ -1,14 +1,21 @@
 // Local Development Server
 // Serves static portfolio files with correct MIME types
 
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const PORT = 3000;
+const DIST_DIR = path.join(__dirname, 'dist');
+const ROOT_DIR = fs.existsSync(path.join(DIST_DIR, 'index.html')) ? DIST_DIR : __dirname;
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
@@ -43,10 +50,10 @@ const server = http.createServer((req, res) => {
   }
 
   const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
-  let filePath = path.resolve(__dirname, '.' + safePath);
+  let filePath = path.resolve(ROOT_DIR, '.' + safePath);
 
-  // Security check: Ensure requested path is strictly within the project directory
-  if (!filePath.startsWith(__dirname)) {
+  // Security check: Ensure requested path is strictly within the served directory
+  if (!filePath.startsWith(ROOT_DIR)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('403 Forbidden');
     return;
