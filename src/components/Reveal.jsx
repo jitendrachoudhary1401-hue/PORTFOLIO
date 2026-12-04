@@ -1,57 +1,64 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * GPU-accelerated scroll & mount reveal wrapper using transform and opacity only.
+ * GSAP + ScrollTrigger GPU-accelerated section/card reveal wrapper.
+ * Automatically renders immediately when prefers-reduced-motion is enabled.
  */
 export default function Reveal({ children, delay = 0, className = '', immediate = false }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return true;
-    }
-    return false;
-  });
 
   useEffect(() => {
-    if (visible) return undefined;
+    if (typeof window === 'undefined' || !ref.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    if (immediate) {
-      const raf = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(raf);
-    }
+    const el = ref.current;
+    const ctx = gsap.context(() => {
+      if (immediate) {
+        gsap.fromTo(
+          el,
+          { y: 20, scale: 0.985, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.65,
+            delay: delay / 1000,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+        return;
+      }
 
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
+      gsap.fromTo(
+        el,
+        { y: 24, scale: 0.985, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.65,
+          delay: Math.min(delay / 1000, 0.35),
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true,
+          },
         }
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
-    );
+      );
+    }, ref);
 
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [immediate, visible]);
+    return () => ctx.revert();
+  }, [delay, immediate]);
 
   return (
-    <div
-      ref={ref}
-      style={{
-        transitionDelay: `${delay}ms`,
-        transitionDuration: '650ms',
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      }}
-      className={`transition-[transform,opacity] will-change-[transform,opacity] ${
-        visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-6 scale-[0.98] opacity-0'
-      } ${className}`}
-    >
+    <div ref={ref} className={`will-change-[transform,opacity] ${className}`}>
       {children}
     </div>
   );

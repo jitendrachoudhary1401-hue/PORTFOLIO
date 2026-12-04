@@ -1,20 +1,31 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import defaultPortfolio from './data/defaultPortfolio';
+import { useTheme } from './context/ThemeContext';
+import BootSequence from './components/BootSequence';
+import ThreeEnvironment from './components/ThreeEnvironment';
 import ParticleBackground from './components/ParticleBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
+import MissionModal from './components/MissionModal';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
 import CertificateModal from './components/CertificateModal';
 import Contact from './components/Contact';
 
 export default function App() {
+  const { theme } = useTheme();
   const [data, setData] = useState(defaultPortfolio);
   const [selectedCert, setSelectedCert] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [bootReady, setBootReady] = useState(false);
+
+  const handleBootComplete = useCallback(() => {
+    setBootReady(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 450);
@@ -39,90 +50,121 @@ export default function App() {
 
   const personal = data.personal || {};
   const socials = data.socials || {};
+  const isDark = theme === 'dark';
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#090B10] font-sans text-slate-100 antialiased">
-      {/* Ambient Drifting Aurora Glow Orbs */}
+    <div className="relative min-h-screen overflow-x-clip font-sans transition-colors duration-300">
+      <BootSequence onComplete={handleBootComplete} />
+
+      {/* Technical Blueprint Grid Overlay */}
+      <div aria-hidden="true" className="hud-grid-bg pointer-events-none fixed inset-0 z-0" />
+
+      {/* Theme-Specific Atmospheric Glow Orbs */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="animate-aurora-a absolute -left-36 -top-36 h-[32rem] w-[32rem] rounded-full bg-blue-600/12 blur-[120px]" />
-        <div className="animate-aurora-b absolute -bottom-40 right-[-8%] h-[34rem] w-[34rem] rounded-full bg-sky-500/10 blur-[130px]" />
+        <div
+          className={`animate-aurora-a absolute -left-36 -top-36 h-[34rem] w-[34rem] rounded-full blur-[125px] transition-colors duration-500 ${
+            isDark ? 'bg-blue-600/18' : 'bg-blue-400/20'
+          }`}
+        />
+        <div
+          className={`animate-aurora-b absolute -bottom-40 right-[-8%] h-[36rem] w-[36rem] rounded-full blur-[135px] transition-colors duration-500 ${
+            isDark ? 'bg-violet-600/14' : 'bg-sky-400/20'
+          }`}
+        />
       </div>
+
+      {/* Interactive 3D & Particle Layers */}
+      <ThreeEnvironment />
       <ParticleBackground />
+
       <div className="relative z-10">
-        <Navbar
-        name={personal.name || 'Jitendra Choudhary'}
-        resumeUrl={data.resume?.fileUrl}
-        availability={personal.availability}
-      />
+        <Navbar resumeUrl={data.resume?.fileUrl} />
 
-      <main>
-        <Hero
-          personal={personal}
-          profile={data.profile}
-          stats={data.stats}
-          resume={data.resume}
-          socials={socials}
-        />
-        <About personal={personal} education={data.education} />
-        <Projects projects={data.projects} />
-        <Skills skills={data.skills} />
-        <Achievements
-          certificates={data.certificates}
-          onSelectCertificate={setSelectedCert}
-        />
-        <Contact socials={socials} />
-      </main>
+        <main>
+          <Hero
+            personal={personal}
+            profile={data.profile}
+            stats={data.stats}
+            resume={data.resume}
+            socials={socials}
+            ready={bootReady}
+          />
+          <About personal={personal} education={data.education} />
+          <Projects
+            projects={data.projects}
+            onSelectProject={setSelectedProject}
+          />
+          <Skills skills={data.skills} />
+          <Achievements
+            certificates={data.certificates}
+            onSelectCertificate={setSelectedCert}
+          />
+          <Contact socials={socials} />
+        </main>
 
-      <footer className="border-t border-slate-800/80 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 font-mono text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8">
-          <div>
-            <span className="font-semibold text-slate-200">{personal.name}</span>
-            <span className="mx-2 text-slate-600">·</span>
-            <span>Backend &amp; Full-Stack Developer</span>
-          </div>
-          <div className="flex items-center gap-5">
-            {socials.github && (
+        <footer
+          style={{ borderColor: 'var(--border-subtle)' }}
+          className="border-t py-8"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 font-mono text-xs text-slate-600 dark:text-slate-400 sm:flex-row sm:px-6 lg:px-8">
+            <div>
+              <span className="font-hud font-bold text-slate-900 dark:text-slate-100">
+                JITENDRA.exe
+              </span>
+              <span className="mx-2 opacity-50">·</span>
+              <span>{personal.name} · Backend &amp; Full-Stack Developer</span>
+            </div>
+            <div className="flex items-center gap-5">
+              {socials.github && (
+                <a
+                  href={socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-blue-600 dark:hover:text-sky-400"
+                >
+                  GitHub
+                </a>
+              )}
+              {socials.linkedin && (
+                <a
+                  href={socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-blue-600 dark:hover:text-sky-400"
+                >
+                  LinkedIn
+                </a>
+              )}
               <a
-                href={socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-blue-400"
+                href="#top"
+                className="font-semibold text-blue-700 hover:underline dark:text-sky-400"
               >
-                GitHub
+                Back to Top ↑
               </a>
-            )}
-            {socials.linkedin && (
-              <a
-                href={socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-blue-400"
-              >
-                LinkedIn
-              </a>
-            )}
-            <a href="#top" className="text-blue-400 hover:underline">
-              Back to Top ↑
-            </a>
-            <span className="text-slate-500">© {new Date().getFullYear()}</span>
+              <span className="opacity-70">© {new Date().getFullYear()}</span>
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
 
-      <CertificateModal
-        certificate={selectedCert}
-        onClose={() => setSelectedCert(null)}
-      />
+        <MissionModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
 
-      <a
-        href="#top"
-        aria-label="Scroll back to top"
-        className={`fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-[#11151E]/90 text-blue-400 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-600 hover:text-white ${
-          showScrollTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
-        }`}
-      >
-        <ArrowUp className="h-4 w-4" />
-      </a>
+        <CertificateModal
+          certificate={selectedCert}
+          onClose={() => setSelectedCert(null)}
+        />
+
+        <a
+          href="#top"
+          aria-label="Scroll back to top"
+          className={`hud-panel fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full text-blue-700 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-600 hover:text-white dark:text-sky-400 dark:hover:bg-sky-500 dark:hover:text-slate-950 ${
+            showScrollTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+          }`}
+        >
+          <ArrowUp className="h-4 w-4" />
+        </a>
       </div>
     </div>
   );

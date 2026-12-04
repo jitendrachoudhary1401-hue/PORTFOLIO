@@ -1,25 +1,35 @@
 {
   "personal": {
+    "systemId": "JITENDRA.exe",
+    "questTitle": "THE DEVELOPER QUEST",
     "name": "Jitendra Choudhary",
-    "role": "Backend & Full-Stack Developer · Computer Engineering Student",
-    "headline": "Backend & Full-Stack Developer",
-    "subheadline": "Computer Engineering Student",
-    "heroIntro": "I design APIs, database-backed web applications, and secure backend systems. Focused on clean architecture, reliable data flow, and shipping practical software.",
-    "about": "I'm a B.Tech Computer Science & Engineering student at Lokmanya Tilak College of Engineering (2025–2029) specializing in Python backends, relational database design, and multi-role web platforms. Across recent projects like PRAMAAN and OneCase, I've built document-verification pipelines, RESTful services, and structured case-tracking dashboards for institutional workflows.",
-    "aboutSecondary": "I care about predictable API contracts, role-based access control, and software that holds up under real operational constraints. Currently open to Summer SWE, Backend, and Full-Stack internship roles.",
+    "role": "Backend & Full-Stack Developer · AI/ML Engineering",
+    "characterClass": "Backend & Full-Stack Developer",
+    "specialization": "AI/ML Engineering",
+    "headline": "JITENDRA CHOUDHARY",
+    "subheadline": "Backend & Full-Stack Developer · AI/ML Engineering",
+    "heroIntro": "I design resilient APIs, PostgreSQL & spatial databases, and AI-driven full-stack applications. Focused on deterministic backend architecture, clean data contracts, and practical systems built for real workflows.",
+    "about": "I am a B.Tech Computer Science & Engineering student at Lokmanya Tilak College of Engineering (2025–2029) focused on backend architecture, relational databases, and applied AI/ML engineering. Through real hackathon and team builds like PRAMAAN, OneCase, AeroVision, and Educational Productivity Network (EPN), I have engineered FastAPI/Flask/Node.js services, SHA-256 ledger schemas, and multi-role web platforms.",
+    "aboutSecondary": "My development focus centers on predictable API contracts, role-based access control (RBAC), geospatial telemetry pipelines, and ML inference backends that solve concrete operational problems.",
+    "learningJourney": "Transitioned from foundational C/C++ problem solving and Firebase web portals (CampusCare) into building multi-bureau Flask/PostgreSQL workflows (OneCase), FastAPI OCR & rule pipelines (PRAMAAN), Supabase/PostGIS real-time geospatial streams (AeroVision), multi-agent Node.js architectures (EPN), and scikit-learn valuation models.",
+    "currentObjectives": [
+      "Seeking Software Engineering, Backend, or Full-Stack internship opportunities",
+      "Deepening distributed backend reliability, PostGIS spatial queries, and ML deployment pipelines",
+      "Shipping production-ready systems through hackathons and open engineering builds"
+    ],
     "location": "Navi Mumbai, India",
-    "availability": "Open to SWE / Backend Internships"
+    "availability": "Available for Software Engineering Opportunities"
   },
   "stats": [
     {
-      "value": "5",
-      "label": "Shipped Projects",
-      "detail": "4 live production deployments"
+      "value": "7",
+      "label": "Shipped Missions",
+      "detail": "Live deployments, ML pipelines & full-stack systems"
     },
     {
       "value": "4",
       "label": "Hackathons",
-      "detail": "ISRO · Technovate'26 · SIH builds"
+      "detail": "ISRO · Technovate'26 · SIH · Tech-Ideathon"
     },
     {
       "value": "2nd Rank",
@@ -42,14 +52,52 @@
   },
   "projects": [
     {
+      "id": "proj_onecase",
+      "code": "MISSION 01",
+      "title": "ONECASE",
+      "subtitle": "Institution Complaint Coordination Platform",
+      "name": "ONECASE",
+      "category": "FULL-STACK & CASE WORKFLOWS",
+      "outcome": "Unifies institution complaint intake, multi-bureau case ownership, status monitoring, and overlap detection into one coordination workspace for AICTE officials.",
+      "description": "Role-based complaint coordination platform separating public/institutional intake from internal bureau triage, committee assessments, auditor review, and evidence-backed case closure.",
+      "role": "Full-Stack Developer (SIH Team Build) — engineered Flask REST APIs, PostgreSQL relational case models, and role-scoped dashboard views.",
+      "challenge": "Keeping public complaint proceedings isolated from internal multi-bureau ownership transfers while flagging overlapping complaints across cells.",
+      "highlights": [
+        "Multi-stage case handling pipeline with officer triage and executive appeal",
+        "Role-scoped PostgreSQL schemas isolating public intake from internal routing",
+        "AI/NLP overlap detection across institutional complaint records"
+      ],
+      "technologies": [
+        "Python",
+        "Flask",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "AI/NLP"
+      ],
+      "liveUrl": "https://sih-solution-kappa.vercel.app/",
+      "githubUrl": "https://github.com/jitendrachoudhary1401-hue/SIH-Solution/tree/V2",
+      "thumbnailUrl": "/images/onecase-thumbnail.png",
+      "featured": true,
+      "order": 1,
+      "isPublished": true
+    },
+    {
       "id": "proj_pramaan",
-      "title": "PRAMAAN — AICTE Regulatory Intelligence Platform",
+      "code": "MISSION 02",
+      "title": "PRAMAAN",
+      "subtitle": "AICTE Regulatory Intelligence Platform",
       "name": "PRAMAAN",
       "category": "BACKEND & DOCUMENT PIPELINE",
       "outcome": "Automates preliminary scrutiny of AICTE institutional approval filings with OCR, computer vision, and traceable rule checks for regional officers.",
-      "description": "AI-assisted regulatory scrutiny platform featuring a 5-stage pipeline (Intake, OCR & Parsing, Rule Engine, Board Cross-Check, Officer Decision) with evidence-linked audit findings.",
+      "description": "AI-assisted regulatory scrutiny platform featuring a 5-stage verification pipeline (Intake, OCR & Parsing, Rule Engine, Board Cross-Check, Officer Decision) with evidence-linked audit findings.",
       "role": "Backend & Pipeline Developer — built FastAPI verification endpoints, PostgreSQL application schemas, and deterministic rule-validation stages.",
       "challenge": "Extracting consistent, rule-traceable signals from noisy scanned PDFs while keeping final approval authority strictly human-controlled.",
+      "highlights": [
+        "5-stage document intake, OCR parsing, and rule validation pipeline",
+        "OpenCV visual extraction with traceable audit evidence",
+        "Human-in-the-loop regional officer decision dashboard"
+      ],
       "technologies": [
         "Python",
         "FastAPI",
@@ -63,42 +111,121 @@
       "repoNote": "Private Hackathon Repository",
       "thumbnailUrl": "/images/pramaan-thumbnail.jpg",
       "featured": true,
-      "order": 1,
-      "isPublished": true
-    },
-    {
-      "id": "proj_onecase",
-      "title": "OneCase — Institution Complaint Coordination Platform",
-      "name": "OneCase",
-      "category": "FULL-STACK & CASE WORKFLOWS",
-      "outcome": "Unifies institution complaint intake, multi-bureau case ownership, status monitoring, and overlap detection into a single coordination dashboard for AICTE officials.",
-      "description": "Role-based complaint monitoring platform separating public/institutional intake from internal bureau routing, case ownership, and evidence-backed closure.",
-      "role": "Full-Stack Developer (SIH Team Build) — engineered Flask REST APIs, PostgreSQL relational case models, and role-scoped dashboard views.",
-      "challenge": "Keeping public complaint proceedings isolated from internal multi-bureau ownership transfers while flagging overlapping complaints across cells.",
-      "technologies": [
-        "Python",
-        "Flask",
-        "PostgreSQL",
-        "React",
-        "TypeScript",
-        "AI/NLP"
-      ],
-      "liveUrl": "https://sih-solution-kappa.vercel.app/",
-      "githubUrl": "https://github.com/jitendrachoudhary1401-hue/SIH-Solution/tree/V2",
-      "thumbnailUrl": "/images/onecase-thumbnail.png",
-      "featured": true,
       "order": 2,
       "isPublished": true
     },
     {
+      "id": "proj_aerovision",
+      "code": "MISSION 03",
+      "title": "AEROVISION",
+      "subtitle": "Geospatial & AQI Intelligence Platform",
+      "name": "AEROVISION",
+      "category": "TELEMETRY & SPATIAL DATA",
+      "outcome": "Real-time geospatial intelligence platform fusing NASA FIRMS satellite telemetry and 29 live CPCB ground sensor networks with automated anomaly detection.",
+      "description": "Environmental and Indian National AQI monitoring platform featuring a 15-second auto-refresh sync engine with live API latency tracking, Supabase (PostgreSQL + PostGIS) spatial queries, and DBSCAN clustering.",
+      "role": "Backend & Geospatial Architect — engineered the FastAPI telemetry sync engine, Supabase PostGIS spatial storage, and DBSCAN anomaly detection flows.",
+      "challenge": "Fusing heterogeneous NASA FIRMS satellite telemetry with 29 live CPCB sensor streams in 15-second cycles without degrading interactive spatial map responsiveness.",
+      "highlights": [
+        "15-second auto-refresh telemetry sync engine with live API latency tracking",
+        "Supabase PostgreSQL + PostGIS spatial storage and regional AQI distribution",
+        "Automated atmospheric anomaly detection using DBSCAN clustering"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Supabase",
+        "PostGIS",
+        "OpenCV",
+        "DBSCAN"
+      ],
+      "liveUrl": "https://aero-vision-chi.vercel.app/",
+      "githubUrl": "https://github.com/aaryankasaudhan91-dev/Aero-Vision",
+      "thumbnailUrl": "/images/aero-vision-thumbnail.jpg",
+      "featured": true,
+      "order": 3,
+      "isPublished": true
+    },
+    {
+      "id": "proj_rescuepaw",
+      "code": "MISSION 04",
+      "title": "RESCUE PAW",
+      "subtitle": "AI-Powered Animal Rescue Pipeline",
+      "name": "RESCUE PAW",
+      "category": "AI TRIAGE & DISPATCH",
+      "outcome": "Automated street animal rescue platform connecting citizens, volunteers, NGOs, and veterinarians to cut emergency response times from hours to minutes.",
+      "description": "Full-stack animal welfare platform featuring a Gemini AI injury triage pipeline (detecting animal type, injury severity, and first-aid steps), 4 role workflows, food bank pledges, pet adoption, and Razorpay payments.",
+      "role": "Full-Stack & AI Pipeline Developer — built the Gemini AI injury triage workflow, Firebase role state transitions, and Razorpay integration.",
+      "challenge": "Designing low-latency emergency dispatch across four user roles (Citizen, Volunteer, NGO, Vet) paired with instant AI injury severity analysis and first-aid generation.",
+      "highlights": [
+        "Gemini AI triage detecting animal type, severity, and first-aid guidance",
+        "4-role dispatch workflows across Citizens, Volunteers, NGOs, and Vets",
+        "Razorpay checkout supporting integrated pet shop and welfare donations"
+      ],
+      "technologies": [
+        "React 19",
+        "TypeScript",
+        "Firebase",
+        "Gemini AI",
+        "Razorpay",
+        "Vite"
+      ],
+      "liveUrl": "",
+      "githubUrl": "https://github.com/jitendrachoudhary1401-hue/REScuePaw.",
+      "thumbnailUrl": "/images/rescue-paw-thumbnail.jpg",
+      "featured": true,
+      "order": 4,
+      "isPublished": true
+    },
+    {
+      "id": "proj_epn",
+      "code": "MISSION 05",
+      "title": "Educational Productivity Network (EPN)",
+      "subtitle": "Multi-Agent AI & Hash-Chained Ledger Backend",
+      "name": "EPN",
+      "category": "BACKEND & MULTI-AGENT AI",
+      "outcome": "Resilient backend architecture coordinating a multi-agent AI pipeline for adaptive student learning plans with tamper-evident achievement records.",
+      "description": "Engineered with Node.js, Express, and PostgreSQL, combining multi-agent adaptive learning orchestration with a simulated permissioned SHA-256 hash-chained ledger, RBAC, and an AI circuit breaker safety mechanism.",
+      "role": "Backend Systems Architect — engineered multi-agent coordination APIs, SHA-256 hash-chained ledger tables, RBAC enforcement, and circuit-breaker fault isolation.",
+      "challenge": "Safeguarding multi-agent AI pipelines from cascading failures via a 60-second cooldown circuit breaker after 5 consecutive failures while preserving verifiable SHA-256 ledger integrity.",
+      "highlights": [
+        "Multi-agent AI pipeline generating adaptive student learning plans",
+        "Simulated permissioned SHA-256 hash-chained ledger for tamper-evident records",
+        "AI circuit breaker (60s cooldown after 5 failures) + strict RBAC enforcement"
+      ],
+      "technologies": [
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "SHA-256",
+        "RBAC",
+        "Multi-Agent AI"
+      ],
+      "liveUrl": "",
+      "githubUrl": "",
+      "repoNote": "Verified Engineering Architecture Build",
+      "thumbnailUrl": "",
+      "visualType": "epn",
+      "featured": false,
+      "order": 5,
+      "isPublished": true
+    },
+    {
       "id": "proj_campuscare",
-      "title": "CampusCare System",
-      "name": "CampusCare System",
+      "code": "MISSION 06",
+      "title": "College Complaint Portal",
+      "subtitle": "CampusCare Multi-Portal Grievance System",
+      "name": "College Complaint Portal",
       "category": "AUTH & REAL-TIME TICKETING",
-      "outcome": "End-to-end campus and hostel complaint management portal enabling students to submit issues and administrators to resolve tickets with live status tracking.",
-      "description": "Multi-portal issue tracker separating student reporting from principal/admin triage with real-time state updates and priority filtering.",
-      "role": "Solo Developer — built authentication flows, student/principal portals, real-time Firestore state listeners, and access rules.",
-      "challenge": "Enforcing role-isolated read/write permissions between student reporters and administrative reviewers directly via Firebase security rules.",
+      "outcome": "Digital campus complaint portal enabling students to submit issues and principals, coordinators, and admins to review and resolve tickets in real time.",
+      "description": "CampusCare System isolates Student, Principal, Coordinator, and Admin portals with Firebase Authentication, live Cloud Firestore ticket status synchronization, priority filtering, and resolution tracking.",
+      "role": "Solo Developer — built Firebase Auth workflows, four role-specific portals, Cloud Firestore listeners, and security access rules.",
+      "challenge": "Enforcing strict role-isolated read/write permissions across four academic stakeholder portals directly inside Firebase security rules.",
+      "highlights": [
+        "Four dedicated portals: Student, Principal, Coordinator, and Admin",
+        "Real-time Cloud Firestore complaint tracking and response logs",
+        "Role-based Firebase Authentication and access control"
+      ],
       "technologies": [
         "JavaScript",
         "Firebase Auth",
@@ -108,91 +235,117 @@
         "Vercel"
       ],
       "liveUrl": "https://campus-care-system.vercel.app/",
-      "githubUrl": "https://github.com/jitendrachoudhary1401-hue/CampusCare-System.git",
+      "githubUrl": "https://github.com/jitendrachoudhary1401-hue/CampusCare-System",
       "thumbnailUrl": "/images/campuscare-thumbnail.jpg",
-      "featured": true,
-      "order": 3,
+      "featured": false,
+      "order": 6,
       "isPublished": true
     },
     {
-      "id": "proj_aerovision",
-      "title": "Aero Vision — Atmospheric & AQI Intelligence Portal",
-      "name": "Aero Vision",
-      "category": "TELEMETRY & SPATIAL DATA",
-      "outcome": "Real-time Indian National AQI monitoring interface integrating CPCB ground telemetry, Sentinel-5P estimates, and interactive spatial distribution maps.",
-      "description": "Environmental monitoring dashboard providing city-level AQI metrics, pollutant hotspot views, and multi-stage atmospheric data pipeline visualizations.",
-      "role": "Team Contributor — collaborated on telemetry data integration, pollutant module views, and spatial map rendering.",
-      "challenge": "Normalizing heterogeneous ground-station telemetry alongside regional spatial map layers without degrading interactive pan/zoom responsiveness.",
+      "id": "proj_houseprice",
+      "code": "MISSION 07",
+      "title": "Navi Mumbai House Price Prediction",
+      "subtitle": "ML Valuation Engine & FastAPI Inference App",
+      "name": "Navi Mumbai House Price Prediction",
+      "category": "MACHINE LEARNING & FULL-STACK",
+      "outcome": "End-to-end machine learning price estimator predicting Navi Mumbai residential property valuations from locality, area, and BHK parameters.",
+      "description": "Trained on a 2,500-record Navi Mumbai real-estate dataset using a scikit-learn ColumnTransformer (StandardScaler + OneHotEncoder) and RandomForestRegressor, served via FastAPI and a Next.js TypeScript UI.",
+      "role": "ML & Full-Stack Developer — built pandas dataset cleaning scripts, scikit-learn RandomForestRegressor training pipeline, FastAPI server, and Next.js frontend.",
+      "challenge": "Cleaning inconsistent real-estate strings (mixed INR symbols, commas, and BHK formats) across 2,500 uncleaned listings into a deterministic ColumnTransformer inference pipeline.",
+      "highlights": [
+        "Scikit-Learn RandomForestRegressor + ColumnTransformer (joblib) model",
+        "Custom pandas cleaning & feature engineering over 2,500 property records",
+        "FastAPI + Pydantic prediction API paired with Next.js TypeScript frontend"
+      ],
       "technologies": [
         "Python",
-        "OpenCV",
-        "Spatial Telemetry",
-        "JavaScript",
-        "Vercel"
+        "Scikit-Learn",
+        "Pandas",
+        "FastAPI",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS"
       ],
-      "liveUrl": "https://aero-vision-chi.vercel.app/",
-      "githubUrl": "https://github.com/aaryankasaudhan91-dev/Aero-Vision",
-      "thumbnailUrl": "/images/aero-vision-thumbnail.jpg",
+      "liveUrl": "https://price-predictor-six.vercel.app",
+      "githubUrl": "https://github.com/jitendrachoudhary1401-hue/Price-predictor",
+      "thumbnailUrl": "",
+      "visualType": "houseprice",
       "featured": false,
-      "order": 4,
-      "isPublished": true
-    },
-    {
-      "id": "proj_rescuepaw",
-      "title": "Rescue Paw",
-      "name": "Rescue Paw",
-      "category": "GEOLOCATION PROTOTYPE",
-      "outcome": "Emergency stray animal welfare prototype connecting witnessing citizens with nearby rescue volunteers and veterinary clinics via geo-tagged reports.",
-      "description": "Mobile-first dispatch concept structured around location-tagged incident cards, volunteer routing states, and clinic contact triggers.",
-      "role": "Product & Frontend Prototype — designed incident reporting workflow, dispatch state schema, and Firebase data structure.",
-      "challenge": "Designing a low-friction incident capture flow and volunteer status transition model for time-sensitive field responses.",
-      "technologies": [
-        "JavaScript",
-        "Firebase",
-        "Geolocation API"
-      ],
-      "liveUrl": "",
-      "githubUrl": "",
-      "repoNote": "Design & Data Prototype",
-      "thumbnailUrl": "/images/rescue-paw-thumbnail.jpg",
-      "featured": false,
-      "order": 5,
+      "order": 7,
       "isPublished": true
     }
   ],
   "skills": [
     {
-      "category": "Backend & APIs",
+      "id": "branch_languages",
+      "category": "Programming Languages",
+      "code": "CORE-01",
+      "summary": "Systems, API, and frontend languages used across production builds",
       "items": [
-        { "name": "Python", "evidence": "PRAMAAN, OneCase, Aero Vision" },
-        { "name": "FastAPI", "evidence": "PRAMAAN verification & rule APIs" },
-        { "name": "Flask", "evidence": "OneCase multi-bureau REST APIs" },
-        { "name": "C / C++", "evidence": "Data structures, OOP & algorithmic problem-solving" }
+        { "name": "Python", "evidence": "PRAMAAN, OneCase, AeroVision, House Price ML" },
+        { "name": "TypeScript", "evidence": "OneCase, REScue Paw, House Price Next.js UI" },
+        { "name": "JavaScript (ES6+)", "evidence": "Node.js services, CampusCare, React SPAs" },
+        { "name": "C / C++", "evidence": "Data structures, algorithms & core CS coursework" }
       ]
     },
     {
-      "category": "Databases & Auth",
+      "id": "branch_frontend",
+      "category": "Frontend Development",
+      "code": "HUD-02",
+      "summary": "Component interfaces, routing, and accessible responsive systems",
       "items": [
-        { "name": "PostgreSQL", "evidence": "Relational case & filing schemas (PRAMAAN, OneCase)" },
-        { "name": "Firebase Auth & Firestore", "evidence": "Role-scoped student/admin ticketing (CampusCare)" },
-        { "name": "RBAC & Data Modeling", "evidence": "Multi-role permissions & state transitions" }
+        { "name": "React 19", "evidence": "PRAMAAN, OneCase, AeroVision, REScue Paw" },
+        { "name": "Next.js", "evidence": "Navi Mumbai House Price Prediction web interface" },
+        { "name": "Tailwind CSS", "evidence": "Design systems across portfolio & ML dashboards" },
+        { "name": "HTML5 / CSS3", "evidence": "CampusCare multi-portal responsive interfaces" }
       ]
     },
     {
-      "category": "Frontend & Tooling",
+      "id": "branch_backend",
+      "category": "Backend Development",
+      "code": "API-03",
+      "summary": "RESTful services, RBAC workflows, and resilient fault isolation",
       "items": [
-        { "name": "React & TypeScript", "evidence": "PRAMAAN & OneCase officer dashboards" },
-        { "name": "JavaScript (ES6+)", "evidence": "Interactive SPAs & REST client integration" },
-        { "name": "Tailwind CSS / HTML5", "evidence": "Responsive, accessible UI layouts" },
-        { "name": "Git & GitHub", "evidence": "Branch workflows & collaborative PRs" }
+        { "name": "FastAPI", "evidence": "PRAMAAN, AeroVision telemetry & House Price ML API" },
+        { "name": "Flask", "evidence": "OneCase multi-bureau complaint REST APIs" },
+        { "name": "Node.js & Express.js", "evidence": "EPN multi-agent backend & ledger endpoints" },
+        { "name": "REST APIs & RBAC", "evidence": "Multi-role access control & circuit breakers" }
       ]
     },
     {
-      "category": "AI Pipelines & Deployment",
+      "id": "branch_aiml",
+      "category": "AI / Machine Learning",
+      "code": "AI-04",
+      "summary": "Applied ML models, vision pipelines, and LLM integrations",
       "items": [
-        { "name": "OCR & OpenCV", "evidence": "Document classification & extraction (PRAMAAN)" },
-        { "name": "NLP Overlap Detection", "evidence": "Cross-bureau complaint clustering (OneCase)" },
-        { "name": "Vercel & REST Deployment", "evidence": "4 production-hosted web applications" }
+        { "name": "Google Gemini AI", "evidence": "REScue Paw animal injury severity & first-aid triage" },
+        { "name": "Scikit-Learn & Pandas", "evidence": "RandomForestRegressor valuation pipeline (2.5k records)" },
+        { "name": "OCR & OpenCV", "evidence": "PRAMAAN regulatory PDF parsing & spatial pipelines" },
+        { "name": "NLP & Multi-Agent AI", "evidence": "OneCase overlap detection & EPN adaptive planner" }
+      ]
+    },
+    {
+      "id": "branch_databases",
+      "category": "Databases",
+      "code": "DATA-05",
+      "summary": "Relational, geospatial, hash-chained, and real-time storage",
+      "items": [
+        { "name": "PostgreSQL", "evidence": "PRAMAAN, OneCase & EPN relational case schemas" },
+        { "name": "Supabase & PostGIS", "evidence": "AeroVision spatial telemetry & DBSCAN data" },
+        { "name": "Cloud Firestore", "evidence": "CampusCare & REScue Paw real-time sync" },
+        { "name": "SHA-256 Ledger Modeling", "evidence": "EPN tamper-evident student achievement log" }
+      ]
+    },
+    {
+      "id": "branch_tools",
+      "category": "Developer Tools",
+      "code": "OPS-06",
+      "summary": "Build, deployment, payments, and version control infrastructure",
+      "items": [
+        { "name": "Git & GitHub", "evidence": "Collaborative branching, PRs & CI workflows" },
+        { "name": "Docker", "evidence": "Containerized backend & API environments" },
+        { "name": "Vite & Vercel", "evidence": "Fast bundling & production web deployments" },
+        { "name": "Razorpay & Firebase Auth", "evidence": "Payment integration & multi-portal authentication" }
       ]
     }
   ],
@@ -222,7 +375,7 @@
     {
       "id": "cert_chem_poster",
       "title": "Chemistry Poster Competition — 2nd Rank",
-      "badge": "2ND RANK",
+      "badge": "2ND RANK AWARD",
       "tier": "high",
       "issuer": "Lokmanya Tilak College of Engineering",
       "description": "Secured II Rank across First Year Engineering on National Science Day 2026 for technical research presentation.",
@@ -286,27 +439,27 @@
     },
     {
       "id": "cert_build_it_on",
-      "title": "BUILD IT ON Technical Competition",
-      "badge": "PARTICIPATION",
+      "title": "Pragati 2.0 Build-it On",
+      "badge": "HACKATHON / CONTEST",
       "tier": "standard",
-      "issuer": "Technical Competition",
-      "description": "Technical implementation and project build participation record.",
+      "issuer": "Thakur College of Engineering & Technology (TCET) · Unstop",
+      "description": "Participated as Team NovaTech in Pragati 2.0 Build-it On technical competition organized by TCET, Mumbai.",
       "date": "2026",
-      "imageUrl": "",
-      "fileUrl": "/images/BUILD IT ON CERTIFICATE.pdf",
+      "imageUrl": "/images/build-it-on-certificate.png",
+      "fileUrl": "/images/build-it-on-certificate.png",
       "order": 6,
       "isPublished": true
     },
     {
       "id": "cert_pravah",
-      "title": "Pravah Technical Showcase",
-      "badge": "PARTICIPATION",
+      "title": "Pravah — Build and Ship a Real ML App",
+      "badge": "ML WORKSHOP",
       "tier": "standard",
-      "issuer": "LTCE Pravah Festival",
-      "description": "Participation in the annual engineering technical showcase at LTCE.",
+      "issuer": "GDG on Campus LTCOE & CESA",
+      "description": "Certificate of Appreciation for completing the hands-on ML workshop on end-to-end machine learning development, version control, and cloud deployment.",
       "date": "2026",
-      "imageUrl": "",
-      "fileUrl": "/images/Pravah Certificate.pdf",
+      "imageUrl": "/images/pravah-certificate.png",
+      "fileUrl": "/images/pravah-certificate.png",
       "order": 7,
       "isPublished": true
     }

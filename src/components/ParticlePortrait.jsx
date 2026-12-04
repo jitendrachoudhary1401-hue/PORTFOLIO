@@ -80,7 +80,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
       const drawW = img.naturalWidth * scale;
       const drawH = img.naturalHeight * scale;
       const offsetX = (sampleW - drawW) / 2;
-      const offsetY = 0; // matches object-top
+      const offsetY = 0;
 
       offCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
       const { data } = offCtx.getImageData(0, 0, sampleW, sampleH);
@@ -191,7 +191,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-slate-900 ${className}`}
+      className={`relative overflow-hidden bg-slate-200 dark:bg-slate-900 ${className}`}
     >
       {!imgError ? (
         <img
@@ -207,7 +207,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
           }`}
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-slate-900 font-display text-3xl font-bold text-slate-300">
+        <div className="flex h-full w-full items-center justify-center bg-slate-200 font-hud text-3xl font-bold text-slate-700 dark:bg-slate-900 dark:text-slate-300">
           JC
         </div>
       )}

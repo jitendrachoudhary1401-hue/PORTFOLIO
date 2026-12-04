@@ -10,6 +10,7 @@ export function handleSpotlightMove(e) {
   if (
     typeof window !== 'undefined' &&
     window.innerWidth >= 768 &&
+    window.matchMedia('(hover: hover)').matches &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
     card.dataset.tilt !== 'off'
   ) {
@@ -20,5 +21,25 @@ export function handleSpotlightMove(e) {
 }
 
 export function handleSpotlightLeave(e) {
+  e.currentTarget.style.transform = '';
+}
+
+export function handleMagneticMove(e) {
+  if (
+    typeof window === 'undefined' ||
+    window.innerWidth < 768 ||
+    !window.matchMedia('(hover: hover)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+  const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+  el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+}
+
+export function handleMagneticLeave(e) {
   e.currentTarget.style.transform = '';
 }

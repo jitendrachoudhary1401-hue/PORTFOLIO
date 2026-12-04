@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jitendra Choudhary | Backend &amp; Full-Stack Developer · Computer Engineering Student</title>
+    <title>JITENDRA.exe | Jitendra Choudhary — Backend &amp; Full-Stack Developer</title>
     <meta
       name="description"
-      content="Portfolio of Jitendra Choudhary — Backend & Full-Stack Developer and Computer Engineering student building APIs, database-backed web applications, and secure backend systems with Python, FastAPI, Flask, PostgreSQL, and React."
+      content="JITENDRA.exe — Sci-Fi RPG Developer Portfolio of Jitendra Choudhary, Backend & Full-Stack Developer and Computer Engineering student specializing in APIs, PostgreSQL, and AI/ML engineering."
     />
     <meta name="google-site-verification" content="RdZ-wH9bgkUbAC_fpTwn_EnjioxVARwfvp8aplUSzB0" />
     <link rel="canonical" href="https://jitendra-choudhary.vercel.app/" />
@@ -14,19 +14,19 @@
     <!-- Open Graph / Social Previews -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jitendra-choudhary.vercel.app/" />
-    <meta property="og:title" content="Jitendra Choudhary | Backend & Full-Stack Developer" />
+    <meta property="og:title" content="JITENDRA.exe | Jitendra Choudhary — Backend & Full-Stack Developer" />
     <meta
       property="og:description"
-      content="I design APIs, database-backed web applications, and secure backend systems. Explore shipped systems including PRAMAAN, OneCase, CampusCare, and Aero Vision."
+      content="Explore JITENDRA.exe — Backend & Full-Stack Developer portfolio featuring PRAMAAN, OneCase, AeroVision, REScue Paw, EPN, CampusCare, and Navi Mumbai House Price Prediction."
     />
     <meta property="og:image" content="https://jitendra-choudhary.vercel.app/images/profile.jpeg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jitendra Choudhary | Backend & Full-Stack Developer" />
+    <meta name="twitter:title" content="JITENDRA.exe | Jitendra Choudhary — Backend & Full-Stack Developer" />
     <meta
       name="twitter:description"
-      content="Backend & Full-Stack Developer · Computer Engineering Student. APIs, PostgreSQL schemas, Python/FastAPI/Flask services, and React dashboards."
+      content="Backend & Full-Stack Developer · AI/ML Engineering · Computer Engineering Student."
     />
     <meta name="twitter:image" content="https://jitendra-choudhary.vercel.app/images/profile.jpeg" />
 
@@ -34,15 +34,31 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
 
+    <!-- Anti-FOUC Theme Initialization -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('jitendra-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(theme);
+          root.setAttribute('data-theme', theme);
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#090B10] text-slate-100">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
