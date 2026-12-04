@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jitendra-choudhary.vercel.app/sitemap.xml

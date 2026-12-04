@@ -17,6 +17,7 @@
 # Dependencies
 node_modules/
 .npm/
+dist/
 
 # Logs
 *.log

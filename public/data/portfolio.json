@@ -1,15 +1,34 @@
 {
   "personal": {
     "name": "Jitendra Choudhary",
-    "role": "Creative Developer & Engineering Student",
-    "tagline": "BUILDING DIGITAL EXPERIENCES.",
-    "heroIntro": "I'm Jitendra Choudhary, an engineering student passionate about technology, creative problem-solving, and building meaningful digital experiences.",
-    "about": "I'm an engineering student exploring the intersection of technology, design, and problem-solving. I enjoy learning new tools, experimenting with ideas, and turning concepts into practical projects.",
-    "aboutSecondary": "My goal is to keep improving, build useful digital experiences, and grow into a developer who combines technical ability with creative thinking.",
-    "location": "India"
+    "role": "Backend & Full-Stack Developer · Computer Engineering Student",
+    "headline": "Backend & Full-Stack Developer",
+    "subheadline": "Computer Engineering Student",
+    "heroIntro": "I design APIs, database-backed web applications, and secure backend systems. Focused on clean architecture, reliable data flow, and shipping practical software.",
+    "about": "I'm a B.Tech Computer Science & Engineering student at Lokmanya Tilak College of Engineering (2025–2029) specializing in Python backends, relational database design, and multi-role web platforms. Across recent projects like PRAMAAN and OneCase, I've built document-verification pipelines, RESTful services, and structured case-tracking dashboards for institutional workflows.",
+    "aboutSecondary": "I care about predictable API contracts, role-based access control, and software that holds up under real operational constraints. Currently open to Summer SWE, Backend, and Full-Stack internship roles.",
+    "location": "Navi Mumbai, India",
+    "availability": "Open to SWE / Backend Internships"
   },
+  "stats": [
+    {
+      "value": "5",
+      "label": "Shipped Projects",
+      "detail": "4 live production deployments"
+    },
+    {
+      "value": "4",
+      "label": "Hackathons",
+      "detail": "ISRO · Technovate'26 · SIH builds"
+    },
+    {
+      "value": "2nd Rank",
+      "label": "National Science Day",
+      "detail": "7 verified technical credentials"
+    }
+  ],
   "profile": {
-    "photoUrl": "images/profile.jpeg"
+    "photoUrl": "/images/profile.jpeg"
   },
   "socials": {
     "email": "jitendrachoudhary1401@gmail.com",
@@ -18,7 +37,7 @@
     "twitter": ""
   },
   "resume": {
-    "fileUrl": "images/Jitendra Choudhary - Resume.pdf",
+    "fileUrl": "/images/Jitendra Choudhary - Resume.pdf",
     "fileName": "Jitendra_Choudhary_Resume.pdf"
   },
   "projects": [
@@ -26,20 +45,23 @@
       "id": "proj_pramaan",
       "title": "PRAMAAN — AICTE Regulatory Intelligence Platform",
       "name": "PRAMAAN",
-      "category": "AI REGULATORY INTELLIGENCE",
-      "description": "PRAMAAN is an AI-powered regulatory intelligence platform designed to automate preliminary scrutiny of AICTE applications. It uses document intelligence, OCR, computer vision and configurable regulatory rules to classify documents, extract information, detect inconsistencies and validate application requirements. The platform generates evidence-linked findings and supports authorized reviewers through transparent, traceable and human-controlled decision-making.",
+      "category": "BACKEND & DOCUMENT PIPELINE",
+      "outcome": "Automates preliminary scrutiny of AICTE institutional approval filings with OCR, computer vision, and traceable rule checks for regional officers.",
+      "description": "AI-assisted regulatory scrutiny platform featuring a 5-stage pipeline (Intake, OCR & Parsing, Rule Engine, Board Cross-Check, Officer Decision) with evidence-linked audit findings.",
+      "role": "Backend & Pipeline Developer — built FastAPI verification endpoints, PostgreSQL application schemas, and deterministic rule-validation stages.",
+      "challenge": "Extracting consistent, rule-traceable signals from noisy scanned PDFs while keeping final approval authority strictly human-controlled.",
       "technologies": [
-        "React",
         "Python",
         "FastAPI",
         "PostgreSQL",
+        "React",
         "OCR",
-        "OpenCV",
-        "AI/NLP"
+        "OpenCV"
       ],
       "liveUrl": "https://pramaan-x371.vercel.app/login",
       "githubUrl": "",
-      "thumbnailUrl": "images/pramaan-thumbnail.jpg",
+      "repoNote": "Private Hackathon Repository",
+      "thumbnailUrl": "/images/pramaan-thumbnail.jpg",
       "featured": true,
       "order": 1,
       "isPublished": true
@@ -48,73 +70,91 @@
       "id": "proj_onecase",
       "title": "OneCase — Institution Complaint Coordination Platform",
       "name": "OneCase",
-      "category": "GOVERNANCE & AI COORDINATION",
-      "description": "OneCase is a centralized complaint monitoring and coordination platform designed to help AICTE officials manage institution-related complaints across multiple Bureaus and Cells. It brings institution profiles, complaint tracking, case ownership, status monitoring and AI-assisted overlap detection into one unified dashboard, enabling better coordination, transparency and informed decision-making.",
+      "category": "FULL-STACK & CASE WORKFLOWS",
+      "outcome": "Unifies institution complaint intake, multi-bureau case ownership, status monitoring, and overlap detection into a single coordination dashboard for AICTE officials.",
+      "description": "Role-based complaint monitoring platform separating public/institutional intake from internal bureau routing, case ownership, and evidence-backed closure.",
+      "role": "Full-Stack Developer (SIH Team Build) — engineered Flask REST APIs, PostgreSQL relational case models, and role-scoped dashboard views.",
+      "challenge": "Keeping public complaint proceedings isolated from internal multi-bureau ownership transfers while flagging overlapping complaints across cells.",
       "technologies": [
+        "Python",
+        "Flask",
+        "PostgreSQL",
         "React",
         "TypeScript",
-        "Flask",
-        "Python",
-        "PostgreSQL",
         "AI/NLP"
       ],
       "liveUrl": "https://sih-solution-kappa.vercel.app/",
       "githubUrl": "https://github.com/jitendrachoudhary1401-hue/SIH-Solution/tree/V2",
-      "thumbnailUrl": "images/onecase-thumbnail.png",
+      "thumbnailUrl": "/images/onecase-thumbnail.png",
       "featured": true,
       "order": 2,
       "isPublished": true
     },
     {
-      "id": "Latest project",
+      "id": "proj_campuscare",
       "title": "CampusCare System",
       "name": "CampusCare System",
-      "category": "CAMPUS UTILITIES & MANAGEMENT",
-      "description": "A transparent digital platform enabling students to report campus and hostel issues directly, tracking resolution stages with live status updates.",
+      "category": "AUTH & REAL-TIME TICKETING",
+      "outcome": "End-to-end campus and hostel complaint management portal enabling students to submit issues and administrators to resolve tickets with live status tracking.",
+      "description": "Multi-portal issue tracker separating student reporting from principal/admin triage with real-time state updates and priority filtering.",
+      "role": "Solo Developer — built authentication flows, student/principal portals, real-time Firestore state listeners, and access rules.",
+      "challenge": "Enforcing role-isolated read/write permissions between student reporters and administrative reviewers directly via Firebase security rules.",
       "technologies": [
-        "HTML5",
         "JavaScript",
-        "CSS",
-        "Firebase"
+        "Firebase Auth",
+        "Cloud Firestore",
+        "HTML5",
+        "CSS3",
+        "Vercel"
       ],
       "liveUrl": "https://campus-care-system.vercel.app/",
       "githubUrl": "https://github.com/jitendrachoudhary1401-hue/CampusCare-System.git",
-      "thumbnailUrl": "images/campuscare-thumbnail.jpg",
+      "thumbnailUrl": "/images/campuscare-thumbnail.jpg",
       "featured": true,
       "order": 3,
       "isPublished": true
     },
     {
-      "id": "proj_2",
-      "title": "Rescue Paw",
-      "name": "Rescue Paw",
-      "category": "COMMUNITY",
-      "description": "Emergency stray animal welfare application conceived to mobilize local rescue volunteers, clinics, and witnessing citizens through geo-tagged incident reporting.",
+      "id": "proj_aerovision",
+      "title": "Aero Vision — Atmospheric & AQI Intelligence Portal",
+      "name": "Aero Vision",
+      "category": "TELEMETRY & SPATIAL DATA",
+      "outcome": "Real-time Indian National AQI monitoring interface integrating CPCB ground telemetry, Sentinel-5P estimates, and interactive spatial distribution maps.",
+      "description": "Environmental monitoring dashboard providing city-level AQI metrics, pollutant hotspot views, and multi-stage atmospheric data pipeline visualizations.",
+      "role": "Team Contributor — collaborated on telemetry data integration, pollutant module views, and spatial map rendering.",
+      "challenge": "Normalizing heterogeneous ground-station telemetry alongside regional spatial map layers without degrading interactive pan/zoom responsiveness.",
       "technologies": [
+        "Python",
+        "OpenCV",
+        "Spatial Telemetry",
         "JavaScript",
-        "Firebase"
+        "Vercel"
       ],
-      "liveUrl": "",
-      "githubUrl": "",
-      "thumbnailUrl": "images/rescue-paw-thumbnail.jpg",
+      "liveUrl": "https://aero-vision-chi.vercel.app/",
+      "githubUrl": "https://github.com/aaryankasaudhan91-dev/Aero-Vision",
+      "thumbnailUrl": "/images/aero-vision-thumbnail.jpg",
       "featured": false,
       "order": 4,
       "isPublished": true
     },
     {
-      "id": "proj_3",
-      "title": "Aero Vision",
-      "name": "Aero Vision",
-      "category": "AI / VISION",
-      "description": "Computer vision research exploring detection architectures for aerial and drone imagery across variable altitudes, noise thresholds, and illumination conditions.",
+      "id": "proj_rescuepaw",
+      "title": "Rescue Paw",
+      "name": "Rescue Paw",
+      "category": "GEOLOCATION PROTOTYPE",
+      "outcome": "Emergency stray animal welfare prototype connecting witnessing citizens with nearby rescue volunteers and veterinary clinics via geo-tagged reports.",
+      "description": "Mobile-first dispatch concept structured around location-tagged incident cards, volunteer routing states, and clinic contact triggers.",
+      "role": "Product & Frontend Prototype — designed incident reporting workflow, dispatch state schema, and Firebase data structure.",
+      "challenge": "Designing a low-friction incident capture flow and volunteer status transition model for time-sensitive field responses.",
       "technologies": [
-        "Python",
-        "OpenCV",
-        "AI/ML"
+        "JavaScript",
+        "Firebase",
+        "Geolocation API"
       ],
-      "liveUrl": "https://aero-vision-chi.vercel.app/",
-      "githubUrl": "https://github.com/aaryankasaudhan91-dev/Aero-Vision",
-      "thumbnailUrl": "images/aero-vision-thumbnail.jpg",
+      "liveUrl": "",
+      "githubUrl": "",
+      "repoNote": "Design & Data Prototype",
+      "thumbnailUrl": "/images/rescue-paw-thumbnail.jpg",
       "featured": false,
       "order": 5,
       "isPublished": true
@@ -122,159 +162,151 @@
   ],
   "skills": [
     {
-      "name": "C",
-      "category": "Programming",
-      "level": "Core Fundamentals",
-      "order": 1,
-      "isPublished": true
+      "category": "Backend & APIs",
+      "items": [
+        { "name": "Python", "evidence": "PRAMAAN, OneCase, Aero Vision" },
+        { "name": "FastAPI", "evidence": "PRAMAAN verification & rule APIs" },
+        { "name": "Flask", "evidence": "OneCase multi-bureau REST APIs" },
+        { "name": "C / C++", "evidence": "Data structures, OOP & algorithmic problem-solving" }
+      ]
     },
     {
-      "name": "C++",
-      "category": "Programming",
-      "level": "OOP / DSA",
-      "order": 2,
-      "isPublished": true
+      "category": "Databases & Auth",
+      "items": [
+        { "name": "PostgreSQL", "evidence": "Relational case & filing schemas (PRAMAAN, OneCase)" },
+        { "name": "Firebase Auth & Firestore", "evidence": "Role-scoped student/admin ticketing (CampusCare)" },
+        { "name": "RBAC & Data Modeling", "evidence": "Multi-role permissions & state transitions" }
+      ]
     },
     {
-      "name": "HTML5",
-      "category": "Web Development",
-      "level": "Semantics",
-      "order": 3,
-      "isPublished": true
+      "category": "Frontend & Tooling",
+      "items": [
+        { "name": "React & TypeScript", "evidence": "PRAMAAN & OneCase officer dashboards" },
+        { "name": "JavaScript (ES6+)", "evidence": "Interactive SPAs & REST client integration" },
+        { "name": "Tailwind CSS / HTML5", "evidence": "Responsive, accessible UI layouts" },
+        { "name": "Git & GitHub", "evidence": "Branch workflows & collaborative PRs" }
+      ]
     },
     {
-      "name": "CSS3",
-      "category": "Web Development",
-      "level": "Layouts / Flex / Grid",
-      "order": 4,
-      "isPublished": true
-    },
-    {
-      "name": "JavaScript",
-      "category": "Web Development",
-      "level": "ES6+ / DOM",
-      "order": 5,
-      "isPublished": true
-    },
-    {
-      "name": "Git",
-      "category": "Tools",
-      "level": "Version Control",
-      "order": 6,
-      "isPublished": true
-    },
-    {
-      "name": "GitHub",
-      "category": "Tools",
-      "level": "Repositories",
-      "order": 7,
-      "isPublished": true
-    },
-    {
-      "name": "VS Code",
-      "category": "Tools",
-      "level": "Environment",
-      "order": 8,
-      "isPublished": true
+      "category": "AI Pipelines & Deployment",
+      "items": [
+        { "name": "OCR & OpenCV", "evidence": "Document classification & extraction (PRAMAAN)" },
+        { "name": "NLP Overlap Detection", "evidence": "Cross-bureau complaint clustering (OneCase)" },
+        { "name": "Vercel & REST Deployment", "evidence": "4 production-hosted web applications" }
+      ]
     }
   ],
   "education": [
     {
-      "degree": "Bachelor of Technology (B.Tech)",
+      "degree": "Bachelor of Technology (B.Tech) — Computer Science & Engineering",
       "institution": "Lokmanya Tilak College Of Engineering",
-      "specialization": "Computer Science & Engineering",
+      "specialization": "Core Computing, Data Structures, Algorithms & AI/ML",
       "startYear": "2025",
       "endYear": "2029",
-      "description": "Undergraduate Program focused on Core Computing, Data Structures, Algorithms and Modern Engineering.",
+      "description": "Undergraduate engineering coursework alongside competitive hackathons and full-stack system builds.",
       "order": 1,
       "isPublished": true
     },
     {
       "degree": "Senior Secondary Education (12th)",
       "institution": "Swami Vivekanand Jr. College",
-      "specialization": "Science & Mathematics",
+      "specialization": "Physics, Chemistry & Mathematics",
       "startYear": "2023",
       "endYear": "2025",
-      "description": "Higher Secondary coursework with foundation in Physics, Chemistry, and Advanced Mathematics.",
+      "description": "Higher secondary foundation in quantitative analysis and advanced mathematics.",
       "order": 2,
       "isPublished": true
     }
   ],
   "certificates": [
     {
-      "id": "cert_isro",
-      "title": "Bharatiya Antariksh Hackathon 2026",
-      "issuer": "Indian Space Research Organisation (ISRO)",
-      "description": "Certificate of Participation for successful idea submission and commitment to solving real-world space challenges in the national hackathon.",
-      "date": "2026",
-      "imageUrl": "images/ISRO certificate.jpg",
-      "fileUrl": "images/ISRO certificate.jpg",
-      "order": 1,
-      "isPublished": true
-    },
-    {
-      "id": "cert_tech_ideathon",
-      "title": "Tech-Ideathon 2026",
-      "issuer": "VIT Mauritius & IoES",
-      "description": "Awarded to Team Novatech for outstanding participation in Tech-Ideathon organized by VIT Mauritius in association with The Institution of Engineers and Scientists.",
+      "id": "cert_chem_poster",
+      "title": "Chemistry Poster Competition — 2nd Rank",
+      "badge": "2ND RANK",
+      "tier": "high",
+      "issuer": "Lokmanya Tilak College of Engineering",
+      "description": "Secured II Rank across First Year Engineering on National Science Day 2026 for technical research presentation.",
       "date": "Feb 2026",
-      "imageUrl": "images/Certificaate of Tech Ideathon.jpg",
-      "fileUrl": "images/Certificaate of Tech Ideathon.jpg",
-      "order": 2,
-      "isPublished": true
-    },
-    {
-      "id": "cert_codequest",
-      "title": "CodeQuest: Online Treasure Hunt",
-      "issuer": "IIM Lucknow (M-DAY 2026) & Unstop",
-      "description": "Participated representing Lokmanya Tilak College of Engineering (LTCE) in the competitive algorithmic treasure hunt organized by IIM Lucknow.",
-      "date": "2026",
-      "imageUrl": "images/Code quist.jpg",
-      "fileUrl": "images/Code quist.jpg",
-      "order": 3,
+      "imageUrl": "/images/New Doc 02-27-2026 00.01_1.jpg",
+      "fileUrl": "/images/New Doc 02-27-2026 00.01_1.jpg",
+      "order": 1,
       "isPublished": true
     },
     {
       "id": "cert_code_of_spade",
       "title": "Code of Spade — Technovate'26",
+      "badge": "HACKATHON",
+      "tier": "high",
       "issuer": "RAIT, D.Y. Patil University",
-      "description": "Certificate of Achievement awarded to Team NovaTech in the Code of Spade competitive hackathon at Ramrao Adik Institute of Technology.",
+      "description": "Competitive hackathon achievement with Team NovaTech at Ramrao Adik Institute of Technology, engineering end-to-end prototypes under time constraints.",
       "date": "Apr 2026",
-      "imageUrl": "images/CodeofSpade Team.jpeg",
-      "fileUrl": "images/CodeofSpade Team.jpeg",
+      "imageUrl": "/images/CodeofSpade Team.jpeg",
+      "fileUrl": "/images/CodeofSpade Team.jpeg",
+      "order": 2,
+      "isPublished": true
+    },
+    {
+      "id": "cert_isro",
+      "title": "Bharatiya Antariksh Hackathon 2026",
+      "badge": "NATIONAL HACKATHON",
+      "tier": "high",
+      "issuer": "Indian Space Research Organisation (ISRO)",
+      "description": "National hackathon participation for space-technology problem formulation and technical idea submission.",
+      "date": "2026",
+      "imageUrl": "/images/ISRO certificate.jpg",
+      "fileUrl": "/images/ISRO certificate.jpg",
+      "order": 3,
+      "isPublished": true
+    },
+    {
+      "id": "cert_tech_ideathon",
+      "title": "Tech-Ideathon 2026",
+      "badge": "IDEATHON",
+      "tier": "high",
+      "issuer": "VIT Mauritius & IoES",
+      "description": "Awarded to Team Novatech in the international ideathon organized by VIT Mauritius with The Institution of Engineers and Scientists.",
+      "date": "Feb 2026",
+      "imageUrl": "/images/Certificaate of Tech Ideathon.jpg",
+      "fileUrl": "/images/Certificaate of Tech Ideathon.jpg",
       "order": 4,
       "isPublished": true
     },
     {
-      "id": "cert_chem_poster",
-      "title": "Chemistry Poster Competition (2nd Rank)",
-      "issuer": "Lokmanya Tilak College of Engineering",
-      "description": "Secured II rank in the Department of First Year Engineering competition on the occasion of National Science Day 2026.",
-      "date": "Feb 2026",
-      "imageUrl": "images/New Doc 02-27-2026 00.01_1.jpg",
-      "fileUrl": "images/New Doc 02-27-2026 00.01_1.jpg",
+      "id": "cert_codequest",
+      "title": "CodeQuest: Algorithmic Treasure Hunt",
+      "badge": "COMPETITION",
+      "tier": "standard",
+      "issuer": "IIM Lucknow (M-DAY 2026) & Unstop",
+      "description": "Represented Lokmanya Tilak College of Engineering in IIM Lucknow's algorithmic problem-solving contest.",
+      "date": "2026",
+      "imageUrl": "/images/Code quist.jpg",
+      "fileUrl": "/images/Code quist.jpg",
       "order": 5,
       "isPublished": true
     },
     {
       "id": "cert_build_it_on",
-      "title": "BUILD IT ON Certificate",
+      "title": "BUILD IT ON Technical Competition",
+      "badge": "PARTICIPATION",
+      "tier": "standard",
       "issuer": "Technical Competition",
-      "description": "Official certificate of technical participation and project implementation.",
+      "description": "Technical implementation and project build participation record.",
       "date": "2026",
       "imageUrl": "",
-      "fileUrl": "images/BUILD IT ON CERTIFICATE.pdf",
+      "fileUrl": "/images/BUILD IT ON CERTIFICATE.pdf",
       "order": 6,
       "isPublished": true
     },
     {
       "id": "cert_pravah",
-      "title": "Pravah Technical Certificate",
+      "title": "Pravah Technical Showcase",
+      "badge": "PARTICIPATION",
+      "tier": "standard",
       "issuer": "LTCE Pravah Festival",
-      "description": "Official participation certificate in technical showcase during college festival.",
+      "description": "Participation in the annual engineering technical showcase at LTCE.",
       "date": "2026",
       "imageUrl": "",
-      "fileUrl": "images/Pravah Certificate.pdf",
+      "fileUrl": "/images/Pravah Certificate.pdf",
       "order": 7,
       "isPublished": true
     }
