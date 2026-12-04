@@ -41,7 +41,12 @@ export default function App() {
   const socials = data.socials || {};
 
   return (
-    <div className="relative min-h-screen bg-[#090B10] font-sans text-slate-100 antialiased">
+    <div className="relative min-h-screen overflow-x-clip bg-[#090B10] font-sans text-slate-100 antialiased">
+      {/* Ambient Drifting Aurora Glow Orbs */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="animate-aurora-a absolute -left-36 -top-36 h-[32rem] w-[32rem] rounded-full bg-blue-600/12 blur-[120px]" />
+        <div className="animate-aurora-b absolute -bottom-40 right-[-8%] h-[34rem] w-[34rem] rounded-full bg-sky-500/10 blur-[130px]" />
+      </div>
       <ParticleBackground />
       <div className="relative z-10">
         <Navbar

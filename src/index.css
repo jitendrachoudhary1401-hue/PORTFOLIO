@@ -18,7 +18,7 @@
 @keyframes modalEnter {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(12px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -29,10 +29,10 @@
 @keyframes borderGlow {
   0%,
   100% {
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.16), 0 18px 40px -18px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.22), 0 20px 44px -18px rgba(37, 99, 235, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.36), 0 22px 48px -16px rgba(56, 189, 248, 0.34);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 24px 54px -14px rgba(56, 189, 248, 0.42);
   }
 }
 
@@ -57,12 +57,86 @@
   }
 }
 
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes auroraDriftA {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(45px, -30px) scale(1.08);
+  }
+}
+
+@keyframes auroraDriftB {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-50px, 35px) scale(1.1);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tickerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-modal-in {
   animation: modalEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-portrait-glow {
-  animation: borderGlow 4.5s ease-in-out infinite;
+  animation: borderGlow 4s ease-in-out infinite;
+}
+
+.animate-float-bob {
+  animation: floatBob 4.2s ease-in-out infinite;
+}
+
+.animate-float-bob-delayed {
+  animation: floatBob 5s ease-in-out 1.2s infinite;
+}
+
+.animate-aurora-a {
+  animation: auroraDriftA 14s ease-in-out infinite;
+}
+
+.animate-aurora-b {
+  animation: auroraDriftB 17s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 10s linear infinite;
+}
+
+.animate-ticker {
+  animation: tickerSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .gradient-text-animated {
@@ -71,17 +145,19 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradientShift 6s ease infinite;
+  animation: gradientShift 5s ease infinite;
 }
 
 .cursor-blink {
   animation: blinkCursor 1.05s steps(2, start) infinite;
 }
 
-/* Cursor-tracked Spotlight + Subtle Hover Sheen on Cards */
+/* Cursor-tracked Spotlight + Holographic Diagonal Sweep + 3D Tilt */
 .spotlight-card {
   position: relative;
   overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .spotlight-card::before {
@@ -91,7 +167,7 @@
   border-radius: inherit;
   background: radial-gradient(
     360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(59, 130, 246, 0.13),
+    rgba(59, 130, 246, 0.16),
     transparent 62%
   );
   opacity: 0;
@@ -100,8 +176,32 @@
   z-index: 0;
 }
 
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -130%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(147, 197, 253, 0.08) 50%,
+    rgba(56, 189, 248, 0.06) 62%,
+    transparent 80%
+  );
+  transform: rotate(18deg);
+  transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .spotlight-card:hover::before {
   opacity: 1;
+}
+
+.spotlight-card:hover::after {
+  left: 165%;
 }
 
 .spotlight-card > * {
@@ -125,7 +225,7 @@
   background: linear-gradient(
     110deg,
     transparent 15%,
-    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.3) 50%,
     transparent 85%
   );
   transform: rotate(15deg);
@@ -143,11 +243,18 @@
   }
   .animate-modal-in,
   .animate-portrait-glow,
+  .animate-float-bob,
+  .animate-float-bob-delayed,
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-spin-slow,
+  .animate-ticker,
   .gradient-text-animated,
   .cursor-blink {
     animation: none !important;
   }
   .spotlight-card::before,
+  .spotlight-card::after,
   .btn-shimmer::after {
     display: none;
   }

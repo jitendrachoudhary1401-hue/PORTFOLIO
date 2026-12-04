@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ExternalLink, Github, Lock, Wrench, Cpu } from 'lucide-react';
 import Reveal from './Reveal';
-import { handleSpotlightMove } from '../utils/spotlight';
+import { handleSpotlightLeave, handleSpotlightMove } from '../utils/spotlight';
 
 const PROJECT_FILTERS = [
   { id: 'all', label: 'All Builds' },
@@ -78,7 +78,8 @@ export default function Projects({ projects }) {
               >
                 <article
                   onMouseMove={handleSpotlightMove}
-                  className={`spotlight-card group flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/45 hover:shadow-[0_14px_38px_-12px_rgba(59,130,246,0.3)] sm:p-6 ${
+                  onMouseLeave={handleSpotlightLeave}
+                  className={`spotlight-card group flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 hover:border-blue-500/45 hover:shadow-[0_14px_38px_-12px_rgba(59,130,246,0.3)] sm:p-6 ${
                     isLead ? 'lg:grid lg:grid-cols-12 lg:gap-7' : ''
                   }`}
                 >

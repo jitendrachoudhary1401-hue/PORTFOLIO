@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Award, ExternalLink, FileText } from 'lucide-react';
 import Reveal from './Reveal';
-import { handleSpotlightMove } from '../utils/spotlight';
+import { handleSpotlightLeave, handleSpotlightMove } from '../utils/spotlight';
 
 const CERT_FILTERS = [
   { id: 'all', label: 'All' },
@@ -68,7 +68,8 @@ export default function Achievements({ certificates, onSelectCertificate }) {
               <Reveal key={`${filter}-${cert.id || cert.title}`} delay={idx * 60}>
                 <div
                   onMouseMove={handleSpotlightMove}
-                  className="spotlight-card flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/45 hover:shadow-[0_14px_34px_-12px_rgba(59,130,246,0.28)]"
+                  onMouseLeave={handleSpotlightLeave}
+                  className="spotlight-card flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 hover:border-blue-500/45 hover:shadow-[0_14px_34px_-12px_rgba(59,130,246,0.28)]"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between font-mono text-[10px]">

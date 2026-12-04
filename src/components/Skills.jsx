@@ -1,6 +1,6 @@
 import { Database, Server, Layout, CloudCog } from 'lucide-react';
 import Reveal from './Reveal';
-import { handleSpotlightMove } from '../utils/spotlight';
+import { handleSpotlightLeave, handleSpotlightMove } from '../utils/spotlight';
 
 const CATEGORY_ICONS = {
   'Backend & APIs': Server,
@@ -36,11 +36,12 @@ export default function Skills({ skills }) {
               <Reveal key={group.category} delay={idx * 75}>
                 <div
                   onMouseMove={handleSpotlightMove}
-                  className="spotlight-card h-full rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-[0_12px_32px_-12px_rgba(59,130,246,0.28)] sm:p-6"
+                  onMouseLeave={handleSpotlightLeave}
+                  className="spotlight-card group h-full rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 hover:border-blue-500/40 hover:shadow-[0_12px_32px_-12px_rgba(59,130,246,0.28)] sm:p-6"
                 >
                   <div className="mb-4 flex items-center justify-between border-b border-slate-800/80 pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-400">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-400 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
                         <Icon className="h-4 w-4" />
                       </div>
                       <h3 className="font-display text-base font-bold text-slate-100">

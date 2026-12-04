@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, Download, Github, Linkedin, Terminal } from 'lucide-react';
 import ParticlePortrait from './ParticlePortrait';
 import Reveal from './Reveal';
-import { handleSpotlightMove } from '../utils/spotlight';
+import { handleSpotlightLeave, handleSpotlightMove } from '../utils/spotlight';
+
+const FOCUS_AREAS = [
+  'FastAPI & Flask REST APIs',
+  'PostgreSQL & Relational Schemas',
+  'OCR, OpenCV & AI Pipelines',
+  'React & TypeScript Dashboards',
+];
 
 function AnimatedStatValue({ value }) {
   const isNumeric = /^\d+$/.test(String(value).trim());
@@ -47,7 +54,17 @@ function AnimatedStatValue({ value }) {
 }
 
 export default function Hero({ personal, profile, stats, resume, socials }) {
+  const [focusIdx, setFocusIdx] = useState(0);
   const resumeHref = encodeURI(resume?.fileUrl || '/images/Jitendra Choudhary - Resume.pdf');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = window.setInterval(() => {
+      setFocusIdx((prev) => (prev + 1) % FOCUS_AREAS.length);
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <section id="top" className="border-b border-slate-800/70 py-14 sm:py-20 lg:py-24">
@@ -55,10 +72,16 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Staggered Positioning, Pitch, CTAs, Proof Strip */}
           <div className="space-y-6 lg:col-span-7">
-            <Reveal immediate delay={0}>
+            <Reveal immediate delay={0} className="flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center gap-2 rounded-md border border-blue-500/25 bg-blue-500/10 px-3 py-1 font-mono text-xs text-blue-300">
                 <Terminal className="h-3.5 w-3.5" />
                 <span>{personal.role}</span>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-md border border-slate-800 bg-[#11151E]/90 px-3 py-1 font-mono text-xs text-slate-300">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-400" />
+                <span key={focusIdx} className="animate-ticker inline-block text-sky-300">
+                  {FOCUS_AREAS[focusIdx]}
+                </span>
               </div>
             </Reveal>
 
@@ -127,7 +150,8 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
                 <div
                   key={item.label}
                   onMouseMove={handleSpotlightMove}
-                  className="spotlight-card rounded-xl border border-slate-800/90 bg-[#11151E]/90 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/45 hover:shadow-[0_10px_28px_-10px_rgba(59,130,246,0.32)]"
+                  onMouseLeave={handleSpotlightLeave}
+                  className="spotlight-card rounded-xl border border-slate-800/90 bg-[#11151E]/90 p-3.5 hover:border-blue-500/45 hover:shadow-[0_10px_28px_-10px_rgba(59,130,246,0.32)]"
                 >
                   <div className="font-display text-xl font-bold text-slate-100">
                     <AnimatedStatValue value={item.value} />
@@ -141,23 +165,38 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
             </Reveal>
           </div>
 
-          {/* Right: Lightweight Non-Blocking Particle Portrait */}
-          <div className="lg:col-span-5">
-            <div className="animate-portrait-glow mx-auto max-w-sm rounded-2xl border border-slate-800 bg-[#11151E]/90 p-3 transition-colors duration-200 hover:border-blue-500/50">
-              <ParticlePortrait
-                src={profile?.photoUrl || '/images/profile.jpeg'}
-                alt={`${personal.name} portrait`}
-                className="aspect-[4/4.6] w-full rounded-xl border border-slate-800/80"
+          {/* Right: Load-Only Particle Portrait with Animated Frame Halo */}
+          <div className="relative lg:col-span-5">
+            {/* Subtle Floating Stack Badges Around Frame */}
+            <div className="animate-float-bob pointer-events-none absolute -left-2 top-6 z-20 hidden rounded-lg border border-blue-500/30 bg-[#0D1119]/90 px-2.5 py-1 font-mono text-[11px] text-blue-300 shadow-lg backdrop-blur-md sm:block">
+              &lt;FastAPI /&gt;
+            </div>
+            <div className="animate-float-bob-delayed pointer-events-none absolute -right-2 bottom-20 z-20 hidden rounded-lg border border-sky-500/30 bg-[#0D1119]/90 px-2.5 py-1 font-mono text-[11px] text-sky-300 shadow-lg backdrop-blur-md sm:block">
+              PostgreSQL · React
+            </div>
+
+            {/* Subtle Rotating Conic Glow Rim */}
+            <div className="relative mx-auto max-w-sm rounded-2xl p-[1px] overflow-hidden animate-portrait-glow">
+              <div
+                aria-hidden="true"
+                className="animate-spin-slow pointer-events-none absolute -inset-24 bg-[conic-gradient(from_0deg,transparent_0_250deg,rgba(56,189,248,0.55)_310deg,rgba(37,99,235,0.7)_360deg)]"
               />
-              <div className="mt-3 flex items-center justify-between px-1 font-mono text-xs text-slate-400">
-                <span>{personal.name}</span>
-                <span className="text-slate-500">{personal.location || 'India'}</span>
-              </div>
-              <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-slate-800/70 pt-2.5 font-mono text-[10px] text-slate-400">
-                <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">Python</span>
-                <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">FastAPI / Flask</span>
-                <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">PostgreSQL</span>
-                <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">React</span>
+              <div className="relative rounded-2xl border border-slate-800/80 bg-[#11151E] p-3">
+                <ParticlePortrait
+                  src={profile?.photoUrl || '/images/profile.jpeg'}
+                  alt={`${personal.name} portrait`}
+                  className="aspect-[4/4.6] w-full rounded-xl border border-slate-800/80"
+                />
+                <div className="mt-3 flex items-center justify-between px-1 font-mono text-xs text-slate-400">
+                  <span>{personal.name}</span>
+                  <span className="text-slate-500">{personal.location || 'India'}</span>
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-slate-800/70 pt-2.5 font-mono text-[10px] text-slate-400">
+                  <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">Python</span>
+                  <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">FastAPI / Flask</span>
+                  <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">PostgreSQL</span>
+                  <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">React</span>
+                </div>
               </div>
             </div>
           </div>

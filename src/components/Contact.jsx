@@ -64,6 +64,7 @@ export default function Contact({ socials }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div
+            data-tilt="off"
             onMouseMove={handleSpotlightMove}
             className="spotlight-card grid grid-cols-1 gap-10 rounded-2xl border border-slate-800 bg-[#11151E]/90 p-6 transition-colors duration-200 hover:border-blue-500/35 sm:p-10 lg:grid-cols-12"
           >

@@ -33,7 +33,7 @@ export default function Reveal({ children, delay = 0, className = '', immediate 
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(node);
@@ -45,11 +45,11 @@ export default function Reveal({ children, delay = 0, className = '', immediate 
       ref={ref}
       style={{
         transitionDelay: `${delay}ms`,
-        transitionDuration: '600ms',
+        transitionDuration: '650ms',
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
       }}
       className={`transition-[transform,opacity] will-change-[transform,opacity] ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+        visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-6 scale-[0.98] opacity-0'
       } ${className}`}
     >
       {children}
