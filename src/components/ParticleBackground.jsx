@@ -28,10 +28,10 @@ export default function ParticleBackground() {
       return Array.from({ length: count }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.48,
-        vy: (Math.random() - 0.5) * 0.48,
+        vx: 0.55 + Math.random() * 1.05,
+        vy: (Math.random() - 0.5) * 0.16,
         radius: 1.3 + Math.random() * 1.6,
-        alpha: 0.42 + Math.random() * 0.4,
+        alpha: 0.45 + Math.random() * 0.4,
         phase: i * 0.6,
       }));
     };
@@ -87,15 +87,29 @@ export default function ParticleBackground() {
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
         p.x += p.vx;
-        p.y += p.vy;
+        p.y += p.vy + Math.sin(t + p.phase) * 0.15;
 
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
+        if (p.x > width + 16) {
+          p.x = -16;
+          p.y = Math.random() * height;
+        }
+        if (p.y < -12) p.y = height + 12;
+        if (p.y > height + 12) p.y = -12;
 
         const pulse = 0.78 + Math.sin(t + p.phase) * 0.22;
         const dotAlpha = p.alpha * pulse;
+
+        // Subtle left-to-right motion trail
+        const tailLen = p.vx * 10;
+        const trailGrad = ctx.createLinearGradient(p.x - tailLen, p.y, p.x, p.y);
+        trailGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+        trailGrad.addColorStop(1, `rgba(96, 165, 250, ${dotAlpha * 0.45})`);
+        ctx.beginPath();
+        ctx.moveTo(p.x - tailLen, p.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = trailGrad;
+        ctx.lineWidth = p.radius * 0.9;
+        ctx.stroke();
 
         // Soft outer halo on larger particles
         if (p.radius > 2.0) {
