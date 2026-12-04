@@ -3,17 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 const ASSEMBLE_DURATION_MS = 1400;
 
 /**
- * Interactive HTML5 Canvas particle portrait.
- * - Non-blocking: renders directly in hero container with no splash screen.
- * - Assembles particles scattered across the container over 1.4s, then cross-fades (300ms) to crisp <img>.
- * - Keeps portrait alive on desktop hover: particles gently repel/disperse and snap back on leave.
- * - Mobile (<768px) runs a lighter ~600 particle version; skips only when prefers-reduced-motion is active.
+ * Lightweight HTML5 Canvas particle portrait that assembles once on page load/refresh.
+ * - Assembles scattered particles into the portrait over 1.4s, then cross-fades (300ms) to crisp <img>.
+ * - Remains a static high-resolution <img> after assembly (no hover particle dispersion).
+ * - Mobile (<768px) uses a lighter ~600 particle version; skips when prefers-reduced-motion is active.
  */
 export default function ParticlePortrait({ src, alt, className = '' }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  const pointerRef = useRef({ x: -9999, y: -9999, active: false });
-  const wakeLoopRef = useRef(null);
 
   const [reducedMotion] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -21,18 +18,19 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
   });
 
   const [showCrispImg, setShowCrispImg] = useState(() => reducedMotion);
+  const [canvasDone, setCanvasDone] = useState(() => reducedMotion);
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     if (reducedMotion) {
       setShowCrispImg(true);
+      setCanvasDone(true);
       return undefined;
     }
 
     let rafId = 0;
-    let running = false;
+    let fadeTimer = 0;
     let cancelled = false;
-    let assembledOnce = false;
     let particles = [];
     let width = 0;
     let height = 0;
@@ -45,6 +43,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) {
       setShowCrispImg(true);
+      setCanvasDone(true);
       return undefined;
     }
 
@@ -110,18 +109,11 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
       const list = [];
       for (let i = 0; i < candidates.length && list.length < maxParticles; i += stride) {
         const c = candidates[i];
-        // Start noticeably scattered across the hero container
-        const sx = Math.random() * w;
-        const sy = Math.random() * h;
         list.push({
-          sx,
-          sy,
-          x: sx,
-          y: sy,
+          sx: Math.random() * w,
+          sy: Math.random() * h,
           tx: c.tx,
           ty: c.ty,
-          vx: 0,
-          vy: 0,
           size: isMobile ? 2.8 : stride > 1 ? 2.5 : 2.1,
           color: c.color,
         });
@@ -133,89 +125,28 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
       if (cancelled) return;
       ctx.clearRect(0, 0, width, height);
 
-      const pointer = pointerRef.current;
-      const isDesktop = window.innerWidth >= 768;
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / ASSEMBLE_DURATION_MS, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
 
-      if (!assembledOnce) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / ASSEMBLE_DURATION_MS, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        const x = p.sx + (p.tx - p.sx) * eased;
+        const y = p.sy + (p.ty - p.sy) * eased;
 
-        for (let i = 0; i < particles.length; i += 1) {
-          const p = particles[i];
-          p.x = p.sx + (p.tx - p.sx) * eased;
-          p.y = p.sy + (p.ty - p.sy) * eased;
-
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size);
-        }
-
-        if (progress >= 1) {
-          assembledOnce = true;
-          if (!pointer.active) {
-            setShowCrispImg(true);
-            running = false;
-            return;
-          }
-        }
-      } else {
-        // Post-assembly interactive hover disperse + smooth snap-back
-        let maxOffset = 0;
-        const radius = 78;
-
-        for (let i = 0; i < particles.length; i += 1) {
-          const p = particles[i];
-
-          if (isDesktop && pointer.active) {
-            const dx = p.x - pointer.x;
-            const dy = p.y - pointer.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq > 0 && distSq < radius * radius) {
-              const dist = Math.sqrt(distSq);
-              const force = ((radius - dist) / radius) * 5.2;
-              p.vx += (dx / dist) * force;
-              p.vy += (dy / dist) * force;
-            }
-          }
-
-          // Spring back to target position
-          p.vx += (p.tx - p.x) * 0.14;
-          p.vy += (p.ty - p.y) * 0.14;
-          p.vx *= 0.78;
-          p.vy *= 0.78;
-
-          p.x += p.vx;
-          p.y += p.vy;
-
-          const offset = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y);
-          if (offset > maxOffset) maxOffset = offset;
-
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size);
-        }
-
-        if (!pointer.active && maxOffset < 0.35) {
-          setShowCrispImg(true);
-          running = false;
-          return;
-        }
+        ctx.fillStyle = p.color;
+        ctx.fillRect(x, y, p.size, p.size);
       }
 
-      if (running) {
-        rafId = requestAnimationFrame(renderFrame);
+      if (progress >= 1) {
+        setShowCrispImg(true);
+        fadeTimer = window.setTimeout(() => {
+          if (!cancelled) setCanvasDone(true);
+        }, 320);
+        return;
       }
-    };
 
-    const startLoop = () => {
-      if (running || cancelled || particles.length === 0) return;
-      running = true;
       rafId = requestAnimationFrame(renderFrame);
-    };
-
-    wakeLoopRef.current = () => {
-      if (!assembledOnce) return;
-      setShowCrispImg(false);
-      startLoop();
     };
 
     let initialized = false;
@@ -228,11 +159,13 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
       particles = buildParticles(width, height);
       if (particles.length === 0) {
         setShowCrispImg(true);
+        setCanvasDone(true);
         return;
       }
       startTime = performance.now();
       setShowCrispImg(false);
-      startLoop();
+      setCanvasDone(false);
+      rafId = requestAnimationFrame(renderFrame);
     };
 
     img.onload = initPortrait;
@@ -240,6 +173,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
       if (!cancelled) {
         setImgError(true);
         setShowCrispImg(true);
+        setCanvasDone(true);
       }
     };
     img.src = src;
@@ -247,54 +181,16 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
       initPortrait();
     }
 
-    const handleResize = () => {
-      if (cancelled || !img.naturalWidth) return;
-      const dims = syncCanvasDimensions();
-      if (dims.nextW !== width || dims.nextH !== height) {
-        width = dims.nextW;
-        height = dims.nextH;
-        const prevTargets = particles;
-        particles = buildParticles(width, height);
-        if (assembledOnce && prevTargets.length > 0) {
-          for (let i = 0; i < particles.length; i += 1) {
-            particles[i].x = particles[i].tx;
-            particles[i].y = particles[i].ty;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-
     return () => {
       cancelled = true;
-      running = false;
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', handleResize);
+      clearTimeout(fadeTimer);
     };
   }, [src, reducedMotion]);
-
-  const handleMouseMove = (e) => {
-    if (reducedMotion || window.innerWidth < 768 || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    pointerRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    };
-    if (wakeLoopRef.current) wakeLoopRef.current();
-  };
-
-  const handleMouseLeave = () => {
-    pointerRef.current.active = false;
-    if (wakeLoopRef.current) wakeLoopRef.current();
-  };
 
   return (
     <div
       ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       className={`relative overflow-hidden bg-slate-900 ${className}`}
     >
       {!imgError ? (
@@ -304,6 +200,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
           onError={() => {
             setImgError(true);
             setShowCrispImg(true);
+            setCanvasDone(true);
           }}
           className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
             showCrispImg ? 'opacity-100' : 'opacity-0'
@@ -315,7 +212,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
         </div>
       )}
 
-      {!reducedMotion && (
+      {!reducedMotion && !canvasDone && (
         <canvas
           ref={canvasRef}
           aria-hidden="true"
