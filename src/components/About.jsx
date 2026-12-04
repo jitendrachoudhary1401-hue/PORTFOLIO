@@ -1,5 +1,6 @@
 import { GraduationCap } from 'lucide-react';
 import Reveal from './Reveal';
+import { handleSpotlightMove } from '../utils/spotlight';
 
 export default function About({ personal, education }) {
   const publishedEducation = (education || [])
@@ -38,7 +39,8 @@ export default function About({ personal, education }) {
               {publishedEducation.map((edu) => (
                 <div
                   key={`${edu.institution}-${edu.startYear}`}
-                  className="rounded-xl border border-slate-800 bg-[#11151E]/90 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-[0_10px_28px_-12px_rgba(59,130,246,0.28)]"
+                  onMouseMove={handleSpotlightMove}
+                  className="spotlight-card rounded-xl border border-slate-800 bg-[#11151E]/90 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-[0_10px_28px_-12px_rgba(59,130,246,0.28)]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-sm font-bold text-slate-100 sm:text-base">

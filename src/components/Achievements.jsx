@@ -1,15 +1,31 @@
+import { useState } from 'react';
 import { Award, ExternalLink, FileText } from 'lucide-react';
 import Reveal from './Reveal';
+import { handleSpotlightMove } from '../utils/spotlight';
+
+const CERT_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'high', label: 'Ranked & Hackathons' },
+  { id: 'standard', label: 'Contests & Participation' },
+];
 
 export default function Achievements({ certificates, onSelectCertificate }) {
+  const [filter, setFilter] = useState('all');
+
   const items = (certificates || [])
     .filter((c) => c.isPublished !== false)
     .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
 
+  const visible = items.filter((cert) => {
+    if (filter === 'high') return cert.tier === 'high';
+    if (filter === 'standard') return cert.tier !== 'high';
+    return true;
+  });
+
   return (
     <section id="achievements" className="border-b border-slate-800/70 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-400">
               04 // Achievements &amp; Credentials
@@ -18,20 +34,42 @@ export default function Achievements({ certificates, onSelectCertificate }) {
               Ranked Wins, Hackathons &amp; Credentials
             </h2>
           </div>
-          <p className="max-w-md text-xs text-slate-400 sm:text-sm">
-            Ordered by signal—ranked competition placements and hackathon builds first.
-          </p>
+
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter credentials">
+            {CERT_FILTERS.map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab.id)}
+                  className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-all duration-200 ${
+                    active
+                      ? 'bg-blue-600 text-white shadow-[0_6px_18px_-4px_rgba(37,99,235,0.65)]'
+                      : 'border border-slate-800 bg-[#11151E] text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </Reveal>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((cert, idx) => {
+          {visible.map((cert, idx) => {
             const targetUrl = cert.fileUrl || cert.imageUrl || '';
             const isPdf = targetUrl.toLowerCase().endsWith('.pdf');
             const isHighSignal = cert.tier === 'high';
 
             return (
-              <Reveal key={cert.id || cert.title} delay={idx * 65}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/45 hover:shadow-[0_14px_34px_-12px_rgba(59,130,246,0.28)]">
+              <Reveal key={`${filter}-${cert.id || cert.title}`} delay={idx * 60}>
+                <div
+                  onMouseMove={handleSpotlightMove}
+                  className="spotlight-card flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/45 hover:shadow-[0_14px_34px_-12px_rgba(59,130,246,0.28)]"
+                >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between font-mono text-[10px]">
                       <span
@@ -59,14 +97,20 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                           loading="lazy"
                           className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                         />
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-blue-400/50 bg-[#090B10]/90 px-3 py-1 font-mono text-[11px] font-medium text-blue-300">
+                            <span>Inspect</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </span>
+                        </div>
                       </button>
                     ) : (
                       <button
                         type="button"
                         onClick={() => onSelectCertificate(cert)}
-                        className="flex aspect-[16/10] w-full flex-col items-center justify-center rounded-xl border border-slate-800 bg-[#0B0E14]/90 p-4 text-center transition-colors hover:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="group flex aspect-[16/10] w-full flex-col items-center justify-center rounded-xl border border-slate-800 bg-[#0B0E14]/90 p-4 text-center transition-colors hover:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       >
-                        <FileText className="mb-2 h-8 w-8 text-blue-400" />
+                        <FileText className="mb-2 h-8 w-8 text-blue-400 transition-transform duration-200 group-hover:scale-110" />
                         <span className="font-mono text-xs font-medium text-slate-200">
                           {isPdf ? 'Official PDF Credential' : 'Digital Record'}
                         </span>

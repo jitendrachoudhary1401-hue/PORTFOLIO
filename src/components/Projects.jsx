@@ -1,15 +1,34 @@
+import { useState } from 'react';
 import { ExternalLink, Github, Lock, Wrench, Cpu } from 'lucide-react';
 import Reveal from './Reveal';
+import { handleSpotlightMove } from '../utils/spotlight';
+
+const PROJECT_FILTERS = [
+  { id: 'all', label: 'All Builds' },
+  { id: 'live', label: 'Live Deployed' },
+  { id: 'backend-ai', label: 'Backend & AI' },
+];
 
 export default function Projects({ projects }) {
+  const [filter, setFilter] = useState('all');
+
   const published = (projects || [])
     .filter((p) => p.isPublished !== false)
     .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
 
+  const visible = published.filter((proj) => {
+    if (filter === 'live') return Boolean(proj.liveUrl);
+    if (filter === 'backend-ai') {
+      const text = `${proj.category || ''} ${(proj.technologies || []).join(' ')}`.toLowerCase();
+      return text.includes('python') || text.includes('fastapi') || text.includes('flask') || text.includes('postgres');
+    }
+    return true;
+  });
+
   return (
     <section id="projects" className="border-b border-slate-800/70 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-400">
               02 // Projects
@@ -18,27 +37,48 @@ export default function Projects({ projects }) {
               Selected Systems &amp; Full-Stack Builds
             </h2>
           </div>
-          <p className="max-w-md text-xs text-slate-400 sm:text-sm">
-            Structured by problem solved, architecture stack, my exact contribution, and technical challenge.
-          </p>
+
+          {/* Interactive Filter Tabs */}
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+            {PROJECT_FILTERS.map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab.id)}
+                  className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-all duration-200 ${
+                    active
+                      ? 'bg-blue-600 text-white shadow-[0_6px_18px_-4px_rgba(37,99,235,0.65)]'
+                      : 'border border-slate-800 bg-[#11151E] text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </Reveal>
 
-        {/* Scannable 2-Column Responsive Grid (All projects visible immediately, no carousel) */}
+        {/* Scannable 2-Column Responsive Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {published.map((proj, idx) => {
+          {visible.map((proj, idx) => {
             const title = proj.title || proj.name;
             const outcome = proj.outcome || proj.description;
             const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
-            const isLead = published.length % 2 === 1 && idx === 0;
+            const isLead = visible.length % 2 === 1 && idx === 0;
 
             return (
               <Reveal
-                key={proj.id || title}
-                delay={idx * 80}
+                key={`${filter}-${proj.id || title}`}
+                delay={idx * 70}
                 className={isLead ? 'lg:col-span-2' : ''}
               >
                 <article
-                  className={`flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/45 hover:shadow-[0_14px_38px_-12px_rgba(59,130,246,0.3)] sm:p-6 ${
+                  onMouseMove={handleSpotlightMove}
+                  className={`spotlight-card group flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/45 hover:shadow-[0_14px_38px_-12px_rgba(59,130,246,0.3)] sm:p-6 ${
                     isLead ? 'lg:grid lg:grid-cols-12 lg:gap-7' : ''
                   }`}
                 >
@@ -58,7 +98,7 @@ export default function Projects({ projects }) {
 
                       {/* 1. Name + 1-Line Outcome */}
                       <div>
-                        <h3 className="font-display text-xl font-bold text-slate-100">
+                        <h3 className="font-display text-xl font-bold text-slate-100 transition-colors group-hover:text-blue-300">
                           {title}
                         </h3>
                         <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
@@ -68,12 +108,12 @@ export default function Projects({ projects }) {
 
                       {/* Thumbnail (inside stacked cards) */}
                       {!isLead && proj.thumbnailUrl && (
-                        <div className="aspect-video overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+                        <div className="relative aspect-video overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
                           <img
                             src={encodeURI(proj.thumbnailUrl)}
                             alt={title}
                             loading="lazy"
-                            className="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                           />
                         </div>
                       )}
@@ -83,7 +123,7 @@ export default function Projects({ projects }) {
                         {techs.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-slate-700/90 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-slate-200"
+                            className="rounded-md border border-slate-700/90 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-slate-200 transition-colors group-hover:border-slate-600"
                           >
                             {tech}
                           </span>
@@ -120,7 +160,7 @@ export default function Projects({ projects }) {
                           href={proj.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_8px_20px_-6px_rgba(37,99,235,0.6)]"
+                          className="btn-shimmer inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_8px_20px_-6px_rgba(37,99,235,0.6)]"
                         >
                           <span>Live Demo</span>
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -158,7 +198,7 @@ export default function Projects({ projects }) {
                           src={encodeURI(proj.thumbnailUrl)}
                           alt={title}
                           loading="lazy"
-                          className="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>
                     </div>

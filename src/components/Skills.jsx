@@ -1,5 +1,6 @@
 import { Database, Server, Layout, CloudCog } from 'lucide-react';
 import Reveal from './Reveal';
+import { handleSpotlightMove } from '../utils/spotlight';
 
 const CATEGORY_ICONS = {
   'Backend & APIs': Server,
@@ -33,21 +34,29 @@ export default function Skills({ skills }) {
             const Icon = CATEGORY_ICONS[group.category] || Server;
             return (
               <Reveal key={group.category} delay={idx * 75}>
-                <div className="h-full rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-[0_12px_32px_-12px_rgba(59,130,246,0.28)] sm:p-6">
-                  <div className="mb-4 flex items-center gap-2.5 border-b border-slate-800/80 pb-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-400">
-                      <Icon className="h-4 w-4" />
+                <div
+                  onMouseMove={handleSpotlightMove}
+                  className="spotlight-card h-full rounded-2xl border border-slate-800 bg-[#11151E]/90 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-[0_12px_32px_-12px_rgba(59,130,246,0.28)] sm:p-6"
+                >
+                  <div className="mb-4 flex items-center justify-between border-b border-slate-800/80 pb-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-400">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <h3 className="font-display text-base font-bold text-slate-100">
+                        {group.category}
+                      </h3>
                     </div>
-                    <h3 className="font-display text-base font-bold text-slate-100">
-                      {group.category}
-                    </h3>
+                    <span className="font-mono text-[11px] text-slate-500">
+                      {(group.items || []).length} items
+                    </span>
                   </div>
 
-                  <ul className="space-y-3">
+                  <ul className="space-y-2.5">
                     {(group.items || []).map((item) => (
                       <li
                         key={item.name}
-                        className="flex flex-col justify-between gap-1 rounded-xl border border-slate-800/80 bg-[#0B0E14]/90 px-3.5 py-2.5 transition-colors hover:border-slate-700 sm:flex-row sm:items-center sm:gap-3"
+                        className="flex flex-col justify-between gap-1 rounded-xl border border-slate-800/80 border-l-2 border-l-slate-700 bg-[#0B0E14]/90 px-3.5 py-2.5 transition-all duration-200 hover:translate-x-1 hover:border-slate-700 hover:border-l-blue-400 sm:flex-row sm:items-center sm:gap-3"
                       >
                         <span className="font-mono text-xs font-semibold text-slate-100 sm:text-sm">
                           {item.name}

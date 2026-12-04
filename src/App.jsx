@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
 import defaultPortfolio from './data/defaultPortfolio';
 import ParticleBackground from './components/ParticleBackground';
 import Navbar from './components/Navbar';
@@ -13,6 +14,13 @@ import Contact from './components/Contact';
 export default function App() {
   const [data, setData] = useState(defaultPortfolio);
   const [selectedCert, setSelectedCert] = useState(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 450);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -100,6 +108,16 @@ export default function App() {
         certificate={selectedCert}
         onClose={() => setSelectedCert(null)}
       />
+
+      <a
+        href="#top"
+        aria-label="Scroll back to top"
+        className={`fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-[#11151E]/90 text-blue-400 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-600 hover:text-white ${
+          showScrollTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+        }`}
+      >
+        <ArrowUp className="h-4 w-4" />
+      </a>
       </div>
     </div>
   );

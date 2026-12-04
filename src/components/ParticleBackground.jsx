@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Ambient full-screen HTML5 Canvas particle field with breathing glow,
- * faint connecting lines, and cursor proximity highlight.
+ * Ambient full-screen HTML5 Canvas particle field:
+ * - Left-to-right streaming particles with subtle motion trails
+ * - Faint connecting lines between nearby particles and toward cursor
+ * - Lightweight expanding click ripples + spark bursts
  */
 export default function ParticleBackground() {
   const canvasRef = useRef(null);
@@ -22,6 +24,8 @@ export default function ParticleBackground() {
     let rafId = 0;
 
     const pointer = { x: -9999, y: -9999, active: false };
+    const ripples = [];
+    const burstSparks = [];
 
     const createParticles = (w, h) => {
       const count = w < 768 ? 25 : 74;
@@ -73,9 +77,35 @@ export default function ParticleBackground() {
       pointer.active = false;
     };
 
+    const handleClick = (e) => {
+      const isInteractive = Boolean(e.target.closest('a, button'));
+      ripples.push({
+        x: e.clientX,
+        y: e.clientY,
+        r: 6,
+        maxR: isInteractive ? 95 : 55,
+        alpha: isInteractive ? 0.55 : 0.3,
+      });
+
+      const sparkCount = isInteractive ? 12 : 6;
+      for (let i = 0; i < sparkCount; i += 1) {
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+        const speed = 1.6 + Math.random() * 2.6;
+        burstSparks.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.3 + Math.random() * 1.4,
+          alpha: 0.9,
+        });
+      }
+    };
+
     window.addEventListener('resize', handleResize);
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('click', handleClick);
 
     const pointerDist = 175;
 
@@ -99,7 +129,7 @@ export default function ParticleBackground() {
         const pulse = 0.78 + Math.sin(t + p.phase) * 0.22;
         const dotAlpha = p.alpha * pulse;
 
-        // Subtle left-to-right motion trail
+        // Left-to-right motion trail
         const tailLen = p.vx * 10;
         const trailGrad = ctx.createLinearGradient(p.x - tailLen, p.y, p.x, p.y);
         trailGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
@@ -157,6 +187,37 @@ export default function ParticleBackground() {
         }
       }
 
+      // Click ripples
+      for (let i = ripples.length - 1; i >= 0; i -= 1) {
+        const rp = ripples[i];
+        rp.r += (rp.maxR - rp.r) * 0.14;
+        rp.alpha *= 0.91;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        if (rp.alpha < 0.03) ripples.splice(i, 1);
+      }
+
+      // Click sparks
+      for (let i = burstSparks.length - 1; i >= 0; i -= 1) {
+        const s = burstSparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.94;
+        s.vy *= 0.94;
+        s.alpha -= 0.032;
+        if (s.alpha <= 0) {
+          burstSparks.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${s.alpha})`;
+        ctx.fill();
+      }
+
       rafId = requestAnimationFrame(animate);
     };
 
@@ -167,6 +228,7 @@ export default function ParticleBackground() {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('click', handleClick);
     };
   }, []);
 

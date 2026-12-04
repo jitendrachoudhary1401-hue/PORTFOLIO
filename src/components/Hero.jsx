@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Download, Github, Linkedin, Terminal } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, Github, Linkedin, Terminal } from 'lucide-react';
 import ParticlePortrait from './ParticlePortrait';
 import Reveal from './Reveal';
+import { handleSpotlightMove } from '../utils/spotlight';
 
 function AnimatedStatValue({ value }) {
   const isNumeric = /^\d+$/.test(String(value).trim());
@@ -64,8 +65,11 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
             <Reveal immediate delay={90} className="space-y-4">
               <h1 className="font-display text-3xl font-bold tracking-tight text-slate-100 sm:text-5xl lg:text-[3.1rem] lg:leading-[1.08]">
                 {personal.headline || 'Backend & Full-Stack Developer'}
-                <span className="block text-blue-400">
-                  {personal.subheadline || 'Computer Engineering Student'}
+                <span className="mt-1 block">
+                  <span className="gradient-text-animated">
+                    {personal.subheadline || 'Computer Engineering Student'}
+                  </span>
+                  <span className="cursor-blink ml-1 inline-block font-mono text-sky-400">_</span>
                 </span>
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -77,7 +81,7 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
             <Reveal immediate delay={180} className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_10px_28px_-6px_rgba(37,99,235,0.6)]"
+                className="btn-shimmer group inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_10px_28px_-6px_rgba(37,99,235,0.65)]"
               >
                 <span>View Projects</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -122,7 +126,8 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
               {(stats || []).map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-xl border border-slate-800/90 bg-[#11151E]/90 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/45 hover:shadow-[0_10px_28px_-10px_rgba(59,130,246,0.32)]"
+                  onMouseMove={handleSpotlightMove}
+                  className="spotlight-card rounded-xl border border-slate-800/90 bg-[#11151E]/90 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/45 hover:shadow-[0_10px_28px_-10px_rgba(59,130,246,0.32)]"
                 >
                   <div className="font-display text-xl font-bold text-slate-100">
                     <AnimatedStatValue value={item.value} />
@@ -148,8 +153,25 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
                 <span>{personal.name}</span>
                 <span className="text-slate-500">{personal.location || 'India'}</span>
               </div>
+              <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-slate-800/70 pt-2.5 font-mono text-[10px] text-slate-400">
+                <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">Python</span>
+                <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">FastAPI / Flask</span>
+                <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">PostgreSQL</span>
+                <span className="rounded bg-slate-900 px-2 py-0.5 text-blue-300">React</span>
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* Subtle Scroll Cue */}
+        <div className="mt-10 hidden justify-center lg:flex">
+          <a
+            href="#about"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-800/90 bg-[#11151E]/80 px-3.5 py-1.5 font-mono text-[11px] text-slate-400 transition-colors hover:border-blue-500/40 hover:text-blue-300"
+          >
+            <span>Scroll to explore</span>
+            <ArrowDown className="h-3 w-3 animate-bounce text-blue-400" />
+          </a>
         </div>
       </div>
     </section>
