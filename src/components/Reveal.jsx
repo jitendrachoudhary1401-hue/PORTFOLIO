@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * GPU-accelerated scroll-reveal wrapper using transform and opacity only.
+ * GPU-accelerated scroll & mount reveal wrapper using transform and opacity only.
  */
 export default function Reveal({ children, delay = 0, className = '', immediate = false }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(() => {
-    if (immediate) return true;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return true;
     }
@@ -14,7 +13,13 @@ export default function Reveal({ children, delay = 0, className = '', immediate 
   });
 
   useEffect(() => {
-    if (immediate || visible) return undefined;
+    if (visible) return undefined;
+
+    if (immediate) {
+      const raf = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
     const node = ref.current;
     if (!node || typeof IntersectionObserver === 'undefined') {
       setVisible(true);
@@ -28,7 +33,7 @@ export default function Reveal({ children, delay = 0, className = '', immediate 
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(node);
@@ -38,9 +43,13 @@ export default function Reveal({ children, delay = 0, className = '', immediate 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-[transform,opacity] duration-500 ease-out will-change-[transform,opacity] ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+      style={{
+        transitionDelay: `${delay}ms`,
+        transitionDuration: '600ms',
+        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
+      className={`transition-[transform,opacity] will-change-[transform,opacity] ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
       } ${className}`}
     >
       {children}

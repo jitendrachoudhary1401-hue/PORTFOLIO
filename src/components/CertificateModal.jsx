@@ -33,7 +33,7 @@ export default function CertificateModal({ certificate, onClose }) {
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
     >
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col space-y-4 rounded-2xl border border-slate-800 bg-[#11151E] p-4 shadow-2xl sm:p-6">
+      <div className="animate-modal-in flex max-h-[92vh] w-full max-w-4xl flex-col space-y-4 rounded-2xl border border-slate-800 bg-[#11151E] p-4 shadow-2xl sm:p-6">
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="min-w-0 pr-4">
             <h3

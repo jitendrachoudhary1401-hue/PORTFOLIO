@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Ambient full-screen HTML5 Canvas particle field with subtle connecting lines
- * and cursor proximity highlight. Renders ~72 particles on desktop and ~25 on mobile.
+ * Ambient full-screen HTML5 Canvas particle field with breathing glow,
+ * faint connecting lines, and cursor proximity highlight.
  */
 export default function ParticleBackground() {
   const canvasRef = useRef(null);
@@ -24,14 +24,15 @@ export default function ParticleBackground() {
     const pointer = { x: -9999, y: -9999, active: false };
 
     const createParticles = (w, h) => {
-      const count = w < 768 ? 25 : 72;
-      return Array.from({ length: count }, () => ({
+      const count = w < 768 ? 25 : 74;
+      return Array.from({ length: count }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.42,
-        radius: 1.2 + Math.random() * 1.4,
-        alpha: 0.35 + Math.random() * 0.4,
+        vx: (Math.random() - 0.5) * 0.48,
+        vy: (Math.random() - 0.5) * 0.48,
+        radius: 1.3 + Math.random() * 1.6,
+        alpha: 0.42 + Math.random() * 0.4,
+        phase: i * 0.6,
       }));
     };
 
@@ -76,11 +77,12 @@ export default function ParticleBackground() {
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    const linkDist = width < 768 ? 105 : 130;
-    const pointerDist = 165;
+    const pointerDist = 175;
 
-    const animate = () => {
+    const animate = (now) => {
       ctx.clearRect(0, 0, width, height);
+      const t = now * 0.0018;
+      const linkDist = width < 768 ? 110 : 138;
 
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
@@ -92,41 +94,49 @@ export default function ParticleBackground() {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
-        // Subtle glow dot
+        const pulse = 0.78 + Math.sin(t + p.phase) * 0.22;
+        const dotAlpha = p.alpha * pulse;
+
+        // Soft outer halo on larger particles
+        if (p.radius > 2.0) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(59, 130, 246, ${dotAlpha * 0.14})`;
+          ctx.fill();
+        }
+
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(96, 165, 250, ${p.alpha})`;
+        ctx.fillStyle = `rgba(96, 165, 250, ${dotAlpha})`;
         ctx.fill();
 
-        // Faint connecting lines between nearby particles
         for (let j = i + 1; j < particles.length; j += 1) {
           const q = particles[j];
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const distSq = dx * dx + dy * dy;
           if (distSq < linkDist * linkDist) {
-            const opacity = (1 - Math.sqrt(distSq) / linkDist) * 0.16;
+            const opacity = (1 - Math.sqrt(distSq) / linkDist) * 0.22;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
             ctx.strokeStyle = `rgba(59, 130, 246, ${opacity})`;
-            ctx.lineWidth = 0.8;
+            ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         }
 
-        // Faint connecting lines & highlight near cursor
         if (pointer.active) {
           const dx = p.x - pointer.x;
           const dy = p.y - pointer.y;
           const distSq = dx * dx + dy * dy;
           if (distSq < pointerDist * pointerDist) {
             const dist = Math.sqrt(distSq);
-            const opacity = (1 - dist / pointerDist) * 0.34;
+            const opacity = (1 - dist / pointerDist) * 0.45;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(96, 165, 250, ${opacity})`;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${opacity})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }

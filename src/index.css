@@ -15,8 +15,41 @@
   }
 }
 
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes borderGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15), 0 18px 40px -18px rgba(37, 99, 235, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.32), 0 22px 48px -16px rgba(56, 189, 248, 0.32);
+  }
+}
+
+.animate-modal-in {
+  animation: modalEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-portrait-glow {
+  animation: borderGlow 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-modal-in,
+  .animate-portrait-glow {
+    animation: none !important;
   }
 }

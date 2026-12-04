@@ -116,7 +116,7 @@ export default function Contact({ socials }) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_10px_28px_-6px_rgba(37,99,235,0.6)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
                   <span>{submitting ? 'Sending...' : 'Send Inquiry'}</span>
@@ -141,7 +141,7 @@ export default function Contact({ socials }) {
           <div className="flex flex-col justify-center space-y-3 lg:col-span-5">
             <a
               href={`mailto:${email}`}
-              className="group flex items-center justify-between rounded-xl border border-slate-800 bg-[#0B0E14] p-4 transition-colors hover:border-blue-500/60"
+              className="group flex items-center justify-between rounded-xl border border-slate-800 bg-[#0B0E14] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/50 hover:shadow-[0_10px_28px_-12px_rgba(59,130,246,0.3)]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-blue-400">
@@ -159,7 +159,7 @@ export default function Contact({ socials }) {
               href={github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-slate-800 bg-[#0B0E14] p-4 transition-colors hover:border-blue-500/60"
+              className="group flex items-center justify-between rounded-xl border border-slate-800 bg-[#0B0E14] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/50 hover:shadow-[0_10px_28px_-12px_rgba(59,130,246,0.3)]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-200">
@@ -179,7 +179,7 @@ export default function Contact({ socials }) {
               href={linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-slate-800 bg-[#0B0E14] p-4 transition-colors hover:border-blue-500/60"
+              className="group flex items-center justify-between rounded-xl border border-slate-800 bg-[#0B0E14] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/50 hover:shadow-[0_10px_28px_-12px_rgba(59,130,246,0.3)]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-blue-400">

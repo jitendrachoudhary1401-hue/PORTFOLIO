@@ -1,6 +1,49 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, Download, Github, Linkedin, Terminal } from 'lucide-react';
 import ParticlePortrait from './ParticlePortrait';
 import Reveal from './Reveal';
+
+function AnimatedStatValue({ value }) {
+  const isNumeric = /^\d+$/.test(String(value).trim());
+  const target = isNumeric ? Number(value) : 0;
+
+  const [display, setDisplay] = useState(() => {
+    if (!isNumeric) return value;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return value;
+    }
+    return 0;
+  });
+
+  useEffect(() => {
+    if (!isNumeric) {
+      setDisplay(value);
+      return undefined;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(target);
+      return undefined;
+    }
+
+    let rafId = 0;
+    const start = performance.now();
+    const duration = 850;
+
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(target * eased));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isNumeric, target, value]);
+
+  return <>{display}</>;
+}
 
 export default function Hero({ personal, profile, stats, resume, socials }) {
   const resumeHref = encodeURI(resume?.fileUrl || '/images/Jitendra Choudhary - Resume.pdf');
@@ -9,14 +52,16 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
     <section id="top" className="border-b border-slate-800/70 py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Positioning, Pitch, CTAs, Proof Strip */}
-          <Reveal immediate className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-md border border-blue-500/25 bg-blue-500/10 px-3 py-1 font-mono text-xs text-blue-300">
-              <Terminal className="h-3.5 w-3.5" />
-              <span>{personal.role}</span>
-            </div>
+          {/* Left: Staggered Positioning, Pitch, CTAs, Proof Strip */}
+          <div className="space-y-6 lg:col-span-7">
+            <Reveal immediate delay={0}>
+              <div className="inline-flex items-center gap-2 rounded-md border border-blue-500/25 bg-blue-500/10 px-3 py-1 font-mono text-xs text-blue-300">
+                <Terminal className="h-3.5 w-3.5" />
+                <span>{personal.role}</span>
+              </div>
+            </Reveal>
 
-            <div className="space-y-4">
+            <Reveal immediate delay={90} className="space-y-4">
               <h1 className="font-display text-3xl font-bold tracking-tight text-slate-100 sm:text-5xl lg:text-[3.1rem] lg:leading-[1.08]">
                 {personal.headline || 'Backend & Full-Stack Developer'}
                 <span className="block text-blue-400">
@@ -26,16 +71,16 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
               <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 {personal.heroIntro}
               </p>
-            </div>
+            </Reveal>
 
             {/* Direct Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Reveal immediate delay={180} className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_10px_28px_-6px_rgba(37,99,235,0.6)]"
+                className="group inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_10px_28px_-6px_rgba(37,99,235,0.6)]"
               >
                 <span>View Projects</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
               <a
                 href={resumeHref}
@@ -70,28 +115,30 @@ export default function Hero({ personal, profile, stats, resume, socials }) {
                   </a>
                 )}
               </div>
-            </div>
+            </Reveal>
 
             {/* Credible Proof Strip */}
-            <div className="grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-6 sm:grid-cols-3">
+            <Reveal immediate delay={260} className="grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-6 sm:grid-cols-3">
               {(stats || []).map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-xl border border-slate-800/90 bg-[#11151E]/90 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-[0_8px_24px_-10px_rgba(59,130,246,0.3)]"
+                  className="rounded-xl border border-slate-800/90 bg-[#11151E]/90 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/45 hover:shadow-[0_10px_28px_-10px_rgba(59,130,246,0.32)]"
                 >
-                  <div className="font-display text-xl font-bold text-slate-100">{item.value}</div>
+                  <div className="font-display text-xl font-bold text-slate-100">
+                    <AnimatedStatValue value={item.value} />
+                  </div>
                   <div className="mt-0.5 text-xs font-semibold text-blue-400">{item.label}</div>
                   {item.detail && (
                     <div className="mt-1 font-mono text-[11px] text-slate-400">{item.detail}</div>
                   )}
                 </div>
               ))}
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* Right: Lightweight Non-Blocking Particle Portrait */}
           <div className="lg:col-span-5">
-            <div className="mx-auto max-w-sm rounded-2xl border border-slate-800 bg-[#11151E]/90 p-3 shadow-2xl transition-colors duration-200 hover:border-blue-500/40">
+            <div className="animate-portrait-glow mx-auto max-w-sm rounded-2xl border border-slate-800 bg-[#11151E]/90 p-3 transition-colors duration-200 hover:border-blue-500/50">
               <ParticlePortrait
                 src={profile?.photoUrl || '/images/profile.jpeg'}
                 alt={`${personal.name} portrait`}
