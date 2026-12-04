@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import defaultPortfolio from './data/defaultPortfolio';
+import ParticleBackground from './components/ParticleBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -32,8 +33,10 @@ export default function App() {
   const socials = data.socials || {};
 
   return (
-    <div className="min-h-screen bg-[#090B10] font-sans text-slate-100 antialiased">
-      <Navbar
+    <div className="relative min-h-screen bg-[#090B10] font-sans text-slate-100 antialiased">
+      <ParticleBackground />
+      <div className="relative z-10">
+        <Navbar
         name={personal.name || 'Jitendra Choudhary'}
         resumeUrl={data.resume?.fileUrl}
         availability={personal.availability}
@@ -97,6 +100,7 @@ export default function App() {
         certificate={selectedCert}
         onClose={() => setSelectedCert(null)}
       />
+      </div>
     </div>
   );
 }

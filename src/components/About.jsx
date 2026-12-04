@@ -1,4 +1,5 @@
 import { GraduationCap } from 'lucide-react';
+import Reveal from './Reveal';
 
 export default function About({ personal, education }) {
   const publishedEducation = (education || [])
@@ -8,7 +9,7 @@ export default function About({ personal, education }) {
   return (
     <section id="about" className="border-b border-slate-800/70 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* About Summary */}
           <div className="space-y-4 lg:col-span-6">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-400">
@@ -37,7 +38,7 @@ export default function About({ personal, education }) {
               {publishedEducation.map((edu) => (
                 <div
                   key={`${edu.institution}-${edu.startYear}`}
-                  className="rounded-xl border border-slate-800 bg-[#11151E] p-4"
+                  className="rounded-xl border border-slate-800 bg-[#11151E]/90 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-[0_10px_28px_-12px_rgba(59,130,246,0.28)]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-sm font-bold text-slate-100 sm:text-base">
@@ -60,7 +61,7 @@ export default function About({ personal, education }) {
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Github, Linkedin, Mail, Send } from 'lucide-react';
+import Reveal from './Reveal';
 
 const WEB3FORMS_ACCESS_KEY = 'e50b96a7-c580-4afb-938d-0654d3a5af56';
 
@@ -47,7 +48,8 @@ export default function Contact({ socials }) {
   return (
     <section id="contact" className="py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 rounded-2xl border border-slate-800 bg-[#11151E] p-6 sm:p-10 lg:grid-cols-12">
+        <Reveal>
+          <div className="grid grid-cols-1 gap-10 rounded-2xl border border-slate-800 bg-[#11151E]/90 p-6 transition-colors duration-200 hover:border-blue-500/35 sm:p-10 lg:grid-cols-12">
           {/* Left: Inquiry Form */}
           <div className="space-y-6 lg:col-span-7">
             <div>
@@ -193,7 +195,8 @@ export default function Contact({ socials }) {
               <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-blue-400" />
             </a>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
