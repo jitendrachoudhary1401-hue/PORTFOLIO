@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
-import Reveal from './Reveal';
 import { handleMagneticLeave, handleMagneticMove, handleSpotlightMove } from '../utils/spotlight';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const WEB3FORMS_ACCESS_KEY = 'e50b96a7-c580-4afb-938d-0654d3a5af56';
 
 export default function Contact({ socials }) {
+  const sectionRef = useRef(null);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
@@ -13,6 +17,47 @@ export default function Contact({ socials }) {
   const email = socials?.email || 'jitendrachoudhary1401@gmail.com';
   const github = socials?.github || 'https://github.com/jitendrachoudhary1401-hue';
   const linkedin = socials?.linkedin || 'https://www.linkedin.com/in/jitendra-choudhary-dev';
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !sectionRef.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      tl.fromTo(
+        '[data-contact-line]',
+        { yPercent: 110, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.78,
+          stagger: 0.12,
+          ease: 'power4.out',
+          clearProps: 'transform,opacity',
+        }
+      ).fromTo(
+        '[data-contact-panel]',
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        },
+        '-=0.45'
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleCopyEmail = async (e) => {
     e.preventDefault();
@@ -60,196 +105,206 @@ export default function Contact({ socials }) {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24">
+    <section id="contact" ref={sectionRef} className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div
-            data-tilt="off"
-            onMouseMove={handleSpotlightMove}
-            className="editorial-panel editorial-frame spotlight-card grid grid-cols-1 gap-10 rounded-2xl p-6 sm:p-10 lg:grid-cols-12"
-          >
-            {/* Left: Editorial Closing Statement + Contact Form */}
-            <div className="space-y-6 lg:col-span-7">
-              <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-cyan-400">
-                  05 // Contact
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-                  Let&apos;s Build Reliable Systems Together
-                </h2>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Open to Software Engineering, Backend, and Full-Stack internships, hackathon collaborations, or technical inquiries.
-                </p>
-              </div>
+        {/* Oversized Closing Typography */}
+        <div className="mb-10 space-y-2">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-cyan-400">
+            05 // Contact
+          </p>
+          <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tighter text-slate-900 dark:text-white sm:text-6xl lg:text-[5.25rem]">
+            <span className="block overflow-hidden pb-1">
+              <span data-contact-line className="inline-block">
+                LET&apos;S BUILD
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <span data-contact-line className="gradient-text-animated inline-block">
+                RELIABLE SYSTEMS.
+              </span>
+            </span>
+          </h2>
+        </div>
 
-              <form id="contact-form" onSubmit={handleSubmit} className="space-y-4">
-                <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-                <input type="hidden" name="subject" value="New Portfolio Inquiry - Jitendra Choudhary" />
-                <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+        <div
+          data-contact-panel
+          data-tilt="off"
+          onMouseMove={handleSpotlightMove}
+          className="editorial-panel editorial-frame spotlight-card grid grid-cols-1 gap-10 rounded-2xl p-6 sm:p-10 lg:grid-cols-12"
+        >
+          {/* Left: Contact Form */}
+          <div className="space-y-6 lg:col-span-7">
+            <p className="max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+              Open to Software Engineering, Backend, and Full-Stack internships, hackathon collaborations, or technical inquiries.
+            </p>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
-                    >
-                      Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      name="name"
-                      required
-                      placeholder="Your Name"
-                      className="editorial-inset w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-cyan-400 dark:focus:ring-cyan-400"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
-                    >
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      name="email"
-                      required
-                      placeholder="you@company.com"
-                      className="editorial-inset w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-cyan-400 dark:focus:ring-cyan-400"
-                    />
-                  </div>
-                </div>
+            <form id="contact-form" onSubmit={handleSubmit} className="space-y-4">
+              <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+              <input type="hidden" name="subject" value="New Portfolio Inquiry - Jitendra Choudhary" />
+              <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
 
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
-                    htmlFor="contact-message"
+                    htmlFor="contact-name"
                     className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
                   >
-                    Message
+                    Name
                   </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={4}
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
                     required
-                    placeholder="Share details about the role, project, or collaboration..."
+                    placeholder="Your Name"
                     className="editorial-inset w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-cyan-400 dark:focus:ring-cyan-400"
                   />
                 </div>
-
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    onMouseMove={handleMagneticMove}
-                    onMouseLeave={handleMagneticLeave}
-                    className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-[0_12px_28px_-8px_rgba(37,99,235,0.55)] transition-all duration-200 hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
                   >
-                    <Send className="h-3.5 w-3.5" />
-                    <span>{submitting ? 'Sending...' : 'Send Message'}</span>
-                  </button>
-
-                  {status.message && (
-                    <p
-                      id="form-status"
-                      role="status"
-                      className={`font-mono text-xs font-medium ${
-                        status.type === 'success'
-                          ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-rose-600 dark:text-rose-400'
-                      }`}
-                    >
-                      {status.message}
-                    </p>
-                  )}
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="you@company.com"
+                    className="editorial-inset w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-cyan-400 dark:focus:ring-cyan-400"
+                  />
                 </div>
-              </form>
-            </div>
-
-            {/* Right: Direct Contact Channels */}
-            <div className="flex flex-col justify-center space-y-3.5 lg:col-span-5">
-              <div className="editorial-inset group flex items-center justify-between gap-2 rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/60">
-                <a href={`mailto:${email}`} className="flex min-w-0 flex-1 items-center gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-600/20 bg-blue-600/10 text-blue-700 transition-transform duration-200 group-hover:scale-105 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
-                    <Mail className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                      Email
-                    </div>
-                    <div className="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
-                      {email}
-                    </div>
-                  </div>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                  className="editorial-panel inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-semibold text-slate-700 transition-colors hover:text-blue-700 dark:text-slate-300 dark:hover:text-cyan-300"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
               </div>
 
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-inset group flex items-center justify-between rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/60"
-              >
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-600/20 bg-blue-600/10 text-slate-800 transition-transform duration-200 group-hover:scale-105 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-slate-200">
-                    <Github className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                      GitHub
-                    </div>
-                    <div className="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
-                      {github.replace(/^https?:\/\//, '')}
-                    </div>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-cyan-400" />
-              </a>
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  required
+                  placeholder="Share details about the role, project, or collaboration..."
+                  className="editorial-inset w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-cyan-400 dark:focus:ring-cyan-400"
+                />
+              </div>
 
-              <a
-                href={linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-inset group flex items-center justify-between rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/60"
-              >
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-600/20 bg-blue-600/10 text-blue-700 transition-transform duration-200 group-hover:scale-105 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
-                    <Linkedin className="h-4 w-4" />
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  onMouseMove={handleMagneticMove}
+                  onMouseLeave={handleMagneticLeave}
+                  className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-[0_12px_28px_-8px_rgba(37,99,235,0.55)] transition-all duration-200 hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+                </button>
+
+                {status.message && (
+                  <p
+                    id="form-status"
+                    role="status"
+                    className={`font-mono text-xs font-medium ${
+                      status.type === 'success'
+                        ? 'text-emerald-700 dark:text-emerald-400'
+                        : 'text-rose-600 dark:text-rose-400'
+                    }`}
+                  >
+                    {status.message}
+                  </p>
+                )}
+              </div>
+            </form>
+          </div>
+
+          {/* Right: Direct Contact Channels */}
+          <div className="flex flex-col justify-center space-y-3.5 lg:col-span-5">
+            <div className="editorial-inset group flex items-center justify-between gap-2 rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/60">
+              <a href={`mailto:${email}`} className="flex min-w-0 flex-1 items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-600/20 bg-blue-600/10 text-blue-700 transition-transform duration-200 group-hover:scale-105 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
+                  <Mail className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                    Email
                   </div>
-                  <div className="min-w-0">
-                    <div className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                      LinkedIn
-                    </div>
-                    <div className="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
-                      {linkedin.replace(/^https?:\/\/(www\.)?/, '')}
-                    </div>
+                  <div className="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
+                    {email}
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-cyan-400" />
               </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="editorial-panel inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-semibold text-slate-700 transition-colors hover:text-blue-700 dark:text-slate-300 dark:hover:text-cyan-300"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
             </div>
+
+            <a
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-inset group flex items-center justify-between rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/60"
+            >
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-600/20 bg-blue-600/10 text-slate-800 transition-transform duration-200 group-hover:scale-105 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-slate-200">
+                  <Github className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                    GitHub
+                  </div>
+                  <div className="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
+                    {github.replace(/^https?:\/\//, '')}
+                  </div>
+                </div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-cyan-400" />
+            </a>
+
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-inset group flex items-center justify-between rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/60"
+            >
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-600/20 bg-blue-600/10 text-blue-700 transition-transform duration-200 group-hover:scale-105 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
+                  <Linkedin className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                    LinkedIn
+                  </div>
+                  <div className="truncate font-mono text-xs text-slate-600 dark:text-slate-400">
+                    {linkedin.replace(/^https?:\/\/(www\.)?/, '')}
+                  </div>
+                </div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-cyan-400" />
+            </a>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

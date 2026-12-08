@@ -24,7 +24,7 @@ const FOCUS_AREAS = [
   'React & Next.js Full-Stack Systems',
 ];
 
-function AnimatedStatValue({ value }) {
+function AnimatedStatValue({ value, ready }) {
   const isNumeric = /^\d+$/.test(String(value).trim());
   const target = isNumeric ? Number(value) : 0;
 
@@ -37,6 +37,7 @@ function AnimatedStatValue({ value }) {
   });
 
   useEffect(() => {
+    if (!ready) return undefined;
     if (!isNumeric) {
       setDisplay(value);
       return undefined;
@@ -48,7 +49,7 @@ function AnimatedStatValue({ value }) {
 
     let rafId = 0;
     const start = performance.now();
-    const duration = 850;
+    const duration = 900;
 
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
@@ -61,14 +62,15 @@ function AnimatedStatValue({ value }) {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isNumeric, target, value]);
+  }, [isNumeric, target, value, ready]);
 
   return <>{display}</>;
 }
 
-export default function Hero({ personal, profile, stats, resume, socials, ready = true }) {
+export default function Hero({ personal, profile, stats, resume, socials, ready = false }) {
   const [focusIdx, setFocusIdx] = useState(0);
   const heroRef = useRef(null);
+  const scriptStrokeRef = useRef(null);
   const resumeHref = encodeURI(resume?.fileUrl || '/images/Jitendra Choudhary - Resume.pdf');
 
   useEffect(() => {
@@ -85,14 +87,48 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.from('.hero-stagger', {
-        y: 24,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
+      const tl = gsap.timeline();
+
+      tl.fromTo(
+        '.hero-stagger',
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.085,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+
+      // Handwritten Script Draw-On (Clip-path write reveal + SVG pen underline)
+      tl.fromTo(
+        '[data-hero-script-text]',
+        { clipPath: 'inset(0 100% 0 0)', opacity: 0.85 },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          opacity: 1,
+          duration: 1.15,
+          ease: 'power2.inOut',
+          clearProps: 'clipPath,opacity',
+        },
+        '-=0.45'
+      );
+
+      if (scriptStrokeRef.current) {
+        const len = scriptStrokeRef.current.getTotalLength();
+        tl.fromTo(
+          scriptStrokeRef.current,
+          { strokeDasharray: len, strokeDashoffset: len },
+          {
+            strokeDashoffset: 0,
+            duration: 1.05,
+            ease: 'power2.inOut',
+          },
+          '-=0.95'
+        );
+      }
     }, heroRef);
 
     return () => ctx.revert();
@@ -107,8 +143,8 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left: Editorial Display Typography, Role, Intro & Verified Stats */}
-          <div className="space-y-7 lg:col-span-7">
+          {/* Left: Hero Editorial Identity & Script Draw-On */}
+          <div className="space-y-6 lg:col-span-7">
             <div className="hero-stagger flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-600/25 bg-blue-600/10 px-3 py-1 font-mono text-xs font-medium text-blue-700 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
                 <Terminal className="h-3.5 w-3.5" />
@@ -123,7 +159,32 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
               </div>
             </div>
 
-            <div className="hero-stagger space-y-4">
+            <div className="hero-stagger space-y-3">
+              {/* Script-Style Handwritten Draw-On Accent */}
+              <div className="relative inline-block pb-2">
+                <span
+                  data-hero-script-text
+                  className="inline-block font-script text-3xl font-bold tracking-wide text-blue-700 dark:text-cyan-300 sm:text-4xl"
+                >
+                  Crafting clean architecture &amp; reliable systems
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 380 14"
+                  fill="none"
+                  className="pointer-events-none absolute -bottom-0.5 left-0 h-3 w-full max-w-[340px]"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    ref={scriptStrokeRef}
+                    d="M2 10 Q 98 2, 195 8 T 376 5"
+                    stroke="var(--accent-cyan)"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+
               <h1 className="font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-[4rem] lg:leading-[1.03]">
                 <span className="block">{personal.name || 'Jitendra Choudhary'}</span>
                 <span className="mt-2 block text-2xl font-semibold sm:text-3xl lg:text-[2rem]">
@@ -140,7 +201,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
               </p>
             </div>
 
-            {/* Role Metadata Line */}
+            {/* Specialization & Availability Panels */}
             <div className="hero-stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="editorial-panel rounded-xl px-4 py-3">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
@@ -161,7 +222,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
               </div>
             </div>
 
-            {/* Magnetic CTA Controls */}
+            {/* Magnetic Action Buttons */}
             <div className="hero-stagger flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
@@ -228,7 +289,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
                   className="editorial-panel spotlight-card rounded-xl p-3.5"
                 >
                   <div className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-                    <AnimatedStatValue value={item.value} />
+                    <AnimatedStatValue value={item.value} ready={ready} />
                   </div>
                   <div className="mt-0.5 font-mono text-xs font-semibold text-blue-700 dark:text-cyan-300">
                     {item.label}
@@ -243,7 +304,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
             </div>
           </div>
 
-          {/* Right: Editorial Portrait Frame (Clean, Zero Floating Tags) */}
+          {/* Right: Supplied Cutout Portrait Frame */}
           <div className="hero-stagger relative lg:col-span-5">
             <div
               onMouseMove={handleSpotlightMove}

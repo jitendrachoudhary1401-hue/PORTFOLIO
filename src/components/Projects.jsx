@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Eye, ExternalLink, Github, Lock, Cpu, Wrench } from 'lucide-react';
-import Reveal from './Reveal';
 import MissionVisual from './MissionVisual';
 import { handleSpotlightLeave, handleSpotlightMove } from '../utils/spotlight';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PROJECT_FILTERS = [
   { id: 'all', label: 'All Projects' },
@@ -13,6 +16,7 @@ const PROJECT_FILTERS = [
 
 export default function Projects({ projects, onSelectProject }) {
   const [filter, setFilter] = useState('all');
+  const sectionRef = useRef(null);
 
   const published = (projects || [])
     .filter((p) => p.isPublished !== false)
@@ -42,14 +46,86 @@ export default function Projects({ projects, onSelectProject }) {
     return true;
   });
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !sectionRef.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray('[data-proj-card]');
+      cards.forEach((card) => {
+        const visual = card.querySelector('[data-proj-visual]');
+        const title = card.querySelector('[data-proj-title]');
+        const body = card.querySelector('[data-proj-body]');
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+
+        if (visual) {
+          tl.fromTo(
+            visual,
+            { clipPath: 'inset(10% 0% 10% 0%)', scale: 1.07, opacity: 0.75 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              scale: 1,
+              opacity: 1,
+              duration: 0.85,
+              ease: 'power3.out',
+              clearProps: 'clipPath,transform,opacity',
+            }
+          );
+        }
+
+        if (title) {
+          tl.fromTo(
+            title,
+            { yPercent: 105, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.6,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            '-=0.55'
+          );
+        }
+
+        if (body) {
+          tl.fromTo(
+            body,
+            { y: 14, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            },
+            '-=0.4'
+          );
+        }
+      });
+
+      ScrollTrigger.refresh();
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [filter, visible.length]);
+
   return (
     <section
       id="projects"
+      ref={sectionRef}
       style={{ borderColor: 'var(--border-subtle)' }}
       className="border-b py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-cyan-400">
               02 // Projects
@@ -80,7 +156,7 @@ export default function Projects({ projects, onSelectProject }) {
               );
             })}
           </div>
-        </Reveal>
+        </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {visible.map((proj, idx) => {
@@ -90,50 +166,59 @@ export default function Projects({ projects, onSelectProject }) {
             const isLead = visible.length % 2 === 1 && idx === 0;
 
             return (
-              <Reveal
+              <article
                 key={`${filter}-${proj.id || title}`}
-                delay={idx * 65}
-                className={isLead ? 'lg:col-span-2' : ''}
+                data-proj-card
+                onMouseMove={handleSpotlightMove}
+                onMouseLeave={handleSpotlightLeave}
+                className={`editorial-panel editorial-frame spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6 ${
+                  isLead ? 'lg:col-span-2 lg:grid lg:grid-cols-12 lg:gap-8' : ''
+                }`}
               >
-                <article
-                  onMouseMove={handleSpotlightMove}
-                  onMouseLeave={handleSpotlightLeave}
-                  className={`editorial-panel editorial-frame spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6 ${
-                    isLead ? 'lg:grid lg:grid-cols-12 lg:gap-7' : ''
-                  }`}
-                >
-                  <div className={`flex flex-col justify-between space-y-4 ${isLead ? 'lg:col-span-7' : ''}`}>
-                    <div className="space-y-3.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-cyan-400">
-                          {String(idx + 1).padStart(2, '0')} · {proj.category || 'SYSTEM'}
-                        </span>
-                        {proj.liveUrl ? (
-                          <span className="rounded-md border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-300">
-                            Live
-                          </span>
-                        ) : (
-                          <span className="rounded-md border border-blue-600/25 bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-blue-700 dark:border-cyan-400/30 dark:text-cyan-300">
-                            Build Ready
-                          </span>
-                        )}
-                      </div>
+                {/* Prominent Cinematic Visual for Stacked Cards */}
+                {!isLead && (
+                  <div data-proj-visual className="mb-4 overflow-hidden rounded-xl">
+                    <MissionVisual project={proj} />
+                  </div>
+                )}
 
-                      <div>
-                        <h3 className="font-display text-xl font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-cyan-300 sm:text-2xl">
+                <div className={`flex flex-col justify-between space-y-4 ${isLead ? 'lg:col-span-6' : ''}`}>
+                  <div className="space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-cyan-400">
+                        {String(idx + 1).padStart(2, '0')} · {proj.category || 'SYSTEM'}
+                      </span>
+                      {proj.liveUrl ? (
+                        <span className="rounded-md border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-300">
+                          Live
+                        </span>
+                      ) : (
+                        <span className="rounded-md border border-blue-600/25 bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-blue-700 dark:border-cyan-400/30 dark:text-cyan-300">
+                          Build Ready
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
+                      <div className="overflow-hidden">
+                        <h3
+                          data-proj-title
+                          className="font-display text-xl font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-cyan-300 sm:text-2xl"
+                        >
                           {title}
                         </h3>
-                        {proj.subtitle && (
-                          <p className="mt-0.5 font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
-                            {proj.subtitle}
-                          </p>
-                        )}
-                        <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                          {outcome}
-                        </p>
                       </div>
+                      {proj.subtitle && (
+                        <p className="mt-0.5 font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
+                          {proj.subtitle}
+                        </p>
+                      )}
+                    </div>
 
-                      {!isLead && <MissionVisual project={proj} />}
+                    <div data-proj-body className="space-y-3.5">
+                      <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                        {outcome}
+                      </p>
 
                       <div className="flex flex-wrap gap-1.5">
                         {techs.map((tech) => (
@@ -169,58 +254,61 @@ export default function Projects({ projects, onSelectProject }) {
                         )}
                       </div>
                     </div>
-
-                    <div
-                      style={{ borderColor: 'var(--border-subtle)' }}
-                      className="flex flex-wrap items-center gap-2.5 border-t pt-4 font-mono text-xs"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject?.(proj)}
-                        className="btn-shimmer inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>View Details</span>
-                      </button>
-
-                      {proj.liveUrl && (
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 dark:text-cyan-300"
-                        >
-                          <span>Live Demo</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-
-                      {proj.githubUrl ? (
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-medium text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:text-blue-700 dark:text-slate-200 dark:hover:text-cyan-300"
-                        >
-                          <Github className="h-3.5 w-3.5" />
-                          <span>GitHub</span>
-                        </a>
-                      ) : (
-                        <span className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-slate-500 dark:text-slate-400">
-                          <Lock className="h-3.5 w-3.5" />
-                          <span>{proj.repoNote || 'Private Repo'}</span>
-                        </span>
-                      )}
-                    </div>
                   </div>
 
-                  {isLead && (
-                    <div className="mt-5 flex items-center lg:col-span-5 lg:mt-0">
+                  <div
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                    className="flex flex-wrap items-center gap-2.5 border-t pt-4 font-mono text-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject?.(proj)}
+                      className="btn-shimmer inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>View Details</span>
+                    </button>
+
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 dark:text-cyan-300"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+
+                    {proj.githubUrl ? (
+                      <a
+                        href={proj.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-medium text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:text-blue-700 dark:text-slate-200 dark:hover:text-cyan-300"
+                      >
+                        <Github className="h-3.5 w-3.5" />
+                        <span>GitHub</span>
+                      </a>
+                    ) : (
+                      <span className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-slate-500 dark:text-slate-400">
+                        <Lock className="h-3.5 w-3.5" />
+                        <span>{proj.repoNote || 'Private Repo'}</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Prominent Side Visual for Lead Card */}
+                {isLead && (
+                  <div className="mt-5 flex items-center lg:col-span-6 lg:mt-0">
+                    <div data-proj-visual className="w-full overflow-hidden rounded-xl">
                       <MissionVisual project={proj} className="w-full" />
                     </div>
-                  )}
-                </article>
-              </Reveal>
+                  </div>
+                )}
+              </article>
             );
           })}
         </div>

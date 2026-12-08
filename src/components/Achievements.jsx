@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Award, ExternalLink, Trophy } from 'lucide-react';
-import Reveal from './Reveal';
 import { handleSpotlightLeave, handleSpotlightMove } from '../utils/spotlight';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CERT_FILTERS = [
   { id: 'all', label: 'All Credentials' },
@@ -11,6 +14,7 @@ const CERT_FILTERS = [
 
 export default function Achievements({ certificates, onSelectCertificate }) {
   const [filter, setFilter] = useState('all');
+  const sectionRef = useRef(null);
 
   const items = (certificates || [])
     .filter((c) => c.isPublished !== false)
@@ -22,14 +26,57 @@ export default function Achievements({ certificates, onSelectCertificate }) {
     return true;
   });
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !sectionRef.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      tl.fromTo(
+        '[data-ach-rail]',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      ).fromTo(
+        '[data-ach-card]',
+        { x: 64, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        },
+        '-=0.5'
+      );
+
+      ScrollTrigger.refresh();
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [filter, visible.length]);
+
   return (
     <section
       id="achievements"
+      ref={sectionRef}
       style={{ borderColor: 'var(--border-subtle)' }}
-      className="border-b py-16 sm:py-24"
+      className="overflow-hidden border-b py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-cyan-400">
               04 // Achievements &amp; Credentials
@@ -60,82 +107,90 @@ export default function Achievements({ certificates, onSelectCertificate }) {
               );
             })}
           </div>
-        </Reveal>
+        </div>
+
+        {/* Horizontal Editorial Rail */}
+        <div className="mb-6 h-[2px] w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800/80">
+          <div
+            data-ach-rail
+            className="h-full w-full origin-left bg-gradient-to-r from-blue-600 via-cyan-400 to-sky-400"
+          />
+        </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((cert, idx) => {
+          {visible.map((cert) => {
             const imgSrc = cert.imageUrl || cert.fileUrl || '';
             const isHighSignal = cert.tier === 'high';
 
             return (
-              <Reveal key={`${filter}-${cert.id || cert.title}`} delay={idx * 60}>
-                <div
-                  onMouseMove={handleSpotlightMove}
-                  onMouseLeave={handleSpotlightLeave}
-                  className="editorial-panel editorial-frame spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5"
-                >
-                  <div className="space-y-3.5">
-                    <div className="flex items-center justify-between font-mono text-[10px]">
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold uppercase ${
-                          isHighSignal
-                            ? 'border border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                            : 'editorial-inset text-slate-600 dark:text-slate-300'
-                        }`}
-                      >
-                        {isHighSignal ? <Trophy className="h-3 w-3" /> : <Award className="h-3 w-3" />}
-                        <span>{cert.badge || 'CREDENTIAL'}</span>
-                      </span>
-                      <span className="text-slate-600 dark:text-slate-400">{cert.date}</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectCertificate(cert)}
-                      className="group/thumb relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-blue-600/20 bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-cyan-400/20 dark:bg-slate-950"
+              <div
+                key={`${filter}-${cert.id || cert.title}`}
+                data-ach-card
+                onMouseMove={handleSpotlightMove}
+                onMouseLeave={handleSpotlightLeave}
+                className="editorial-panel editorial-frame spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5"
+              >
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between font-mono text-[10px]">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold uppercase ${
+                        isHighSignal
+                          ? 'border border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                          : 'editorial-inset text-slate-600 dark:text-slate-300'
+                      }`}
                     >
-                      <img
-                        src={encodeURI(imgSrc)}
-                        alt={cert.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center bg-slate-950/55 opacity-0 transition-opacity duration-200 group-hover/thumb:opacity-100">
-                        <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/50 bg-slate-950/90 px-3 py-1 font-mono text-[11px] font-medium text-cyan-300">
-                          <span>Inspect</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </button>
-
-                    <div>
-                      <h3 className="font-display text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
-                        {cert.title}
-                      </h3>
-                      <div className="mt-1 font-mono text-xs font-semibold text-blue-700 dark:text-cyan-400">
-                        {cert.issuer}
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                        {cert.description}
-                      </p>
-                    </div>
+                      {isHighSignal ? <Trophy className="h-3 w-3" /> : <Award className="h-3 w-3" />}
+                      <span>{cert.badge || 'CREDENTIAL'}</span>
+                    </span>
+                    <span className="text-slate-600 dark:text-slate-400">{cert.date}</span>
                   </div>
 
-                  <div
-                    style={{ borderColor: 'var(--border-subtle)' }}
-                    className="mt-4 border-t pt-3"
+                  <button
+                    type="button"
+                    onClick={() => onSelectCertificate(cert)}
+                    className="group/thumb relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-blue-600/20 bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-cyan-400/20 dark:bg-slate-950"
                   >
-                    <button
-                      type="button"
-                      onClick={() => onSelectCertificate(cert)}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-blue-700 transition-colors hover:text-blue-500 dark:text-cyan-400 dark:hover:text-cyan-300"
-                    >
-                      <span>Preview Credential</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </button>
+                    <img
+                      src={encodeURI(imgSrc)}
+                      alt={cert.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-slate-950/55 opacity-0 transition-opacity duration-200 group-hover/thumb:opacity-100">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/50 bg-slate-950/90 px-3 py-1 font-mono text-[11px] font-medium text-cyan-300">
+                        <span>Inspect</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </span>
+                    </div>
+                  </button>
+
+                  <div>
+                    <h3 className="font-display text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
+                      {cert.title}
+                    </h3>
+                    <div className="mt-1 font-mono text-xs font-semibold text-blue-700 dark:text-cyan-400">
+                      {cert.issuer}
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                      {cert.description}
+                    </p>
                   </div>
                 </div>
-              </Reveal>
+
+                <div
+                  style={{ borderColor: 'var(--border-subtle)' }}
+                  className="mt-4 border-t pt-3"
+                >
+                  <button
+                    type="button"
+                    onClick={() => onSelectCertificate(cert)}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-blue-700 transition-colors hover:text-blue-500 dark:text-cyan-400 dark:hover:text-cyan-300"
+                  >
+                    <span>Preview Credential</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
             );
           })}
         </div>

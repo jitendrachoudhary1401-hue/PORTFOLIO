@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUp } from 'lucide-react';
 import defaultPortfolio from './data/defaultPortfolio';
 import { useTheme } from './context/ThemeContext';
@@ -14,9 +16,12 @@ import Achievements from './components/Achievements';
 import CertificateModal from './components/CertificateModal';
 import Contact from './components/Contact';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function App() {
   const { theme } = useTheme();
   const [data, setData] = useState(defaultPortfolio);
+  const [dataReady, setDataReady] = useState(false);
   const [selectedCert, setSelectedCert] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -24,6 +29,9 @@ export default function App() {
 
   const handleIntroComplete = useCallback(() => {
     setIntroReady(true);
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
   }, []);
 
   useEffect(() => {
@@ -41,7 +49,10 @@ export default function App() {
           setData(remote);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (active) setDataReady(true);
+      });
     return () => {
       active = false;
     };
@@ -57,6 +68,7 @@ export default function App() {
         photoSrc={data.profile?.photoUrl || '/images/profile-cutout.png'}
         name={personal.name || 'Jitendra Choudhary'}
         title={personal.role || 'Backend & Full-Stack Developer'}
+        dataReady={dataReady}
         onComplete={handleIntroComplete}
       />
 
