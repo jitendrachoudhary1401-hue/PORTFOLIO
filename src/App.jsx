@@ -2,8 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import defaultPortfolio from './data/defaultPortfolio';
 import { useTheme } from './context/ThemeContext';
-import BootSequence from './components/BootSequence';
-import ThreeEnvironment from './components/ThreeEnvironment';
+import IntroLoader from './components/IntroLoader';
 import ParticleBackground from './components/ParticleBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -21,10 +20,10 @@ export default function App() {
   const [selectedCert, setSelectedCert] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [bootReady, setBootReady] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
 
-  const handleBootComplete = useCallback(() => {
-    setBootReady(true);
+  const handleIntroComplete = useCallback(() => {
+    setIntroReady(true);
   }, []);
 
   useEffect(() => {
@@ -54,31 +53,38 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip font-sans transition-colors duration-300">
-      <BootSequence onComplete={handleBootComplete} />
+      <IntroLoader
+        photoSrc={data.profile?.photoUrl || '/images/profile-cutout.png'}
+        name={personal.name || 'Jitendra Choudhary'}
+        title={personal.role || 'Backend & Full-Stack Developer'}
+        onComplete={handleIntroComplete}
+      />
 
-      {/* Technical Blueprint Grid Overlay */}
-      <div aria-hidden="true" className="hud-grid-bg pointer-events-none fixed inset-0 z-0" />
+      {/* Architectural Grid Layer */}
+      <div aria-hidden="true" className="editorial-grid pointer-events-none fixed inset-0 z-0" />
 
-      {/* Theme-Specific Atmospheric Glow Orbs */}
+      {/* Subtle Theme-Specific Atmospheric Glow */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
           className={`animate-aurora-a absolute -left-36 -top-36 h-[34rem] w-[34rem] rounded-full blur-[125px] transition-colors duration-500 ${
-            isDark ? 'bg-blue-600/18' : 'bg-blue-400/20'
+            isDark ? 'bg-blue-600/16' : 'bg-blue-400/18'
           }`}
         />
         <div
           className={`animate-aurora-b absolute -bottom-40 right-[-8%] h-[36rem] w-[36rem] rounded-full blur-[135px] transition-colors duration-500 ${
-            isDark ? 'bg-violet-600/14' : 'bg-sky-400/20'
+            isDark ? 'bg-cyan-500/12' : 'bg-cyan-400/16'
           }`}
         />
       </div>
 
-      {/* Interactive 3D & Particle Layers */}
-      <ThreeEnvironment />
       <ParticleBackground />
 
       <div className="relative z-10">
-        <Navbar resumeUrl={data.resume?.fileUrl} />
+        <Navbar
+          name={personal.name}
+          availability={personal.availability}
+          resumeUrl={data.resume?.fileUrl}
+        />
 
         <main>
           <Hero
@@ -87,7 +93,7 @@ export default function App() {
             stats={data.stats}
             resume={data.resume}
             socials={socials}
-            ready={bootReady}
+            ready={introReady}
           />
           <About personal={personal} education={data.education} />
           <Projects
@@ -108,11 +114,11 @@ export default function App() {
         >
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 font-mono text-xs text-slate-600 dark:text-slate-400 sm:flex-row sm:px-6 lg:px-8">
             <div>
-              <span className="font-hud font-bold text-slate-900 dark:text-slate-100">
-                JITENDRA.exe
+              <span className="font-display font-bold text-slate-900 dark:text-slate-100">
+                {personal.name}
               </span>
               <span className="mx-2 opacity-50">·</span>
-              <span>{personal.name} · Backend &amp; Full-Stack Developer</span>
+              <span>Backend &amp; Full-Stack Developer</span>
             </div>
             <div className="flex items-center gap-5">
               {socials.github && (
@@ -120,7 +126,7 @@ export default function App() {
                   href={socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition-colors hover:text-blue-600 dark:hover:text-cyan-400"
                 >
                   GitHub
                 </a>
@@ -130,14 +136,14 @@ export default function App() {
                   href={socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition-colors hover:text-blue-600 dark:hover:text-cyan-400"
                 >
                   LinkedIn
                 </a>
               )}
               <a
                 href="#top"
-                className="font-semibold text-blue-700 hover:underline dark:text-sky-400"
+                className="font-semibold text-blue-700 hover:underline dark:text-cyan-400"
               >
                 Back to Top ↑
               </a>
@@ -159,7 +165,7 @@ export default function App() {
         <a
           href="#top"
           aria-label="Scroll back to top"
-          className={`hud-panel fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full text-blue-700 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-600 hover:text-white dark:text-sky-400 dark:hover:bg-sky-500 dark:hover:text-slate-950 ${
+          className={`editorial-panel fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full text-blue-700 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-600 hover:text-white dark:text-cyan-300 dark:hover:bg-cyan-400 dark:hover:text-slate-950 ${
             showScrollTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
           }`}
         >

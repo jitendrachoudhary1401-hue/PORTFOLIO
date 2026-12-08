@@ -4,7 +4,7 @@ import Reveal from './Reveal';
 import { handleSpotlightLeave, handleSpotlightMove } from '../utils/spotlight';
 
 const CERT_FILTERS = [
-  { id: 'all', label: 'All Trophies' },
+  { id: 'all', label: 'All Credentials' },
   { id: 'high', label: 'Awards & Hackathons' },
   { id: 'standard', label: 'Contests & Workshops' },
 ];
@@ -26,20 +26,20 @@ export default function Achievements({ certificates, onSelectCertificate }) {
     <section
       id="achievements"
       style={{ borderColor: 'var(--border-subtle)' }}
-      className="border-b py-14 sm:py-20"
+      className="border-b py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-sky-400">
-              04 // TROPHY ROOM
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-cyan-400">
+              04 // Achievements &amp; Credentials
             </p>
-            <h2 className="mt-1 font-hud text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              Collectible Achievements &amp; Credentials
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+              Ranked Wins, Hackathons &amp; Workshops
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter trophies">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter credentials">
             {CERT_FILTERS.map((tab) => {
               const active = filter === tab.id;
               return (
@@ -49,10 +49,10 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-all duration-200 ${
+                  className={`rounded-xl px-3.5 py-1.5 font-mono text-xs font-semibold transition-all duration-200 ${
                     active
-                      ? 'bg-blue-600 text-white shadow-[0_6px_18px_-4px_rgba(37,99,235,0.55)] dark:bg-sky-500 dark:text-slate-950'
-                      : 'hud-panel text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-300'
+                      ? 'bg-blue-600 text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.55)] dark:bg-cyan-400 dark:text-slate-950'
+                      : 'editorial-panel text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-cyan-300'
                   }`}
                 >
                   {tab.label}
@@ -72,15 +72,15 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                 <div
                   onMouseMove={handleSpotlightMove}
                   onMouseLeave={handleSpotlightLeave}
-                  className="hud-panel hud-corners spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5"
+                  className="editorial-panel editorial-frame spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-3.5">
                     <div className="flex items-center justify-between font-mono text-[10px]">
                       <span
                         className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold uppercase ${
                           isHighSignal
                             ? 'border border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                            : 'hud-inset text-slate-600 dark:text-slate-300'
+                            : 'editorial-inset text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         {isHighSignal ? <Trophy className="h-3 w-3" /> : <Award className="h-3 w-3" />}
@@ -92,7 +92,7 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                     <button
                       type="button"
                       onClick={() => onSelectCertificate(cert)}
-                      className="group/thumb relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-blue-600/20 bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-sky-400/20 dark:bg-slate-950"
+                      className="group/thumb relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-blue-600/20 bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-cyan-400/20 dark:bg-slate-950"
                     >
                       <img
                         src={encodeURI(imgSrc)}
@@ -101,8 +101,8 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                         className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
                       />
                       <div className="absolute inset-0 flex items-center justify-center bg-slate-950/55 opacity-0 transition-opacity duration-200 group-hover/thumb:opacity-100">
-                        <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/50 bg-slate-950/90 px-3 py-1 font-mono text-[11px] font-medium text-sky-300">
-                          <span>Inspect Trophy</span>
+                        <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/50 bg-slate-950/90 px-3 py-1 font-mono text-[11px] font-medium text-cyan-300">
+                          <span>Inspect</span>
                           <ExternalLink className="h-3 w-3" />
                         </span>
                       </div>
@@ -112,7 +112,7 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                       <h3 className="font-display text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
                         {cert.title}
                       </h3>
-                      <div className="mt-1 font-mono text-xs font-semibold text-blue-700 dark:text-sky-400">
+                      <div className="mt-1 font-mono text-xs font-semibold text-blue-700 dark:text-cyan-400">
                         {cert.issuer}
                       </div>
                       <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
@@ -128,7 +128,7 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                     <button
                       type="button"
                       onClick={() => onSelectCertificate(cert)}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-blue-700 transition-colors hover:text-blue-500 dark:text-sky-400 dark:hover:text-sky-300"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-blue-700 transition-colors hover:text-blue-500 dark:text-cyan-400 dark:hover:text-cyan-300"
                     >
                       <span>Preview Credential</span>
                       <ExternalLink className="h-3.5 w-3.5" />

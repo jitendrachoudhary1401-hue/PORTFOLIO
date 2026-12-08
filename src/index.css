@@ -6,51 +6,49 @@
   :root,
   html.dark,
   html[data-theme='dark'] {
-    --bg-base: #050814;
-    --bg-surface: rgba(11, 17, 34, 0.78);
-    --bg-panel: rgba(14, 22, 44, 0.72);
+    --bg-base: #040711;
+    --bg-surface: rgba(9, 15, 31, 0.78);
+    --bg-panel: rgba(12, 20, 41, 0.72);
     --bg-inset: rgba(6, 10, 22, 0.88);
-    --bg-nav: rgba(5, 8, 20, 0.86);
+    --bg-nav: rgba(4, 7, 17, 0.84);
     --text-primary: #f1f5f9;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
-    --accent-primary: #38bdf8;
-    --accent-secondary: #3b82f6;
-    --accent-violet: #a78bfa;
-    --border-subtle: rgba(56, 189, 248, 0.16);
-    --border-strong: rgba(56, 189, 248, 0.44);
-    --spotlight-color: rgba(56, 189, 248, 0.16);
-    --holo-sweep: rgba(147, 197, 253, 0.09);
-    --grid-line: rgba(56, 189, 248, 0.055);
-    --grid-line-alt: rgba(139, 92, 246, 0.045);
-    --card-shadow: 0 18px 42px -18px rgba(37, 99, 235, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.08);
-    --hud-glow: 0 0 24px -6px rgba(56, 189, 248, 0.35);
-    background-color: #050814;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #22d3ee;
+    --border-subtle: rgba(56, 189, 248, 0.15);
+    --border-strong: rgba(34, 211, 238, 0.42);
+    --spotlight-color: rgba(34, 211, 238, 0.14);
+    --holo-sweep: rgba(125, 211, 252, 0.08);
+    --grid-line: rgba(59, 130, 246, 0.05);
+    --grid-line-alt: rgba(34, 211, 238, 0.045);
+    --card-shadow: 0 20px 44px -20px rgba(37, 99, 235, 0.3), 0 0 0 1px rgba(56, 189, 248, 0.07);
+    --ambient-glow: 0 0 28px -8px rgba(34, 211, 238, 0.32);
+    background-color: #040711;
     color: #f1f5f9;
   }
 
   html.light,
   html[data-theme='light'] {
-    --bg-base: #f2f6fc;
-    --bg-surface: rgba(255, 255, 255, 0.84);
-    --bg-panel: rgba(248, 251, 255, 0.88);
-    --bg-inset: rgba(235, 242, 252, 0.9);
-    --bg-nav: rgba(246, 249, 255, 0.88);
+    --bg-base: #f4f7fb;
+    --bg-surface: rgba(255, 255, 255, 0.88);
+    --bg-panel: rgba(248, 250, 254, 0.92);
+    --bg-inset: rgba(236, 242, 251, 0.9);
+    --bg-nav: rgba(248, 250, 254, 0.88);
     --text-primary: #0f172a;
     --text-secondary: #334155;
     --text-muted: #52627a;
-    --accent-primary: #1d4ed8;
-    --accent-secondary: #0284c7;
-    --accent-violet: #4f46e5;
-    --border-subtle: rgba(29, 78, 216, 0.14);
-    --border-strong: rgba(29, 78, 216, 0.38);
-    --spotlight-color: rgba(37, 99, 235, 0.11);
-    --holo-sweep: rgba(37, 99, 235, 0.07);
-    --grid-line: rgba(37, 99, 235, 0.06);
-    --grid-line-alt: rgba(2, 132, 199, 0.05);
-    --card-shadow: 0 16px 38px -16px rgba(37, 99, 235, 0.16), 0 4px 12px -6px rgba(15, 23, 42, 0.06);
-    --hud-glow: 0 8px 24px -8px rgba(37, 99, 235, 0.24);
-    background-color: #f2f6fc;
+    --accent-blue: #1d4ed8;
+    --accent-cyan: #0891b2;
+    --border-subtle: rgba(29, 78, 216, 0.13);
+    --border-strong: rgba(29, 78, 216, 0.34);
+    --spotlight-color: rgba(29, 78, 216, 0.09);
+    --holo-sweep: rgba(8, 145, 178, 0.06);
+    --grid-line: rgba(29, 78, 216, 0.05);
+    --grid-line-alt: rgba(8, 145, 178, 0.04);
+    --card-shadow: 0 16px 36px -16px rgba(29, 78, 216, 0.14), 0 4px 12px -6px rgba(15, 23, 42, 0.05);
+    --ambient-glow: 0 10px 26px -10px rgba(29, 78, 216, 0.22);
+    background-color: #f4f7fb;
     color: #0f172a;
   }
 
@@ -71,69 +69,73 @@
   }
 }
 
-/* Technical Blueprint / Space Command Grid */
-.hud-grid-bg {
+/* Architectural Grid Surface */
+.editorial-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line-alt) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background-size: 56px 56px;
 }
 
-.hud-panel {
+.editorial-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--card-shadow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: background-color 0.35s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    background-color 0.35s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hud-panel:hover {
+.editorial-panel:hover {
   border-color: var(--border-strong);
 }
 
-.hud-inset {
+.editorial-inset {
   background: var(--bg-inset);
   border: 1px solid var(--border-subtle);
   transition: background-color 0.35s ease, border-color 0.25s ease;
 }
 
-/* HUD Corner Brackets */
-.hud-corners {
+/* Subtle Editorial Corner Marks */
+.editorial-frame {
   position: relative;
 }
 
-.hud-corners::before,
-.hud-corners::after {
+.editorial-frame::before,
+.editorial-frame::after {
   content: '';
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   pointer-events: none;
   z-index: 2;
   transition: border-color 0.3s ease, opacity 0.3s ease;
 }
 
-.hud-corners::before {
-  top: 8px;
-  left: 8px;
-  border-top: 1.5px solid var(--accent-primary);
-  border-left: 1.5px solid var(--accent-primary);
-  opacity: 0.55;
+.editorial-frame::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid var(--accent-cyan);
+  border-left: 1px solid var(--accent-cyan);
+  opacity: 0.45;
 }
 
-.hud-corners::after {
-  bottom: 8px;
-  right: 8px;
-  border-bottom: 1.5px solid var(--accent-violet);
-  border-right: 1.5px solid var(--accent-violet);
-  opacity: 0.55;
+.editorial-frame::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1px solid var(--accent-blue);
+  border-right: 1px solid var(--accent-blue);
+  opacity: 0.45;
 }
 
 @keyframes modalEnter {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.96);
+    transform: translateY(14px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -144,10 +146,10 @@
 @keyframes borderGlow {
   0%,
   100% {
-    box-shadow: 0 0 0 1px var(--border-subtle), var(--hud-glow);
+    box-shadow: 0 0 0 1px var(--border-subtle), var(--ambient-glow);
   }
   50% {
-    box-shadow: 0 0 0 1px var(--border-strong), 0 0 34px -6px rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 0 34px -8px rgba(34, 211, 238, 0.34);
   }
 }
 
@@ -172,23 +174,13 @@
   }
 }
 
-@keyframes floatBob {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
 @keyframes auroraDriftA {
   0%,
   100% {
     transform: translate(0px, 0px) scale(1);
   }
   50% {
-    transform: translate(45px, -30px) scale(1.08);
+    transform: translate(38px, -24px) scale(1.06);
   }
 }
 
@@ -198,7 +190,18 @@
     transform: translate(0px, 0px) scale(1);
   }
   50% {
-    transform: translate(-50px, 35px) scale(1.1);
+    transform: translate(-42px, 28px) scale(1.08);
+  }
+}
+
+@keyframes tickerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -211,109 +214,62 @@
   }
 }
 
-@keyframes tickerSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scanBeam {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.7;
-  }
-  80% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(420%);
-    opacity: 0;
-  }
-}
-
-@keyframes energyDash {
-  to {
-    stroke-dashoffset: -36;
-  }
-}
-
 .animate-modal-in {
   animation: modalEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-portrait-glow {
-  animation: borderGlow 4s ease-in-out infinite;
-}
-
-.animate-float-bob {
-  animation: floatBob 4.2s ease-in-out infinite;
-}
-
-.animate-float-bob-delayed {
-  animation: floatBob 5s ease-in-out 1.2s infinite;
+  animation: borderGlow 4.5s ease-in-out infinite;
 }
 
 .animate-aurora-a {
-  animation: auroraDriftA 15s ease-in-out infinite;
+  animation: auroraDriftA 16s ease-in-out infinite;
 }
 
 .animate-aurora-b {
-  animation: auroraDriftB 18s ease-in-out infinite;
-}
-
-.animate-spin-slow {
-  animation: spinSlow 12s linear infinite;
+  animation: auroraDriftB 19s ease-in-out infinite;
 }
 
 .animate-ticker {
   animation: tickerSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.animate-scan-beam {
-  animation: scanBeam 2.6s ease-in-out infinite;
-}
-
-.animate-energy-dash {
-  stroke-dasharray: 6 6;
-  animation: energyDash 1.4s linear infinite;
+.animate-spin-slow {
+  animation: spinSlow 14s linear infinite;
 }
 
 html.dark .gradient-text-animated {
-  background: linear-gradient(90deg, #60a5fa, #38bdf8, #a78bfa, #60a5fa);
+  background: linear-gradient(90deg, #60a5fa, #22d3ee, #38bdf8, #60a5fa);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradientShift 5s ease infinite;
+  animation: gradientShift 5.5s ease infinite;
 }
 
 html.light .gradient-text-animated {
-  background: linear-gradient(90deg, #1d4ed8, #0284c7, #4f46e5, #1d4ed8);
+  background: linear-gradient(90deg, #1d4ed8, #0891b2, #0284c7, #1d4ed8);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradientShift 5s ease infinite;
+  animation: gradientShift 5.5s ease infinite;
 }
 
 .cursor-blink {
   animation: blinkCursor 1.05s steps(2, start) infinite;
 }
 
-/* Cursor-tracked Spotlight + Holographic Diagonal Sweep + 3D Tilt */
+/* Cursor-tracked Spotlight + Restrained Sheen */
 .spotlight-card {
   position: relative;
   overflow: hidden;
   transform-style: preserve-3d;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.35s ease;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.35s ease;
 }
 
 .spotlight-card::before {
@@ -337,16 +293,11 @@ html.light .gradient-text-animated {
   position: absolute;
   top: -60%;
   left: -130%;
-  width: 60%;
+  width: 55%;
   height: 220%;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    var(--holo-sweep) 50%,
-    transparent 80%
-  );
+  background: linear-gradient(110deg, transparent 20%, var(--holo-sweep) 50%, transparent 80%);
   transform: rotate(18deg);
-  transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
   z-index: 0;
 }
@@ -364,7 +315,6 @@ html.light .gradient-text-animated {
   z-index: 1;
 }
 
-/* Primary CTA Sheen Sweep */
 .btn-shimmer {
   position: relative;
   overflow: hidden;
@@ -375,14 +325,9 @@ html.light .gradient-text-animated {
   position: absolute;
   top: -50%;
   left: -110%;
-  width: 55%;
+  width: 50%;
   height: 200%;
-  background: linear-gradient(
-    110deg,
-    transparent 15%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 85%
-  );
+  background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.26) 50%, transparent 85%);
   transform: rotate(15deg);
   transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -398,14 +343,10 @@ html.light .gradient-text-animated {
   }
   .animate-modal-in,
   .animate-portrait-glow,
-  .animate-float-bob,
-  .animate-float-bob-delayed,
   .animate-aurora-a,
   .animate-aurora-b,
-  .animate-spin-slow,
   .animate-ticker,
-  .animate-scan-beam,
-  .animate-energy-dash,
+  .animate-spin-slow,
   .gradient-text-animated,
   .cursor-blink {
     animation: none !important;

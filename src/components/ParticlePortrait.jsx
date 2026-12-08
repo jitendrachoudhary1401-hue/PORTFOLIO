@@ -95,7 +95,6 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
           const a = data[idx + 3];
 
           if (a < 128) continue;
-          if (r < 18 && g < 18 && b < 18) continue;
 
           candidates.push({
             tx: (px / sampleW) * w,
@@ -191,7 +190,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-slate-200 dark:bg-slate-900 ${className}`}
+      className={`relative overflow-hidden bg-gradient-to-b from-slate-100 via-blue-50/70 to-slate-200/80 dark:from-[#0a152e] dark:via-[#070f23] dark:to-[#040711] ${className}`}
     >
       {!imgError ? (
         <img
@@ -207,7 +206,7 @@ export default function ParticlePortrait({ src, alt, className = '' }) {
           }`}
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-slate-200 font-hud text-3xl font-bold text-slate-700 dark:bg-slate-900 dark:text-slate-300">
+        <div className="flex h-full w-full items-center justify-center bg-slate-200 font-display text-3xl font-bold text-slate-700 dark:bg-slate-900 dark:text-slate-300">
           JC
         </div>
       )}

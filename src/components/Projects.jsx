@@ -5,7 +5,7 @@ import MissionVisual from './MissionVisual';
 import { handleSpotlightLeave, handleSpotlightMove } from '../utils/spotlight';
 
 const PROJECT_FILTERS = [
-  { id: 'all', label: 'All Missions' },
+  { id: 'all', label: 'All Projects' },
   { id: 'live', label: 'Live Deployed' },
   { id: 'backend-ai', label: 'Backend & AI' },
   { id: 'ml', label: 'ML & Data' },
@@ -46,20 +46,20 @@ export default function Projects({ projects, onSelectProject }) {
     <section
       id="projects"
       style={{ borderColor: 'var(--border-subtle)' }}
-      className="border-b py-14 sm:py-20"
+      className="border-b py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-sky-400">
-              02 // MISSION SELECT
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-cyan-400">
+              02 // Projects
             </p>
-            <h2 className="mt-1 font-hud text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              Active Missions &amp; Shipped Systems
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+              Selected Systems &amp; Engineering Builds
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter missions">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
             {PROJECT_FILTERS.map((tab) => {
               const active = filter === tab.id;
               return (
@@ -69,10 +69,10 @@ export default function Projects({ projects, onSelectProject }) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-all duration-200 ${
+                  className={`rounded-xl px-3.5 py-1.5 font-mono text-xs font-semibold transition-all duration-200 ${
                     active
-                      ? 'bg-blue-600 text-white shadow-[0_6px_18px_-4px_rgba(37,99,235,0.55)] dark:bg-sky-500 dark:text-slate-950'
-                      : 'hud-panel text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-300'
+                      ? 'bg-blue-600 text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.55)] dark:bg-cyan-400 dark:text-slate-950'
+                      : 'editorial-panel text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-cyan-300'
                   }`}
                 >
                   {tab.label}
@@ -98,29 +98,29 @@ export default function Projects({ projects, onSelectProject }) {
                 <article
                   onMouseMove={handleSpotlightMove}
                   onMouseLeave={handleSpotlightLeave}
-                  className={`hud-panel hud-corners spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6 ${
+                  className={`editorial-panel editorial-frame spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6 ${
                     isLead ? 'lg:grid lg:grid-cols-12 lg:gap-7' : ''
                   }`}
                 >
                   <div className={`flex flex-col justify-between space-y-4 ${isLead ? 'lg:col-span-7' : ''}`}>
                     <div className="space-y-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-                          {proj.code || `MISSION 0${idx + 1}`} · {proj.category || 'SYSTEM'}
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-cyan-400">
+                          {String(idx + 1).padStart(2, '0')} · {proj.category || 'SYSTEM'}
                         </span>
                         {proj.liveUrl ? (
                           <span className="rounded-md border border-emerald-600/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-300">
-                            Deployed
+                            Live
                           </span>
                         ) : (
-                          <span className="rounded-md border border-indigo-600/25 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-indigo-700 dark:border-violet-400/30 dark:text-violet-300">
+                          <span className="rounded-md border border-blue-600/25 bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-blue-700 dark:border-cyan-400/30 dark:text-cyan-300">
                             Build Ready
                           </span>
                         )}
                       </div>
 
                       <div>
-                        <h3 className="font-hud text-xl font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-sky-300">
+                        <h3 className="font-display text-xl font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-cyan-300 sm:text-2xl">
                           {title}
                         </h3>
                         {proj.subtitle && (
@@ -139,17 +139,17 @@ export default function Projects({ projects, onSelectProject }) {
                         {techs.map((tech) => (
                           <span
                             key={tech}
-                            className="hud-inset rounded-md px-2.5 py-1 font-mono text-[11px] font-medium text-slate-800 dark:text-slate-200"
+                            className="editorial-inset rounded-md px-2.5 py-1 font-mono text-[11px] font-medium text-slate-800 dark:text-slate-200"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
 
-                      <div className="hud-inset space-y-2 rounded-xl p-3.5 text-xs leading-relaxed">
+                      <div className="editorial-inset space-y-2 rounded-xl p-3.5 text-xs leading-relaxed">
                         {proj.role && (
                           <div className="flex items-start gap-2 text-slate-700 dark:text-slate-300">
-                            <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-sky-400" />
+                            <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-cyan-400" />
                             <p>
                               <span className="font-semibold text-slate-900 dark:text-slate-100">Role: </span>
                               {proj.role}
@@ -177,7 +177,7 @@ export default function Projects({ projects, onSelectProject }) {
                       <button
                         type="button"
                         onClick={() => onSelectProject?.(proj)}
-                        className="btn-shimmer inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                        className="btn-shimmer inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         <span>View Details</span>
@@ -188,7 +188,7 @@ export default function Projects({ projects, onSelectProject }) {
                           href={proj.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hud-inset inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 dark:text-sky-300"
+                          className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 dark:text-cyan-300"
                         >
                           <span>Live Demo</span>
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -200,13 +200,13 @@ export default function Projects({ projects, onSelectProject }) {
                           href={proj.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hud-inset inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-medium text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:text-blue-700 dark:text-slate-200 dark:hover:text-sky-300"
+                          className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-medium text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:text-blue-700 dark:text-slate-200 dark:hover:text-cyan-300"
                         >
                           <Github className="h-3.5 w-3.5" />
                           <span>GitHub</span>
                         </a>
                       ) : (
-                        <span className="hud-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-slate-500 dark:text-slate-400">
+                        <span className="editorial-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-slate-500 dark:text-slate-400">
                           <Lock className="h-3.5 w-3.5" />
                           <span>{proj.repoNote || 'Private Repo'}</span>
                         </span>

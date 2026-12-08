@@ -3,13 +3,10 @@ import gsap from 'gsap';
 import {
   ArrowDown,
   ArrowRight,
-  Cpu,
   Download,
   Github,
   Linkedin,
   MapPin,
-  Shield,
-  Sparkles,
   Terminal,
 } from 'lucide-react';
 import ParticlePortrait from './ParticlePortrait';
@@ -21,10 +18,10 @@ import {
 } from '../utils/spotlight';
 
 const FOCUS_AREAS = [
-  'FastAPI & Flask REST Systems',
-  'PostgreSQL & PostGIS Spatial Pipelines',
+  'FastAPI & Flask REST APIs',
+  'PostgreSQL & PostGIS Spatial Data',
   'Gemini AI, OCR & Scikit-Learn ML',
-  'React 19 & Next.js Command UIs',
+  'React & Next.js Full-Stack Systems',
 ];
 
 function AnimatedStatValue({ value }) {
@@ -51,7 +48,7 @@ function AnimatedStatValue({ value }) {
 
     let rafId = 0;
     const start = performance.now();
-    const duration = 900;
+    const duration = 850;
 
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
@@ -79,7 +76,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const timer = window.setInterval(() => {
       setFocusIdx((prev) => (prev + 1) % FOCUS_AREAS.length);
-    }, 2600);
+    }, 2700);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -89,10 +86,10 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-stagger', {
-        y: 22,
+        y: 24,
         opacity: 0,
         duration: 0.72,
-        stagger: 0.085,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
@@ -106,89 +103,73 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
       id="top"
       ref={heroRef}
       style={{ borderColor: 'var(--border-subtle)' }}
-      className="border-b py-12 sm:py-16 lg:py-20"
+      className="border-b py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Character Selection Readout & Staggered Reveal */}
-          <div className="space-y-6 lg:col-span-7">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          {/* Left: Editorial Display Typography, Role, Intro & Verified Stats */}
+          <div className="space-y-7 lg:col-span-7">
             <div className="hero-stagger flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-lg border border-blue-600/25 bg-blue-600/10 px-3 py-1 font-hud text-[11px] font-bold tracking-widest text-blue-700 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-600/25 bg-blue-600/10 px-3 py-1 font-mono text-xs font-medium text-blue-700 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
                 <Terminal className="h-3.5 w-3.5" />
-                <span>CHARACTER SELECT // {personal.systemId || 'JITENDRA.exe'}</span>
+                <span>{personal.role}</span>
               </div>
 
-              <div className="hud-inset inline-flex items-center gap-2 rounded-lg px-3 py-1 font-mono text-xs">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-500 dark:bg-sky-400" />
-                <span key={focusIdx} className="animate-ticker inline-block font-medium text-blue-700 dark:text-sky-300">
+              <div className="editorial-inset inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-500 dark:bg-cyan-400" />
+                <span key={focusIdx} className="animate-ticker inline-block font-medium text-blue-700 dark:text-cyan-300">
                   {FOCUS_AREAS[focusIdx]}
                 </span>
               </div>
             </div>
 
-            <div className="hero-stagger space-y-3">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 dark:text-sky-400">
-                {personal.questTitle || 'THE DEVELOPER QUEST'}
-              </p>
-              <h1 className="font-hud text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]">
-                <span className="block">{personal.headline || 'JITENDRA CHOUDHARY'}</span>
-                <span className="mt-2 block font-display text-xl font-bold sm:text-2xl lg:text-[1.75rem]">
+            <div className="hero-stagger space-y-4">
+              <h1 className="font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-[4rem] lg:leading-[1.03]">
+                <span className="block">{personal.name || 'Jitendra Choudhary'}</span>
+                <span className="mt-2 block text-2xl font-semibold sm:text-3xl lg:text-[2rem]">
                   <span className="gradient-text-animated">
                     {personal.characterClass || 'Backend & Full-Stack Developer'}
                   </span>
-                  <span className="cursor-blink ml-1 inline-block font-mono text-blue-600 dark:text-sky-400">
+                  <span className="cursor-blink ml-1 inline-block font-mono text-blue-600 dark:text-cyan-400">
                     _
                   </span>
                 </span>
               </h1>
-              <p className="max-w-xl text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
+              <p className="max-w-xl text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:text-lg">
                 {personal.heroIntro}
               </p>
             </div>
 
-            {/* Character-Inspired Info Panels */}
-            <div className="hero-stagger grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="hud-panel rounded-xl p-3.5">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <Shield className="h-3.5 w-3.5 text-blue-600 dark:text-sky-400" />
-                  <span>Character Class</span>
+            {/* Role Metadata Line */}
+            <div className="hero-stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="editorial-panel rounded-xl px-4 py-3">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  Specialization
                 </div>
-                <div className="mt-1.5 font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                  {personal.characterClass || 'Backend & Full-Stack Developer'}
-                </div>
-              </div>
-
-              <div className="hud-panel rounded-xl p-3.5">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <Cpu className="h-3.5 w-3.5 text-indigo-600 dark:text-violet-400" />
-                  <span>Specialization</span>
-                </div>
-                <div className="mt-1.5 font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                <div className="mt-1 font-display text-sm font-bold text-slate-900 dark:text-slate-100">
                   {personal.specialization || 'AI/ML Engineering'}
                 </div>
               </div>
-
-              <div className="hud-panel rounded-xl p-3.5">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>Status</span>
+              <div className="editorial-panel rounded-xl px-4 py-3">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  Availability
                 </div>
-                <div className="mt-1.5 flex items-center gap-1.5 font-display text-xs font-bold leading-snug text-emerald-700 dark:text-emerald-300">
+                <div className="mt-1 flex items-center gap-2 font-display text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                   <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                  <span>{personal.availability || 'Available for Software Engineering Opportunities'}</span>
+                  <span>{personal.availability}</span>
                 </div>
               </div>
             </div>
 
-            {/* Magnetic Action Controls */}
+            {/* Magnetic CTA Controls */}
             <div className="hero-stagger flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
                 onMouseMove={handleMagneticMove}
                 onMouseLeave={handleMagneticLeave}
-                className="btn-shimmer group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-[0_10px_28px_-6px_rgba(37,99,235,0.55)] transition-all duration-200 hover:bg-blue-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                className="btn-shimmer group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-[0_12px_28px_-8px_rgba(37,99,235,0.55)] transition-all duration-200 hover:bg-blue-500 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
               >
-                <span>Select Mission</span>
+                <span>View Projects</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
 
@@ -198,10 +179,10 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
                 rel="noopener noreferrer"
                 onMouseMove={handleMagneticMove}
                 onMouseLeave={handleMagneticLeave}
-                className="hud-panel inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 transition-all duration-200 hover:text-blue-700 dark:text-slate-100 dark:hover:text-sky-300"
+                className="editorial-panel inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 transition-all duration-200 hover:text-blue-700 dark:text-slate-100 dark:hover:text-cyan-300"
               >
-                <Download className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-                <span>Resume</span>
+                <Download className="h-4 w-4 text-blue-600 dark:text-cyan-400" />
+                <span>Download Resume</span>
               </a>
 
               <div className="flex items-center gap-2 pl-1">
@@ -213,7 +194,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
                     aria-label="GitHub Profile"
                     onMouseMove={handleMagneticMove}
                     onMouseLeave={handleMagneticLeave}
-                    className="hud-panel inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-all duration-200 hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-300"
+                    className="editorial-panel inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-all duration-200 hover:text-blue-700 dark:text-slate-300 dark:hover:text-cyan-300"
                   >
                     <Github className="h-4 w-4" />
                   </a>
@@ -226,7 +207,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
                     aria-label="LinkedIn Profile"
                     onMouseMove={handleMagneticMove}
                     onMouseLeave={handleMagneticLeave}
-                    className="hud-panel inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-all duration-200 hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-300"
+                    className="editorial-panel inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 transition-all duration-200 hover:text-blue-700 dark:text-slate-300 dark:hover:text-cyan-300"
                   >
                     <Linkedin className="h-4 w-4" />
                   </a>
@@ -234,22 +215,22 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
               </div>
             </div>
 
-            {/* Verified Telemetry Strip */}
+            {/* Preserved Stats Strip */}
             <div
               style={{ borderColor: 'var(--border-subtle)' }}
-              className="hero-stagger grid grid-cols-1 gap-3 border-t pt-5 sm:grid-cols-3"
+              className="hero-stagger grid grid-cols-1 gap-3 border-t pt-6 sm:grid-cols-3"
             >
               {(stats || []).map((item) => (
                 <div
                   key={item.label}
                   onMouseMove={handleSpotlightMove}
                   onMouseLeave={handleSpotlightLeave}
-                  className="hud-panel spotlight-card rounded-xl p-3.5"
+                  className="editorial-panel spotlight-card rounded-xl p-3.5"
                 >
-                  <div className="font-hud text-xl font-bold text-slate-900 dark:text-white">
+                  <div className="font-display text-2xl font-bold text-slate-900 dark:text-white">
                     <AnimatedStatValue value={item.value} />
                   </div>
-                  <div className="mt-0.5 font-mono text-xs font-semibold text-blue-700 dark:text-sky-400">
+                  <div className="mt-0.5 font-mono text-xs font-semibold text-blue-700 dark:text-cyan-300">
                     {item.label}
                   </div>
                   {item.detail && (
@@ -262,61 +243,35 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
             </div>
           </div>
 
-          {/* Right: Interactive 3D Character Card */}
+          {/* Right: Editorial Portrait Frame (Clean, Zero Floating Tags) */}
           <div className="hero-stagger relative lg:col-span-5">
             <div
               onMouseMove={handleSpotlightMove}
               onMouseLeave={handleSpotlightLeave}
-              className="spotlight-card animate-portrait-glow relative mx-auto max-w-sm overflow-hidden rounded-2xl p-[1.5px]"
+              className="spotlight-card animate-portrait-glow relative mx-auto max-w-sm overflow-hidden rounded-2xl p-[1px]"
             >
-              {/* Rotating Energy Rim */}
               <div
                 aria-hidden="true"
-                className="animate-spin-slow pointer-events-none absolute -inset-24 bg-[conic-gradient(from_0deg,transparent_0_240deg,rgba(56,189,248,0.65)_305deg,rgba(139,92,246,0.75)_360deg)]"
+                className="animate-spin-slow pointer-events-none absolute -inset-24 bg-[conic-gradient(from_0deg,transparent_0_245deg,rgba(34,211,238,0.55)_310deg,rgba(59,130,246,0.7)_360deg)]"
               />
 
-              <div className="hud-panel hud-corners relative rounded-2xl p-3.5">
-                <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-400">
-                  <span className="text-blue-700 dark:text-sky-400">UNIT // JITENDRA-01</span>
-                  <span className="inline-flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    ACTIVE
-                  </span>
-                </div>
-
-                <div className="relative overflow-hidden rounded-xl border border-blue-600/20 dark:border-sky-400/25">
+              <div className="editorial-panel editorial-frame relative rounded-2xl p-3.5">
+                <div className="overflow-hidden rounded-xl border border-blue-600/20 dark:border-cyan-400/20">
                   <ParticlePortrait
-                    src={profile?.photoUrl || '/images/profile.jpeg'}
+                    src={profile?.photoUrl || '/images/profile-cutout.png'}
                     alt={`${personal.name} portrait`}
-                    className="aspect-[4/4.4] w-full rounded-xl"
-                  />
-                  {/* Subtle HUD scan bar overlay */}
-                  <div
-                    aria-hidden="true"
-                    className="animate-scan-beam pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-transparent via-sky-400/15 to-transparent"
+                    className="aspect-[4/5] w-full rounded-xl"
                   />
                 </div>
 
                 <div className="mt-3 flex items-center justify-between px-0.5 font-mono text-xs">
-                  <span className="font-bold text-slate-900 dark:text-slate-100">{personal.name}</span>
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                    {personal.name}
+                  </span>
                   <span className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400">
-                    <MapPin className="h-3 w-3 text-blue-600 dark:text-sky-400" />
+                    <MapPin className="h-3 w-3 text-blue-600 dark:text-cyan-400" />
                     {personal.location || 'Navi Mumbai, India'}
                   </span>
-                </div>
-
-                <div
-                  style={{ borderColor: 'var(--border-subtle)' }}
-                  className="mt-2.5 flex flex-wrap gap-1.5 border-t pt-2.5 font-mono text-[10px]"
-                >
-                  {['Python', 'FastAPI', 'PostgreSQL', 'Node.js', 'React', 'Gemini AI'].map((tag) => (
-                    <span
-                      key={tag}
-                      className="hud-inset rounded-md px-2 py-0.5 font-medium text-blue-700 dark:text-sky-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
                 </div>
               </div>
             </div>
@@ -324,13 +279,13 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
         </div>
 
         {/* Scroll Cue */}
-        <div className="mt-10 hidden justify-center lg:flex">
+        <div className="mt-12 hidden justify-center lg:flex">
           <a
             href="#about"
-            className="hud-panel inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-300"
+            className="editorial-panel inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:text-blue-700 dark:text-slate-300 dark:hover:text-cyan-300"
           >
-            <span>Enter Player Profile</span>
-            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-blue-600 dark:text-sky-400" />
+            <span>Scroll to explore</span>
+            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-blue-600 dark:text-cyan-400" />
           </a>
         </div>
       </div>
