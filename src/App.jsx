@@ -65,9 +65,12 @@ export default function App() {
   return (
     <div className="relative min-h-screen overflow-x-clip font-sans transition-colors duration-300">
       <IntroLoader
+        logoSrc="/images/jc-logo.jpg"
         photoSrc={data.profile?.photoUrl || '/images/profile-cutout.png'}
         name={personal.name || 'Jitendra Choudhary'}
-        title={personal.role || 'Backend & Full-Stack Developer'}
+        title={personal.role || 'Backend & Full-Stack Developer · AI/ML Engineering'}
+        bio={personal.heroIntro}
+        location={personal.location || 'Navi Mumbai, India'}
         dataReady={dataReady}
         onComplete={handleIntroComplete}
       />

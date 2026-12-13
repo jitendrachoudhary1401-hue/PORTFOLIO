@@ -1,58 +1,81 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { useTheme } from '../context/ThemeContext';
+import { ArrowRight, MapPin } from 'lucide-react';
 
-const MIN_VISIBLE_MS = 3100;
+const MIN_LOGO_REVEAL_MS = 3100;
 const ASSET_TIMEOUT_MS = 4500;
 
+export const ENTRY_STAGES = {
+  LOGO_REVEAL: 'LOGO_REVEAL',
+  LOGO_SPLIT: 'LOGO_SPLIT',
+  WELCOME_STATIC: 'WELCOME_STATIC',
+  PORTFOLIO_ENTER: 'PORTFOLIO_ENTER',
+  COMPLETE: 'COMPLETE',
+};
+
 /**
- * Mandatory Cinematic Intro Loading Screen:
- * - Always runs from its initial state on every page load & full browser refresh (no session/storage skip).
- * - Stays visible until BOTH:
- *     1) Minimum 3000ms have elapsed.
- *     2) Critical homepage data/assets (portfolio JSON + supplied portrait + fonts) are ready.
- * - Integrates supplied portrait (`photoSrc`) and optional `logoSrc` slot (never invents a fake logo).
- * - Respects `prefers-reduced-motion: reduce`.
+ * 4-Stage Interactive Cinematic Entry Experience:
+ * 1. LOGO_REVEAL    — Central JC logo reveal on deep black/navy (min 3000ms + assets ready).
+ * 2. LOGO_SPLIT     — JC logo splits down center seam, sliding left & right with cyan light streaks.
+ * 3. WELCOME_STATIC — Static welcome screen with supplied cutout portrait, info & "EXPLORE PORTFOLIO" CTA.
+ * 4. PORTFOLIO_ENTER — Triggered ONLY by clicking "EXPLORE PORTFOLIO" -> smooth exit into homepage.
+ *
+ * Always starts at Stage 1 on every load/refresh (zero localStorage/sessionStorage/cookie skipping).
  */
 export default function IntroLoader({
-  logoSrc = null,
+  logoSrc = '/images/jc-logo.jpg',
   photoSrc = '/images/profile-cutout.png',
   name = 'Jitendra Choudhary',
   title = 'Backend & Full-Stack Developer · AI/ML Engineering',
+  bio = '',
+  location = 'Navi Mumbai, India',
   dataReady = true,
   onComplete,
 }) {
-  const { theme } = useTheme();
-  const rootRef = useRef(null);
-  const barRef = useRef(null);
-  const pctRef = useRef(null);
-
+  const [stage, setStage] = useState(ENTRY_STAGES.LOGO_REVEAL);
   const [minElapsed, setMinElapsed] = useState(false);
   const [assetsReady, setAssetsReady] = useState(false);
-  const [done, setDone] = useState(false);
-  const exitStartedRef = useRef(false);
 
-  // Condition 1: Strict >= 3000ms minimum timer (resets every full page load/refresh)
+  const rootRef = useRef(null);
+  const logoCenterRef = useRef(null);
+  const progressBarRef = useRef(null);
+  const progressPctRef = useRef(null);
+  const leftCurtainRef = useRef(null);
+  const rightCurtainRef = useRef(null);
+  const seamBeamRef = useRef(null);
+  const leftStreakRef = useRef(null);
+  const rightStreakRef = useRef(null);
+  const welcomeCardRef = useRef(null);
+  const splitTriggeredRef = useRef(false);
+  const enterTriggeredRef = useRef(false);
+
+  // Lock page scroll while entry overlay is active
   useEffect(() => {
+    if (stage === ENTRY_STAGES.COMPLETE) {
+      document.body.style.overflow = '';
+      return undefined;
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    const timerId = window.setTimeout(() => {
-      setMinElapsed(true);
-    }, MIN_VISIBLE_MS);
-
     return () => {
-      window.clearTimeout(timerId);
       document.body.style.overflow = prevOverflow;
     };
+  }, [stage]);
+
+  // Condition 1: Strict minimum 3000ms duration for Stage 1 (LOGO_REVEAL)
+  useEffect(() => {
+    const timerId = window.setTimeout(() => {
+      setMinElapsed(true);
+    }, MIN_LOGO_REVEAL_MS);
+    return () => window.clearTimeout(timerId);
   }, []);
 
-  // Condition 2: Preload critical portrait/logo + wait for portfolio data & fonts
+  // Condition 2: Preload JC logo, portrait photograph & portfolio data readiness
   useEffect(() => {
     if (!dataReady) return undefined;
     let active = true;
 
-    const preloadImage = (src) =>
+    const preload = (src) =>
       new Promise((resolve) => {
         if (!src) {
           resolve();
@@ -69,14 +92,14 @@ export default function IntroLoader({
       typeof document !== 'undefined' && document.fonts?.ready
         ? Promise.race([
             document.fonts.ready.catch(() => {}),
-            new Promise((resolve) => window.setTimeout(resolve, 1200)),
+            new Promise((resolve) => window.setTimeout(resolve, 800)),
           ])
         : Promise.resolve();
 
     const safetyCap = new Promise((resolve) => window.setTimeout(resolve, ASSET_TIMEOUT_MS));
 
     Promise.race([
-      Promise.all([preloadImage(photoSrc), preloadImage(logoSrc), fontsReady]),
+      Promise.all([preload(logoSrc), preload(photoSrc), fontsReady]),
       safetyCap,
     ]).then(() => {
       if (active) setAssetsReady(true);
@@ -85,63 +108,34 @@ export default function IntroLoader({
     return () => {
       active = false;
     };
-  }, [dataReady, photoSrc, logoSrc]);
+  }, [dataReady, logoSrc, photoSrc]);
 
-  // Entrance Animation: Huge Typography Reveal + Portrait/Logo Reveal + 3s Progress Line
+  // Stage 1 Animation: Central JC Logo Reveal (scale + opacity + cyan glow + 3s bar)
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return undefined;
+    if (stage !== ENTRY_STAGES.LOGO_REVEAL) return undefined;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
-      if (barRef.current) barRef.current.style.transform = 'scaleX(1)';
-      if (pctRef.current) pctRef.current.textContent = '100%';
+      if (progressBarRef.current) progressBarRef.current.style.transform = 'scaleX(1)';
+      if (progressPctRef.current) progressPctRef.current.textContent = '100%';
       return undefined;
     }
 
     const counter = { val: 0 };
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
-
-      tl.fromTo(
-        '[data-intro-word]',
-        { yPercent: 115, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.14,
-          ease: 'power4.out',
-        }
-      )
-        .fromTo(
-          '[data-intro-photo]',
-          { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08, opacity: 0 },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            scale: 1,
-            opacity: 1,
-            duration: 1.0,
-            ease: 'power3.out',
-          },
-          '-=0.5'
-        )
-        .fromTo(
-          '[data-intro-meta]',
-          { y: 18, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: 'power3.out',
-          },
-          '-=0.55'
-        );
-
-      // Synchronized 3.0s loading meter
       gsap.fromTo(
-        barRef.current,
+        logoCenterRef.current,
+        { scale: 0.78, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 1.45,
+          ease: 'power3.out',
+        }
+      );
+
+      gsap.fromTo(
+        progressBarRef.current,
         { scaleX: 0 },
         {
           scaleX: 1,
@@ -155,173 +149,332 @@ export default function IntroLoader({
         duration: 3.0,
         ease: 'power1.inOut',
         onUpdate: () => {
-          if (pctRef.current) {
-            pctRef.current.textContent = `${Math.round(counter.val)}%`;
+          if (progressPctRef.current) {
+            progressPctRef.current.textContent = `${Math.round(counter.val)}%`;
           }
         },
       });
     }, rootRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [stage]);
 
-  // Coordinated Exit Curtain once BOTH 3000ms timer AND assets are ready
+  // Advance LOGO_REVEAL -> LOGO_SPLIT once BOTH >= 3000ms AND assetsReady are true
   useEffect(() => {
-    if (!minElapsed || !assetsReady || exitStartedRef.current) return undefined;
-    exitStartedRef.current = true;
+    if (
+      stage !== ENTRY_STAGES.LOGO_REVEAL ||
+      !minElapsed ||
+      !assetsReady ||
+      splitTriggeredRef.current
+    ) {
+      return undefined;
+    }
+    splitTriggeredRef.current = true;
+    setStage(ENTRY_STAGES.LOGO_SPLIT);
+    return undefined;
+  }, [stage, minElapsed, assetsReady]);
 
-    const finish = () => {
+  // Stage 2 Animation: Coordinated Center Split & Opposite Slide Transition
+  useEffect(() => {
+    if (stage !== ENTRY_STAGES.LOGO_SPLIT) return undefined;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setStage(ENTRY_STAGES.WELCOME_STATIC);
+      return undefined;
+    }
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        onComplete: () => {
+          setStage(ENTRY_STAGES.WELCOME_STATIC);
+        },
+      });
+
+      // Ignite cyan split seam line before parting the two logo halves
+      tl.fromTo(
+        seamBeamRef.current,
+        { scaleY: 0, opacity: 0 },
+        { scaleY: 1, opacity: 1, duration: 0.28, ease: 'power2.out' }
+      )
+        .to(
+          seamBeamRef.current,
+          { opacity: 0, duration: 0.22, ease: 'power1.out' },
+          '+=0.05'
+        )
+        .to(
+          leftCurtainRef.current,
+          {
+            xPercent: -104,
+            duration: 0.95,
+            ease: 'power4.inOut',
+          },
+          '<'
+        )
+        .to(
+          rightCurtainRef.current,
+          {
+            xPercent: 104,
+            duration: 0.95,
+            ease: 'power4.inOut',
+          },
+          '<'
+        )
+        .fromTo(
+          leftStreakRef.current,
+          { opacity: 0, xPercent: 0 },
+          { opacity: 0.9, xPercent: -160, duration: 0.75, ease: 'power3.out' },
+          '<'
+        )
+        .fromTo(
+          rightStreakRef.current,
+          { opacity: 0, xPercent: 0 },
+          { opacity: 0.9, xPercent: 160, duration: 0.75, ease: 'power3.out' },
+          '<'
+        )
+        .fromTo(
+          welcomeCardRef.current,
+          { scale: 0.96, opacity: 0.35 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          '-=0.68'
+        );
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [stage]);
+
+  // Stage 4 Handler: Triggered ONLY on explicit click of "EXPLORE PORTFOLIO"
+  const handleExploreClick = () => {
+    if (stage !== ENTRY_STAGES.WELCOME_STATIC || enterTriggeredRef.current) return;
+    enterTriggeredRef.current = true;
+    setStage(ENTRY_STAGES.PORTFOLIO_ENTER);
+
+    const finishEntry = () => {
       document.body.style.overflow = '';
-      setDone(true);
+      setStage(ENTRY_STAGES.COMPLETE);
       onComplete?.();
     };
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || !rootRef.current) {
-      finish();
-      return undefined;
+      finishEntry();
+      return;
     }
 
-    const tl = gsap.timeline({ onComplete: finish });
-    tl.to('[data-intro-content]', {
-      y: -24,
+    const tl = gsap.timeline({ onComplete: finishEntry });
+    tl.to(welcomeCardRef.current, {
+      y: -22,
+      scale: 0.97,
       opacity: 0,
-      duration: 0.35,
+      duration: 0.36,
       ease: 'power2.in',
     }).to(
       rootRef.current,
       {
         yPercent: -100,
-        duration: 0.62,
+        duration: 0.6,
         ease: 'power4.inOut',
       },
-      '-=0.12'
+      '-=0.14'
     );
+  };
 
-    return () => tl.kill();
-  }, [minElapsed, assetsReady, onComplete]);
+  if (stage === ENTRY_STAGES.COMPLETE) return null;
 
-  if (done) return null;
-
-  const isDark = theme === 'dark';
-  const nameWords = String(name || 'Jitendra Choudhary').trim().split(/\s+/);
+  const showSplitCurtains =
+    stage === ENTRY_STAGES.LOGO_REVEAL || stage === ENTRY_STAGES.LOGO_SPLIT;
+  const showWelcomeUnderlay =
+    stage === ENTRY_STAGES.LOGO_SPLIT ||
+    stage === ENTRY_STAGES.WELCOME_STATIC ||
+    stage === ENTRY_STAGES.PORTFOLIO_ENTER;
 
   return (
     <div
       ref={rootRef}
       id="intro-loader"
-      role="status"
-      aria-live="polite"
-      aria-label={`Loading portfolio for ${name}`}
-      className={`fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden px-5 py-8 sm:px-10 sm:py-10 ${
-        isDark ? 'bg-[#040711] text-slate-100' : 'bg-[#f4f7fb] text-slate-900'
-      }`}
+      data-stage={stage}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Welcome to ${name}'s Portfolio`}
+      className="fixed inset-0 z-[100] overflow-hidden bg-[#020612] text-slate-100"
     >
-      {/* Subtle Blue/Cyan Atmospheric Backdrop */}
-      <div aria-hidden="true" className="editorial-grid pointer-events-none absolute inset-0 opacity-70" />
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full blur-[120px] ${
-          isDark ? 'bg-blue-600/20' : 'bg-blue-500/15'
-        }`}
-      />
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full blur-[120px] ${
-          isDark ? 'bg-cyan-500/16' : 'bg-cyan-500/15'
-        }`}
-      />
+      {/* STAGE 3 & 4 UNDERLAY: Static Welcome Screen (revealed as logo splits apart) */}
+      {showWelcomeUnderlay && (
+        <div className="relative flex h-full w-full items-center justify-center bg-[#040711] px-4 py-8 sm:px-8">
+          {/* Static ambient grid & subtle navy/blue radial framing (no continuous animations) */}
+          <div aria-hidden="true" className="editorial-grid pointer-events-none absolute inset-0 opacity-60" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(59,130,246,0.14),transparent_55%),radial-gradient(circle_at_75%_75%,rgba(34,211,238,0.11),transparent_55%)]"
+          />
 
-      {/* Top Editorial Status Bar */}
-      <div
-        data-intro-content
-        className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em]"
-      >
-        <span data-intro-meta className="text-blue-700 dark:text-cyan-400">
-          Portfolio // Edition {new Date().getFullYear()}
-        </span>
-        <span data-intro-meta className="text-slate-500 dark:text-slate-400">
-          Initializing Experience
-        </span>
-      </div>
-
-      {/* Center Stage: Huge Staggered Typography + Supplied Portrait / Optional Logo */}
-      <div
-        data-intro-content
-        className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 py-4 lg:grid-cols-12"
-      >
-        {/* Huge Staggered Name Typography */}
-        <div className="space-y-4 lg:col-span-7">
-          {logoSrc ? (
-            <div data-intro-meta className="mb-3">
-              <img
-                src={encodeURI(logoSrc)}
-                alt={`${name} logo`}
-                className="h-12 w-auto object-contain sm:h-14"
-              />
-            </div>
-          ) : null}
-
-          <h1 className="font-display text-5xl font-bold uppercase leading-[0.92] tracking-tighter text-slate-900 dark:text-white sm:text-7xl lg:text-[5.5rem]">
-            {nameWords.map((word, idx) => (
-              <span key={`${word}-${idx}`} className="block overflow-hidden pb-1">
-                <span
-                  data-intro-word
-                  className={`inline-block ${
-                    idx === nameWords.length - 1 ? 'gradient-text-animated' : ''
-                  }`}
-                >
-                  {word}
-                </span>
-              </span>
-            ))}
-          </h1>
-
-          <p
-            data-intro-meta
-            className="max-w-xl font-mono text-xs font-semibold uppercase tracking-[0.18em] text-blue-700 dark:text-cyan-300 sm:text-sm"
+          <div
+            ref={welcomeCardRef}
+            data-welcome-screen
+            className="relative z-10 w-full max-w-4xl rounded-2xl border border-cyan-400/20 bg-[#080f20]/90 p-6 shadow-[0_24px_70px_-20px_rgba(37,99,235,0.45)] backdrop-blur-xl sm:p-10"
           >
-            {title}
-          </p>
-        </div>
+            <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+              {/* Left: Supplied Transparent Portrait (Preserved Face, Pose, Clothing & Badge) */}
+              <div className="flex justify-center md:col-span-5">
+                <div className="w-56 overflow-hidden rounded-2xl border border-cyan-400/25 bg-gradient-to-b from-[#0a152e] via-[#070f23] to-[#040711] p-2 sm:w-64">
+                  <div className="aspect-[4/5] w-full overflow-hidden rounded-xl">
+                    <img
+                      src={encodeURI(photoSrc)}
+                      alt={name}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
 
-        {/* Supplied Photograph Reveal Frame */}
-        <div className="flex justify-center lg:col-span-5 lg:justify-end">
-          <div className="editorial-panel editorial-frame relative w-52 overflow-hidden rounded-2xl p-2.5 sm:w-64">
-            <div
-              data-intro-photo
-              className="aspect-[4/5] w-full overflow-hidden rounded-xl border border-blue-600/20 bg-gradient-to-b from-slate-100 via-blue-50/70 to-slate-200/80 dark:border-cyan-400/25 dark:from-[#0a152e] dark:via-[#070f23] dark:to-[#040711]"
-            >
-              <img
-                src={encodeURI(photoSrc)}
-                alt={name}
-                className="h-full w-full object-cover object-top"
-              />
+              {/* Right: Static Identity Information & EXPLORE PORTFOLIO CTA */}
+              <div className="space-y-5 text-center md:col-span-7 md:text-left">
+                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-cyan-300">
+                  <span>{location}</span>
+                </div>
+
+                <div className="space-y-2">
+                  <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+                    {name}
+                  </h1>
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-sky-400 sm:text-sm">
+                    {title}
+                  </p>
+                </div>
+
+                {bio && (
+                  <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                    {bio}
+                  </p>
+                )}
+
+                <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row md:items-center">
+                  <button
+                    type="button"
+                    data-explore-btn
+                    onClick={handleExploreClick}
+                    disabled={stage !== ENTRY_STAGES.WELCOME_STATIC}
+                    className="group inline-flex items-center gap-2.5 rounded-xl border border-cyan-300/40 bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_14px_34px_-10px_rgba(34,211,238,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-500 hover:to-cyan-400 hover:shadow-[0_18px_42px_-10px_rgba(34,211,238,0.75)] active:translate-y-0 disabled:cursor-default disabled:opacity-70"
+                  >
+                    <span>EXPLORE PORTFOLIO</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </button>
+
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+                    <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+                    <span>Click to enter portfolio</span>
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Bottom 3s Progress Bar */}
-      <div data-intro-content className="relative z-10 mx-auto w-full max-w-6xl space-y-2.5">
-        <div className="flex items-center justify-between font-mono text-xs">
-          <span className="text-slate-600 dark:text-slate-400">
-            Loading systems, projects &amp; credentials
-          </span>
-          <span
-            ref={pctRef}
-            className="font-semibold text-blue-700 dark:text-cyan-300"
-          >
-            0%
-          </span>
+      {/* STAGE 1 & 2 OVERLAY: Central JC Logo Reveal -> Split & Opposite Slide */}
+      {showSplitCurtains && (
+        <div className="pointer-events-auto absolute inset-0 z-20 overflow-hidden">
+          {stage === ENTRY_STAGES.LOGO_REVEAL ? (
+            <div className="flex h-full w-full flex-col items-center justify-center bg-[#020612] px-4">
+              {/* Subtle radial blue/cyan center glow behind supplied JC logo */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute h-72 w-72 rounded-full bg-cyan-500/15 blur-[90px] sm:h-96 sm:w-96"
+              />
+
+              <div
+                ref={logoCenterRef}
+                data-intro-logo
+                className="relative w-[min(86vw,540px)] overflow-hidden rounded-2xl"
+              >
+                <img
+                  src={encodeURI(logoSrc)}
+                  alt={`${name} JC logo`}
+                  className="block aspect-[1024/682] w-full object-contain drop-shadow-[0_0_28px_rgba(34,211,238,0.35)]"
+                />
+              </div>
+
+              {/* 3s Progress Track */}
+              <div className="absolute bottom-8 left-1/2 w-[min(86vw,420px)] -translate-x-1/2 space-y-2">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <span>Loading Experience</span>
+                  <span ref={progressPctRef} className="font-semibold text-cyan-300">
+                    0%
+                  </span>
+                </div>
+                <div className="h-[2.5px] w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    ref={progressBarRef}
+                    className="h-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-300"
+                  />
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* Stage 2: Exact Left/Right Half Split of the Centered JC Logo */
+            <div className="relative flex h-full w-full">
+              {/* Left Split Curtain (Exact Left 50% of centered JC logo) */}
+              <div
+                ref={leftCurtainRef}
+                data-logo-split-left
+                className="relative h-full w-1/2 overflow-hidden bg-[#020612]"
+              >
+                <div className="absolute left-full top-1/2 w-[min(86vw,540px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl">
+                  <img
+                    src={encodeURI(logoSrc)}
+                    alt=""
+                    aria-hidden="true"
+                    className="block aspect-[1024/682] w-full object-contain drop-shadow-[0_0_24px_rgba(34,211,238,0.35)]"
+                  />
+                </div>
+                {/* Right-edge electric blue/cyan split border */}
+                <div className="pointer-events-none absolute inset-y-0 right-0 w-[2px] bg-gradient-to-b from-transparent via-cyan-300 to-transparent opacity-80" />
+              </div>
+
+              {/* Right Split Curtain (Exact Right 50% of centered JC logo) */}
+              <div
+                ref={rightCurtainRef}
+                data-logo-split-right
+                className="relative h-full w-1/2 overflow-hidden bg-[#020612]"
+              >
+                <div className="absolute left-0 top-1/2 w-[min(86vw,540px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl">
+                  <img
+                    src={encodeURI(logoSrc)}
+                    alt=""
+                    aria-hidden="true"
+                    className="block aspect-[1024/682] w-full object-contain drop-shadow-[0_0_24px_rgba(34,211,238,0.35)]"
+                  />
+                </div>
+                {/* Left-edge electric blue/cyan split border */}
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-transparent via-blue-400 to-transparent opacity-80" />
+              </div>
+
+              {/* Center Electric Cyan Seam Beam + Opposite Directional Light Streaks */}
+              <div
+                ref={seamBeamRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent via-cyan-300 to-transparent shadow-[0_0_24px_4px_rgba(34,211,238,0.75)]"
+              />
+              <div
+                ref={leftStreakRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[2px] w-44 -translate-x-full -translate-y-1/2 bg-gradient-to-l from-cyan-300 via-blue-500 to-transparent"
+              />
+              <div
+                ref={rightStreakRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[2px] w-44 -translate-y-1/2 bg-gradient-to-r from-cyan-300 via-blue-500 to-transparent"
+              />
+            </div>
+          )}
         </div>
-        <div className="h-[3px] w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800/90">
-          <div
-            ref={barRef}
-            className="h-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-400"
-          />
-        </div>
-      </div>
+      )}
     </div>
   );
 }
