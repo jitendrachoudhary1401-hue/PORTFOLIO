@@ -30,42 +30,50 @@ export default function Achievements({ certificates, onSelectCertificate }) {
     if (typeof window === 'undefined' || !sectionRef.current) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      });
+    const mm = gsap.matchMedia();
 
-      tl.fromTo(
+    const setupAchMotion = (xOffset) => {
+      // Scroll-scrubbed editorial timeline progress rail
+      gsap.fromTo(
         '[data-ach-rail]',
-        { scaleX: 0 },
+        { scaleX: 0.08 },
         {
           scaleX: 1,
-          duration: 0.75,
-          ease: 'power3.out',
-          clearProps: 'transform',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            end: 'bottom 70%',
+            scrub: 0.85,
+          },
         }
-      ).fromTo(
+      );
+
+      // Sequential editorial horizontal reveal for achievement cards (reversible above fold)
+      gsap.fromTo(
         '[data-ach-card]',
-        { x: 64, opacity: 0 },
+        { x: xOffset, opacity: 0 },
         {
           x: 0,
           opacity: 1,
           duration: 0.65,
           stagger: 0.09,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        },
-        '-=0.5'
+          scrollTrigger: {
+            trigger: '[data-ach-grid]',
+            start: 'top 90%',
+            toggleActions: 'play none none reverse',
+          },
+        }
       );
 
       ScrollTrigger.refresh();
-    }, sectionRef);
+    };
 
-    return () => ctx.revert();
+    mm.add('(min-width: 768px)', () => setupAchMotion(58));
+    mm.add('(max-width: 767px)', () => setupAchMotion(26));
+
+    return () => mm.revert();
   }, [filter, visible.length]);
 
   return (
@@ -109,16 +117,24 @@ export default function Achievements({ certificates, onSelectCertificate }) {
           </div>
         </div>
 
-        {/* Horizontal Editorial Rail */}
-        <div className="mb-6 h-[2px] w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800/80">
-          <div
-            data-ach-rail
-            className="h-full w-full origin-left bg-gradient-to-r from-blue-600 via-cyan-400 to-sky-400"
-          />
+        {/* Scroll-Scrubbed Editorial Timeline & Milestone Strip */}
+        <div className="mb-7 space-y-2.5">
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <span>Timeline Sequence</span>
+            <span className="text-blue-700 dark:text-cyan-300">
+              {visible.length} Verified {visible.length === 1 ? 'Record' : 'Records'}
+            </span>
+          </div>
+          <div className="h-[2.5px] w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800/80">
+            <div
+              data-ach-rail
+              className="h-full w-full origin-left bg-gradient-to-r from-blue-600 via-cyan-400 to-sky-400 will-change-transform"
+            />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((cert) => {
+        <div data-ach-grid className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((cert, idx) => {
             const imgSrc = cert.imageUrl || cert.fileUrl || '';
             const isHighSignal = cert.tier === 'high';
 
@@ -128,7 +144,7 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                 data-ach-card
                 onMouseMove={handleSpotlightMove}
                 onMouseLeave={handleSpotlightLeave}
-                className="editorial-panel editorial-frame spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5"
+                className="editorial-panel editorial-frame spotlight-card group flex h-full flex-col justify-between rounded-2xl p-5 will-change-transform"
               >
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between font-mono text-[10px]">
@@ -142,7 +158,9 @@ export default function Achievements({ certificates, onSelectCertificate }) {
                       {isHighSignal ? <Trophy className="h-3 w-3" /> : <Award className="h-3 w-3" />}
                       <span>{cert.badge || 'CREDENTIAL'}</span>
                     </span>
-                    <span className="text-slate-600 dark:text-slate-400">{cert.date}</span>
+                    <span className="text-slate-600 dark:text-slate-400">
+                      #{String(idx + 1).padStart(2, '0')} · {cert.date}
+                    </span>
                   </div>
 
                   <button

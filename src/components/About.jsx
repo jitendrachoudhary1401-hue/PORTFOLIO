@@ -19,43 +19,73 @@ export default function About({ personal, education }) {
     if (typeof window === 'undefined' || !sectionRef.current) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    const setupMotion = (xShift) => {
+      // Opposite-direction coordinated split-screen entrance (reverses gently above viewport)
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
+          start: 'top 86%',
+          toggleActions: 'play none none reverse',
         },
       });
 
-      // Coordinated split-screen reveal: left image curtain + right text slide
       tl.fromTo(
-        '[data-about-image-reveal]',
-        { clipPath: 'inset(0 100% 0 0)', scale: 1.08, opacity: 0.7 },
-        {
-          clipPath: 'inset(0 0% 0 0)',
-          scale: 1,
-          opacity: 1,
-          duration: 0.9,
-          ease: 'power3.out',
-          clearProps: 'clipPath,transform,opacity',
-        }
-      ).fromTo(
-        '[data-about-text-item]',
-        { x: 34, opacity: 0 },
+        '[data-about-left]',
+        { x: -xShift, opacity: 0 },
         {
           x: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.1,
+          duration: 0.78,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        },
-        '-=0.65'
-      );
-    }, sectionRef);
+        }
+      )
+        .fromTo(
+          '[data-about-image-reveal]',
+          { clipPath: 'inset(0 100% 0 0)' },
+          {
+            clipPath: 'inset(0 0% 0 0)',
+            duration: 0.9,
+            ease: 'power3.out',
+          },
+          '<'
+        )
+        .fromTo(
+          '[data-about-text-item]',
+          { x: xShift, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.09,
+            ease: 'power3.out',
+          },
+          '-=0.65'
+        );
 
-    return () => ctx.revert();
+      // Scroll-linked subtle vertical image movement inside the split-screen frame
+      gsap.fromTo(
+        '[data-about-parallax-img]',
+        { scale: 1.12, yPercent: -6 },
+        {
+          scale: 1.06,
+          yPercent: 6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.95,
+          },
+        }
+      );
+    };
+
+    mm.add('(min-width: 768px)', () => setupMotion(42));
+    mm.add('(max-width: 767px)', () => setupMotion(20));
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -63,23 +93,24 @@ export default function About({ personal, education }) {
       id="about"
       ref={sectionRef}
       style={{ borderColor: 'var(--border-subtle)' }}
-      className="border-b py-16 sm:py-24"
+      className="overflow-hidden border-b py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Split-Screen Editorial Grid: Image Left + Text & Education Right */}
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Side: Split-Screen Portrait Visual */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
+          <div data-about-left className="lg:col-span-5 lg:sticky lg:top-24">
             <div className="editorial-panel editorial-frame overflow-hidden rounded-2xl p-3.5">
               <div
                 data-about-image-reveal
                 className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-blue-600/20 bg-slate-100 dark:border-cyan-400/20 dark:bg-slate-950"
               >
                 <img
+                  data-about-parallax-img
                   src="/images/profile.jpeg"
                   alt={personal.name || 'Jitendra Choudhary'}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full object-cover object-top will-change-transform"
                 />
               </div>
 

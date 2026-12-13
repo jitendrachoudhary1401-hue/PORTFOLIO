@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUp } from 'lucide-react';
@@ -27,12 +27,76 @@ export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [introReady, setIntroReady] = useState(false);
 
+  const appRef = useRef(null);
   const handleIntroComplete = useCallback(() => {
     setIntroReady(true);
     requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
   }, []);
+
+  // Global scroll-linked background parallax & electric-blue/cyan section seam sweeps
+  useEffect(() => {
+    if (!introReady || !appRef.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.to('[data-bg-grid]', {
+        y: -56,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.1,
+        },
+      });
+
+      gsap.to('[data-bg-orb-a]', {
+        y: 140,
+        x: 45,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.4,
+        },
+      });
+
+      gsap.to('[data-bg-orb-b]', {
+        y: -160,
+        x: -50,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.5,
+        },
+      });
+
+      gsap.utils.toArray('[data-section-seam]').forEach((seam) => {
+        gsap.fromTo(
+          seam,
+          { scaleX: 0.18, opacity: 0.2 },
+          {
+            scaleX: 1,
+            opacity: 0.95,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: seam,
+              start: 'top 92%',
+              end: 'top 52%',
+              scrub: 0.8,
+            },
+          }
+        );
+      });
+    }, appRef);
+
+    return () => ctx.revert();
+  }, [introReady]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 450);
@@ -63,7 +127,7 @@ export default function App() {
   const isDark = theme === 'dark';
 
   return (
-    <div className="relative min-h-screen overflow-x-clip font-sans transition-colors duration-300">
+    <div ref={appRef} className="relative min-h-screen overflow-x-clip font-sans transition-colors duration-300">
       <IntroLoader
         logoSrc="/images/jc-logo.jpg"
         photoSrc={data.profile?.photoUrl || '/images/profile-cutout.png'}
@@ -75,19 +139,25 @@ export default function App() {
         onComplete={handleIntroComplete}
       />
 
-      {/* Architectural Grid Layer */}
-      <div aria-hidden="true" className="editorial-grid pointer-events-none fixed inset-0 z-0" />
+      {/* Architectural Grid Layer with Subtle Scroll Parallax */}
+      <div
+        aria-hidden="true"
+        data-bg-grid
+        className="editorial-grid pointer-events-none fixed inset-0 -bottom-16 z-0 will-change-transform"
+      />
 
-      {/* Subtle Theme-Specific Atmospheric Glow */}
+      {/* Scroll-Linked Layered Atmospheric Lighting */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
-          className={`animate-aurora-a absolute -left-36 -top-36 h-[34rem] w-[34rem] rounded-full blur-[125px] transition-colors duration-500 ${
-            isDark ? 'bg-blue-600/16' : 'bg-blue-400/18'
+          data-bg-orb-a
+          className={`animate-aurora-a absolute -left-36 -top-36 h-[34rem] w-[34rem] rounded-full blur-[125px] transition-colors duration-500 will-change-transform ${
+            isDark ? 'bg-blue-600/18' : 'bg-blue-400/20'
           }`}
         />
         <div
-          className={`animate-aurora-b absolute -bottom-40 right-[-8%] h-[36rem] w-[36rem] rounded-full blur-[135px] transition-colors duration-500 ${
-            isDark ? 'bg-cyan-500/12' : 'bg-cyan-400/16'
+          data-bg-orb-b
+          className={`animate-aurora-b absolute -bottom-40 right-[-8%] h-[36rem] w-[36rem] rounded-full blur-[135px] transition-colors duration-500 will-change-transform ${
+            isDark ? 'bg-cyan-500/14' : 'bg-cyan-400/18'
           }`}
         />
       </div>
@@ -110,16 +180,46 @@ export default function App() {
             socials={socials}
             ready={introReady}
           />
+          <div aria-hidden="true" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div
+              data-section-seam
+              className="h-[1px] w-full origin-center bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"
+            />
+          </div>
           <About personal={personal} education={data.education} />
+          <div aria-hidden="true" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div
+              data-section-seam
+              className="h-[1px] w-full origin-center bg-gradient-to-r from-transparent via-blue-500/70 to-transparent"
+            />
+          </div>
           <Projects
             projects={data.projects}
             onSelectProject={setSelectedProject}
           />
+          <div aria-hidden="true" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div
+              data-section-seam
+              className="h-[1px] w-full origin-center bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"
+            />
+          </div>
           <Skills skills={data.skills} />
+          <div aria-hidden="true" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div
+              data-section-seam
+              className="h-[1px] w-full origin-center bg-gradient-to-r from-transparent via-blue-500/70 to-transparent"
+            />
+          </div>
           <Achievements
             certificates={data.certificates}
             onSelectCertificate={setSelectedCert}
           />
+          <div aria-hidden="true" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div
+              data-section-seam
+              className="h-[1px] w-full origin-center bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"
+            />
+          </div>
           <Contact socials={socials} />
         </main>
 

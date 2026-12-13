@@ -36,17 +36,37 @@ export default function Skills({ skills }) {
     if (typeof window === 'undefined' || !sectionRef.current) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    const setupSkillsMotion = (driftPx) => {
+      // Subtle horizontal glide on the section header band
+      gsap.fromTo(
+        '[data-skills-heading]',
+        { x: -driftPx, opacity: 0.45 },
+        {
+          x: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 92%',
+            end: 'top 55%',
+            scrub: 0.9,
+          },
+        }
+      );
+
       const cards = gsap.utils.toArray('[data-skill-card]');
-      cards.forEach((card) => {
+      cards.forEach((card, idx) => {
         const num = card.querySelector('[data-skill-num]');
         const items = card.querySelectorAll('[data-skill-item]');
+        const dir = idx % 2 === 0 ? -1 : 1;
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: card,
-            start: 'top 86%',
-            once: true,
+            start: 'top 90%',
+            toggleActions: 'play none none reverse',
           },
         });
 
@@ -59,7 +79,6 @@ export default function Skills({ skills }) {
               opacity: 1,
               duration: 0.72,
               ease: 'power4.out',
-              clearProps: 'transform,opacity',
             }
           );
         }
@@ -67,22 +86,41 @@ export default function Skills({ skills }) {
         if (items.length) {
           tl.fromTo(
             items,
-            { y: 16, opacity: 0 },
+            { x: dir * 14, y: 12, opacity: 0 },
             {
+              x: 0,
               y: 0,
               opacity: 1,
               duration: 0.45,
-              stagger: 0.06,
+              stagger: 0.055,
               ease: 'power2.out',
-              clearProps: 'transform,opacity',
             },
-            '-=0.4'
+            '-=0.45'
           );
         }
-      });
-    }, sectionRef);
 
-    return () => ctx.revert();
+        // Scroll-linked subtle horizontal drift across viewport traversal
+        gsap.fromTo(
+          card,
+          { x: dir * driftPx * 0.45 },
+          {
+            x: -dir * driftPx * 0.35,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.1,
+            },
+          }
+        );
+      });
+    };
+
+    mm.add('(min-width: 768px)', () => setupSkillsMotion(20));
+    mm.add('(max-width: 767px)', () => setupSkillsMotion(8));
+
+    return () => mm.revert();
   }, [groups.length]);
 
   return (
@@ -90,10 +128,13 @@ export default function Skills({ skills }) {
       id="skills"
       ref={sectionRef}
       style={{ borderColor: 'var(--border-subtle)' }}
-      className="border-b py-16 sm:py-24"
+      className="overflow-hidden border-b py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div
+          data-skills-heading
+          className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+        >
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-cyan-400">
               03 // Technical Skills
@@ -139,7 +180,7 @@ export default function Skills({ skills }) {
                 data-skill-card
                 onMouseMove={handleSpotlightMove}
                 onMouseLeave={handleSpotlightLeave}
-                className="editorial-panel editorial-frame spotlight-card group h-full rounded-2xl p-5 sm:p-6"
+                className="editorial-panel editorial-frame spotlight-card group h-full rounded-2xl p-5 will-change-transform sm:p-6"
               >
                 <div
                   style={{ borderColor: 'var(--border-subtle)' }}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowDown,
   ArrowRight,
@@ -16,6 +17,8 @@ import {
   handleSpotlightLeave,
   handleSpotlightMove,
 } from '../utils/spotlight';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FOCUS_AREAS = [
   'FastAPI & Flask REST APIs',
@@ -89,9 +92,10 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
 
+      // 1. Staggered Hero Typography & Metadata Entrance
       tl.fromTo(
         '.hero-stagger',
-        { y: 24, opacity: 0 },
+        { y: 26, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -102,7 +106,21 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
         }
       );
 
-      // Handwritten Script Draw-On (Clip-path write reveal + SVG pen underline)
+      // 2. Portrait Masking Transition (vertical iris/curtain reveal + subtle scale settle)
+      tl.fromTo(
+        '[data-hero-portrait-mask]',
+        { clipPath: 'inset(100% 0% 0% 0% round 14px)', scale: 1.09 },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 14px)',
+          scale: 1,
+          duration: 0.95,
+          ease: 'power3.out',
+          clearProps: 'clipPath,transform',
+        },
+        '-=0.55'
+      );
+
+      // 3. Handwritten Script Draw-On (Clip-path write reveal + SVG stroke draw)
       tl.fromTo(
         '[data-hero-script-text]',
         { clipPath: 'inset(0 100% 0 0)', opacity: 0.85 },
@@ -113,7 +131,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
           ease: 'power2.inOut',
           clearProps: 'clipPath,opacity',
         },
-        '-=0.45'
+        '-=0.65'
       );
 
       if (scriptStrokeRef.current) {
@@ -129,6 +147,31 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
           '-=0.95'
         );
       }
+
+      // 4. Scroll-Linked Layered Depth on Exit from Hero (reverses cleanly when scrolling back up)
+      gsap.to('[data-hero-copy]', {
+        y: -32,
+        opacity: 0.35,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.9,
+        },
+      });
+
+      gsap.to('[data-hero-portrait-wrap]', {
+        y: 38,
+        scale: 0.96,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.9,
+        },
+      });
     }, heroRef);
 
     return () => ctx.revert();
@@ -139,12 +182,12 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
       id="top"
       ref={heroRef}
       style={{ borderColor: 'var(--border-subtle)' }}
-      className="border-b py-14 sm:py-20 lg:py-24"
+      className="overflow-hidden border-b py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left: Hero Editorial Identity & Script Draw-On */}
-          <div className="space-y-6 lg:col-span-7">
+          <div data-hero-copy className="space-y-6 will-change-transform lg:col-span-7">
             <div className="hero-stagger flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-600/25 bg-blue-600/10 px-3 py-1 font-mono text-xs font-medium text-blue-700 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
                 <Terminal className="h-3.5 w-3.5" />
@@ -304,8 +347,8 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
             </div>
           </div>
 
-          {/* Right: Supplied Cutout Portrait Frame */}
-          <div className="hero-stagger relative lg:col-span-5">
+          {/* Right: Supplied Cutout Portrait Frame with Mask Reveal + Scroll Depth */}
+          <div data-hero-portrait-wrap className="hero-stagger relative will-change-transform lg:col-span-5">
             <div
               onMouseMove={handleSpotlightMove}
               onMouseLeave={handleSpotlightLeave}
@@ -317,7 +360,10 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
               />
 
               <div className="editorial-panel editorial-frame relative rounded-2xl p-3.5">
-                <div className="overflow-hidden rounded-xl border border-blue-600/20 dark:border-cyan-400/20">
+                <div
+                  data-hero-portrait-mask
+                  className="overflow-hidden rounded-xl border border-blue-600/20 dark:border-cyan-400/20"
+                >
                   <ParticlePortrait
                     src={profile?.photoUrl || '/images/profile-cutout.png'}
                     alt={`${personal.name} portrait`}

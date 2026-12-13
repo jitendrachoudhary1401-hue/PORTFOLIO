@@ -56,26 +56,27 @@ export default function Projects({ projects, onSelectProject }) {
         const visual = card.querySelector('[data-proj-visual]');
         const title = card.querySelector('[data-proj-title]');
         const body = card.querySelector('[data-proj-body]');
+        const badges = card.querySelectorAll('[data-proj-tech]');
 
+        // Reversible entrance choreography
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: card,
-            start: 'top 86%',
-            once: true,
+            start: 'top 90%',
+            toggleActions: 'play none none reverse',
           },
         });
 
         if (visual) {
           tl.fromTo(
             visual,
-            { clipPath: 'inset(10% 0% 10% 0%)', scale: 1.07, opacity: 0.75 },
+            { clipPath: 'inset(12% 4% 12% 4% round 12px)', scale: 1.09, opacity: 0.7 },
             {
-              clipPath: 'inset(0% 0% 0% 0%)',
+              clipPath: 'inset(0% 0% 0% 0% round 12px)',
               scale: 1,
               opacity: 1,
               duration: 0.85,
               ease: 'power3.out',
-              clearProps: 'clipPath,transform,opacity',
             }
           );
         }
@@ -89,7 +90,6 @@ export default function Projects({ projects, onSelectProject }) {
               opacity: 1,
               duration: 0.6,
               ease: 'power3.out',
-              clearProps: 'transform,opacity',
             },
             '-=0.55'
           );
@@ -98,15 +98,47 @@ export default function Projects({ projects, onSelectProject }) {
         if (body) {
           tl.fromTo(
             body,
-            { y: 14, opacity: 0 },
+            { y: 16, opacity: 0 },
             {
               y: 0,
               opacity: 1,
               duration: 0.5,
               ease: 'power2.out',
-              clearProps: 'transform,opacity',
             },
             '-=0.4'
+          );
+        }
+
+        if (badges.length) {
+          tl.fromTo(
+            badges,
+            { y: 8, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.35,
+              stagger: 0.035,
+              ease: 'power2.out',
+            },
+            '-=0.35'
+          );
+        }
+
+        // Scroll-linked subtle depth parallax on visual & card focus scale
+        if (visual) {
+          gsap.fromTo(
+            visual,
+            { y: 14 },
+            {
+              y: -12,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.9,
+              },
+            }
           );
         }
       });
@@ -122,7 +154,7 @@ export default function Projects({ projects, onSelectProject }) {
       id="projects"
       ref={sectionRef}
       style={{ borderColor: 'var(--border-subtle)' }}
-      className="border-b py-16 sm:py-24"
+      className="overflow-hidden border-b py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -177,7 +209,7 @@ export default function Projects({ projects, onSelectProject }) {
               >
                 {/* Prominent Cinematic Visual for Stacked Cards */}
                 {!isLead && (
-                  <div data-proj-visual className="mb-4 overflow-hidden rounded-xl">
+                  <div data-proj-visual className="mb-4 overflow-hidden rounded-xl will-change-transform">
                     <MissionVisual project={proj} />
                   </div>
                 )}
@@ -224,6 +256,7 @@ export default function Projects({ projects, onSelectProject }) {
                         {techs.map((tech) => (
                           <span
                             key={tech}
+                            data-proj-tech
                             className="editorial-inset rounded-md px-2.5 py-1 font-mono text-[11px] font-medium text-slate-800 dark:text-slate-200"
                           >
                             {tech}
@@ -303,7 +336,7 @@ export default function Projects({ projects, onSelectProject }) {
                 {/* Prominent Side Visual for Lead Card */}
                 {isLead && (
                   <div className="mt-5 flex items-center lg:col-span-6 lg:mt-0">
-                    <div data-proj-visual className="w-full overflow-hidden rounded-xl">
+                    <div data-proj-visual className="w-full overflow-hidden rounded-xl will-change-transform">
                       <MissionVisual project={proj} className="w-full" />
                     </div>
                   </div>

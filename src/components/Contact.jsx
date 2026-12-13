@@ -22,12 +22,15 @@ export default function Contact({ socials }) {
     if (typeof window === 'undefined' || !sectionRef.current) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    const setupContactMotion = (shiftX) => {
+      // Reversible oversized typography & contact panel reveal
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
-          once: true,
+          start: 'top 88%',
+          toggleActions: 'play none none reverse',
         },
       });
 
@@ -40,7 +43,6 @@ export default function Contact({ socials }) {
           duration: 0.78,
           stagger: 0.12,
           ease: 'power4.out',
-          clearProps: 'transform,opacity',
         }
       ).fromTo(
         '[data-contact-panel]',
@@ -50,13 +52,62 @@ export default function Contact({ socials }) {
           opacity: 1,
           duration: 0.65,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
         },
         '-=0.45'
       );
-    }, sectionRef);
 
-    return () => ctx.revert();
+      // Subtle scroll-linked closing background aura expansion + opposing line settle
+      gsap.fromTo(
+        '[data-contact-glow]',
+        { scale: 0.85, opacity: 0.25 },
+        {
+          scale: 1.1,
+          opacity: 0.9,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'center center',
+            scrub: 1,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '[data-contact-line-top]',
+        { x: -shiftX },
+        {
+          x: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'top 40%',
+            scrub: 0.9,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '[data-contact-line-bottom]',
+        { x: shiftX },
+        {
+          x: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'top 40%',
+            scrub: 0.9,
+          },
+        }
+      );
+    };
+
+    mm.add('(min-width: 768px)', () => setupContactMotion(22));
+    mm.add('(max-width: 767px)', () => setupContactMotion(10));
+
+    return () => mm.revert();
   }, []);
 
   const handleCopyEmail = async (e) => {
@@ -105,8 +156,15 @@ export default function Contact({ socials }) {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="contact" ref={sectionRef} className="relative overflow-hidden py-16 sm:py-24">
+      {/* Subtle Scroll-Linked Ambient Background Halo */}
+      <div
+        aria-hidden="true"
+        data-contact-glow
+        className="pointer-events-none absolute left-1/2 top-10 -z-0 h-80 w-[min(90vw,46rem)] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/12 via-cyan-400/14 to-blue-600/12 blur-[110px] will-change-transform"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Oversized Closing Typography */}
         <div className="mb-10 space-y-2">
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-cyan-400">
@@ -114,12 +172,16 @@ export default function Contact({ socials }) {
           </p>
           <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tighter text-slate-900 dark:text-white sm:text-6xl lg:text-[5.25rem]">
             <span className="block overflow-hidden pb-1">
-              <span data-contact-line className="inline-block">
+              <span data-contact-line data-contact-line-top className="inline-block will-change-transform">
                 LET&apos;S BUILD
               </span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span data-contact-line className="gradient-text-animated inline-block">
+              <span
+                data-contact-line
+                data-contact-line-bottom
+                className="gradient-text-animated inline-block will-change-transform"
+              >
                 RELIABLE SYSTEMS.
               </span>
             </span>
