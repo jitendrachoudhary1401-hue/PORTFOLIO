@@ -65,8 +65,8 @@ export default function Skills({ skills }) {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: card,
-            start: 'top 90%',
-            toggleActions: 'play none none reverse',
+            start: 'top 94%',
+            once: true,
           },
         });
 

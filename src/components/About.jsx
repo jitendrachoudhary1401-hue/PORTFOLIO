@@ -22,12 +22,12 @@ export default function About({ personal, education }) {
     const mm = gsap.matchMedia();
 
     const setupMotion = (xShift) => {
-      // Opposite-direction coordinated split-screen entrance (reverses gently above viewport)
+      // Opposite-direction coordinated split-screen entrance (keeps content visible once entered)
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 86%',
-          toggleActions: 'play none none reverse',
+          start: 'top 92%',
+          once: true,
         },
       });
 

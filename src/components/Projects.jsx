@@ -58,12 +58,12 @@ export default function Projects({ projects, onSelectProject }) {
         const body = card.querySelector('[data-proj-body]');
         const badges = card.querySelectorAll('[data-proj-tech]');
 
-        // Reversible entrance choreography
+        // Masked image + staggered title reveal (never leaves scrolled cards hidden)
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: card,
-            start: 'top 90%',
-            toggleActions: 'play none none reverse',
+            start: 'top 94%',
+            once: true,
           },
         });
 

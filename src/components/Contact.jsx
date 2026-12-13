@@ -25,12 +25,12 @@ export default function Contact({ socials }) {
     const mm = gsap.matchMedia();
 
     const setupContactMotion = (shiftX) => {
-      // Reversible oversized typography & contact panel reveal
+      // Oversized closing typography & contact panel reveal
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 88%',
-          toggleActions: 'play none none reverse',
+          start: 'top 94%',
+          once: true,
         },
       });
 

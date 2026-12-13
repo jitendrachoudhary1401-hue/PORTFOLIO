@@ -49,23 +49,26 @@ export default function Achievements({ certificates, onSelectCertificate }) {
         }
       );
 
-      // Sequential editorial horizontal reveal for achievement cards (reversible above fold)
-      gsap.fromTo(
-        '[data-ach-card]',
-        { x: xOffset, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.09,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '[data-ach-grid]',
-            start: 'top 90%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
+      // Sequential editorial horizontal reveal for each achievement card
+      gsap.utils.toArray('[data-ach-card]').forEach((card, idx) => {
+        gsap.fromTo(
+          card,
+          { x: xOffset, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.62,
+            delay: (idx % 3) * 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 94%',
+              once: true,
+            },
+          }
+        );
+      });
 
       ScrollTrigger.refresh();
     };
