@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowRight, MapPin } from 'lucide-react';
 
-const MIN_LOGO_REVEAL_MS = 3100;
-const ASSET_TIMEOUT_MS = 4500;
+const MIN_LOGO_REVEAL_MS = 1500;
+const ASSET_TIMEOUT_MS = 3500;
 
 export const ENTRY_STAGES = {
   LOGO_REVEAL: 'LOGO_REVEAL',
@@ -15,7 +15,7 @@ export const ENTRY_STAGES = {
 
 /**
  * 4-Stage Interactive Cinematic Entry Experience:
- * 1. LOGO_REVEAL    — Central JC logo reveal on deep black/navy (min 3000ms + assets ready).
+ * 1. LOGO_REVEAL    — Central JC logo reveal on deep black/navy (min 1500ms + assets ready).
  * 2. LOGO_SPLIT     — JC logo splits down center seam, sliding left & right with cyan light streaks.
  * 3. WELCOME_STATIC — Static welcome screen with supplied cutout portrait, info & "EXPLORE PORTFOLIO" CTA.
  * 4. PORTFOLIO_ENTER — Triggered ONLY by clicking "EXPLORE PORTFOLIO" -> smooth exit into homepage.
@@ -62,7 +62,7 @@ export default function IntroLoader({
     };
   }, [stage]);
 
-  // Condition 1: Strict minimum 3000ms duration for Stage 1 (LOGO_REVEAL)
+  // Condition 1: Minimum 1500ms (1.5s) duration for Stage 1 (LOGO_REVEAL)
   useEffect(() => {
     const timerId = window.setTimeout(() => {
       setMinElapsed(true);
@@ -92,7 +92,7 @@ export default function IntroLoader({
       typeof document !== 'undefined' && document.fonts?.ready
         ? Promise.race([
             document.fonts.ready.catch(() => {}),
-            new Promise((resolve) => window.setTimeout(resolve, 800)),
+            new Promise((resolve) => window.setTimeout(resolve, 700)),
           ])
         : Promise.resolve();
 
@@ -110,7 +110,7 @@ export default function IntroLoader({
     };
   }, [dataReady, logoSrc, photoSrc]);
 
-  // Stage 1 Animation: Central JC Logo Reveal (scale + opacity + cyan glow + 3s bar)
+  // Stage 1 Animation: Central JC Logo Reveal (scale + opacity + cyan glow + 1.5s bar)
   useEffect(() => {
     if (stage !== ENTRY_STAGES.LOGO_REVEAL) return undefined;
 
@@ -125,11 +125,11 @@ export default function IntroLoader({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         logoCenterRef.current,
-        { scale: 0.78, opacity: 0 },
+        { scale: 0.82, opacity: 0 },
         {
           scale: 1,
           opacity: 1,
-          duration: 1.45,
+          duration: 1.0,
           ease: 'power3.out',
         }
       );
@@ -139,14 +139,14 @@ export default function IntroLoader({
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 3.0,
+          duration: 1.45,
           ease: 'power1.inOut',
         }
       );
 
       gsap.to(counter, {
         val: 100,
-        duration: 3.0,
+        duration: 1.45,
         ease: 'power1.inOut',
         onUpdate: () => {
           if (progressPctRef.current) {
@@ -159,7 +159,7 @@ export default function IntroLoader({
     return () => ctx.revert();
   }, [stage]);
 
-  // Advance LOGO_REVEAL -> LOGO_SPLIT once BOTH >= 3000ms AND assetsReady are true
+  // Advance LOGO_REVEAL -> LOGO_SPLIT once BOTH >= 1500ms AND assetsReady are true
   useEffect(() => {
     if (
       stage !== ENTRY_STAGES.LOGO_REVEAL ||
