@@ -130,7 +130,7 @@ export default function App() {
     <div ref={appRef} className="relative min-h-screen overflow-x-clip font-sans transition-colors duration-300">
       <IntroLoader
         logoSrc="/images/jc-logo.jpg"
-        photoSrc={data.profile?.photoUrl || '/images/profile-cutout.png'}
+        photoSrc={data.profile?.photoUrl || '/images/profile-cutout.webp'}
         name={personal.name || 'Jitendra Choudhary'}
         title={personal.role || 'Backend & Full-Stack Developer · AI/ML Engineering'}
         bio={personal.heroIntro}

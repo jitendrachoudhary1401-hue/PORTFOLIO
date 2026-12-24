@@ -365,7 +365,7 @@ export default function Hero({ personal, profile, stats, resume, socials, ready 
                   className="overflow-hidden rounded-xl border border-blue-600/20 dark:border-cyan-400/20"
                 >
                   <ParticlePortrait
-                    src={profile?.photoUrl || '/images/profile-cutout.png'}
+                    src={profile?.photoUrl || '/images/profile-cutout.webp'}
                     alt={`${personal.name} portrait`}
                     className="aspect-[4/5] w-full rounded-xl"
                   />

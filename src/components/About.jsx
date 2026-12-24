@@ -107,7 +107,7 @@ export default function About({ personal, education }) {
               >
                 <img
                   data-about-parallax-img
-                  src="/images/profile.jpeg"
+                  src="/images/profile.webp"
                   alt={personal.name || 'Jitendra Choudhary'}
                   loading="lazy"
                   className="h-full w-full object-cover object-top will-change-transform"

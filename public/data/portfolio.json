@@ -38,7 +38,7 @@
     }
   ],
   "profile": {
-    "photoUrl": "/images/profile-cutout.png"
+    "photoUrl": "/images/profile-cutout.webp"
   },
   "socials": {
     "email": "jitendrachoudhary1401@gmail.com",
@@ -172,7 +172,7 @@
       ],
       "liveUrl": "",
       "githubUrl": "https://github.com/jitendrachoudhary1401-hue/REScuePaw.",
-      "thumbnailUrl": "/images/rescue-paw-thumbnail.jpg",
+      "thumbnailUrl": "/images/rescue-paw-thumbnail.webp",
       "featured": true,
       "order": 4,
       "isPublished": true
@@ -380,8 +380,8 @@
       "issuer": "Lokmanya Tilak College of Engineering",
       "description": "Secured II Rank across First Year Engineering on National Science Day 2026 for technical research presentation.",
       "date": "Feb 2026",
-      "imageUrl": "/images/New Doc 02-27-2026 00.01_1.jpg",
-      "fileUrl": "/images/New Doc 02-27-2026 00.01_1.jpg",
+      "imageUrl": "/images/chemistry-poster-2nd-rank-certificate.webp",
+      "fileUrl": "/images/chemistry-poster-2nd-rank-certificate.webp",
       "order": 1,
       "isPublished": true
     },
@@ -393,8 +393,8 @@
       "issuer": "RAIT, D.Y. Patil University",
       "description": "Competitive hackathon achievement with Team NovaTech at Ramrao Adik Institute of Technology, engineering end-to-end prototypes under time constraints.",
       "date": "Apr 2026",
-      "imageUrl": "/images/CodeofSpade Team.jpeg",
-      "fileUrl": "/images/CodeofSpade Team.jpeg",
+      "imageUrl": "/images/code-of-spade-team.jpeg",
+      "fileUrl": "/images/code-of-spade-team.jpeg",
       "order": 2,
       "isPublished": true
     },
@@ -406,8 +406,8 @@
       "issuer": "Indian Space Research Organisation (ISRO)",
       "description": "National hackathon participation for space-technology problem formulation and technical idea submission.",
       "date": "2026",
-      "imageUrl": "/images/ISRO certificate.jpg",
-      "fileUrl": "/images/ISRO certificate.jpg",
+      "imageUrl": "/images/isro-certificate.webp",
+      "fileUrl": "/images/isro-certificate.webp",
       "order": 3,
       "isPublished": true
     },
@@ -419,8 +419,8 @@
       "issuer": "VIT Mauritius & IoES",
       "description": "Awarded to Team Novatech in the international ideathon organized by VIT Mauritius with The Institution of Engineers and Scientists.",
       "date": "Feb 2026",
-      "imageUrl": "/images/Certificaate of Tech Ideathon.jpg",
-      "fileUrl": "/images/Certificaate of Tech Ideathon.jpg",
+      "imageUrl": "/images/tech-ideathon-2026-certificate.jpg",
+      "fileUrl": "/images/tech-ideathon-2026-certificate.jpg",
       "order": 4,
       "isPublished": true
     },
@@ -432,8 +432,8 @@
       "issuer": "IIM Lucknow (M-DAY 2026) & Unstop",
       "description": "Represented Lokmanya Tilak College of Engineering in IIM Lucknow's algorithmic problem-solving contest.",
       "date": "2026",
-      "imageUrl": "/images/Code quist.jpg",
-      "fileUrl": "/images/Code quist.jpg",
+      "imageUrl": "/images/codequest-2026-certificate.webp",
+      "fileUrl": "/images/codequest-2026-certificate.webp",
       "order": 5,
       "isPublished": true
     },
@@ -445,8 +445,8 @@
       "issuer": "Thakur College of Engineering & Technology (TCET) · Unstop",
       "description": "Participated as Team NovaTech in Pragati 2.0 Build-it On technical competition organized by TCET, Mumbai.",
       "date": "2026",
-      "imageUrl": "/images/build-it-on-certificate.png",
-      "fileUrl": "/images/build-it-on-certificate.png",
+      "imageUrl": "/images/build-it-on-certificate.webp",
+      "fileUrl": "/images/build-it-on-certificate.webp",
       "order": 6,
       "isPublished": true
     },
@@ -458,8 +458,8 @@
       "issuer": "GDG on Campus LTCOE & CESA",
       "description": "Certificate of Appreciation for completing the hands-on ML workshop on end-to-end machine learning development, version control, and cloud deployment.",
       "date": "2026",
-      "imageUrl": "/images/pravah-certificate.png",
-      "fileUrl": "/images/pravah-certificate.png",
+      "imageUrl": "/images/pravah-certificate.webp",
+      "fileUrl": "/images/pravah-certificate.webp",
       "order": 7,
       "isPublished": true
     }
